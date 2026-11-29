@@ -1,0 +1,219 @@
+Module: Khám phá điểm đến (Explore Destinations)
+Nhánh Git: Module_explore
+
+Entry 01 – Lên ý tưởng & định hướng thiết kế giao diện Khám phá điểm đến
+- Công cụ: ChatGPT, Google Studio
+- Ngày: 16/09/2026
+- Mục đích: Hỗ trợ hình thành ý tưởng, bố cục tổng thể và định hướng thiết kế trang cẩm nang du lịch và kinh nghiệm khám phá.
+- Tóm tắt prompt: Hãy giúp tôi demo bố cục tổng thể cho trang Khám phá điểm đến (Explore Destinations), bao gồm danh sách bài viết cẩm nang, lọc bài viết theo vùng miền, danh sách bài viết nổi bật và khu vực đọc bài chi tiết.
+- Đầu ra đã dùng: Phương án bố trí danh sách bài viết theo dạng lưới (Grid Layout), huy hiệu phân loại vùng miền và cấu trúc nội dung bài đọc.
+- Cách kiểm chứng: Đối chiếu với yêu cầu đề tài VivuGo, kiểm tra sự cân đối layout bài viết trên Google Studio.
+- File/commit liên quan: explore.html, explore.css
+
+Entry 02 – Xây dựng giao diện danh sách bài viết Khám phá
+
+Công cụ: Claude, Copilot
+
+Ngày: 17/09/2026
+
+Mục đích: Thiết kế giao diện tĩnh cho trang danh sách bài viết cẩm nang du lịch.
+
+Tóm tắt prompt: Hãy giúp tôi demo trang Khám phá điểm đến với các thành phần: Hero banner, thanh tìm kiếm từ khóa, bộ lọc theo vùng miền/trải nghiệm, danh sách bài viết nổi bật dạng card và danh sách tất cả bài viết.
+
+Đầu ra đã dùng: Bố cục card bài viết (Grid Layout), huy hiệu "NỔI BẬT", thông tin tác giả, số phút đọc và khu vực hiển thị các chip bộ lọc.
+
+Cách kiểm chứng: Chạy trang trên Live Server, kiểm tra sự cân đối giữa hình ảnh bìa bài viết và các đoạn văn bản khi co giãn màn hình.
+
+File/commit liên quan: explore.html, explore.css
+
+Entry 03 – Xây dựng giao diện trang chi tiết bài viết Khám phá
+
+Công cụ: Claude, Copilot
+
+Ngày: 20/09/2026
+
+Mục đích: Thiết kế layout hiển thị nội dung chi tiết bài viết cẩm nang và phần đánh giá từ du khách.
+
+Tóm tắt prompt: Hãy giúp tôi gợi ý bố cục trang chi tiết bài viết kinh nghiệm du lịch gồm: tiêu đề bài viết, thông tin tác giả và ngày đăng, hình ảnh minh họa theo từng đoạn, phần bình luận/đánh giá và danh sách bài viết liên quan.
+
+Đầu ra đã dùng: Cấu trúc trình bày bài viết dạng độc giả (Reader View), thẻ hiển thị nhận xét và danh sách bài viết cùng chủ đề.
+
+Cách kiểm chứng: Chạy Live Server kiểm tra độ tương phản font chữ, khoảng cách giữa các đoạn văn và sự đồng nhất về phong cách giao diện.
+
+File/commit liên quan: explore.html, explore.css
+
+Entry 04 – Thiết kế form gửi đánh giá bài viết
+
+Công cụ: ChatGPT, Claude
+
+Ngày: 23/09/2026
+
+Mục đích: Thiết kế và sắp xếp các trường thông tin trong form gửi đánh giá kinh nghiệm chuyến đi dưới mỗi bài viết.
+
+Tóm tắt prompt: Viết cấu trúc HTML và CSS cho form ẩn/hiện gửi đánh giá gồm các trường: Họ và tên, chọn số sao đánh giá (1-5 sao) và ô nhập nội dung nhận xét chuyến đi.
+
+Đầu ra đã dùng: Khối HTML form #kpReviewForm, nút bấm + Viết đánh giá và giao diện danh sách đánh giá từ người dùng.
+
+Cách kiểm chứng: Chạy Live Server, thử ấn nút ẩn/hiện form, kiểm tra hiển thị trên điện thoại để tránh tình trạng tràn ô nhập liệu.
+
+File/commit liên quan: explore.html, explore.css
+
+Entry 05 – Sửa lỗi căn chỉnh và tối ưu CSS bài viết
+
+Công cụ: Claude
+
+Ngày: 28/09/2026
+
+Mục đích: Khắc phục lỗi trình bày giao diện và chuẩn hóa mã màu nút bấm/sao đánh giá.
+
+Tóm tắt prompt: Đưa hình ảnh giao diện và file CSS liên quan, yêu cầu AI sửa lỗi các thẻ card bài viết bị lệch hàng, ảnh bìa bị méo và đổi màu sao đánh giá sang #FF9D16.
+
+Đầu ra đã dùng: Sử dụng object-fit: cover cho ảnh card bài viết, chuẩn hóa CSS variables và điều chỉnh padding/margin các phần tử.
+
+Cách kiểm chứng: Kiểm tra sự đồng đều kích thước ảnh bìa trên trình duyệt và đối chiếu màu sao đánh giá.
+
+File/commit liên quan: explore.css
+
+Entry 06 – Loại bỏ Icon không cần thiết trên giao diện Khám phá
+
+Công cụ: Claude
+
+Ngày: 15/10/2026
+
+Mục đích: Làm sạch UI trang Khám phá bằng cách xóa bỏ các biểu tượng thừa theo yêu cầu tối giản.
+
+Tóm tắt prompt: Yêu cầu AI chỉ ra cách gỡ bỏ các biểu tượng: icon kính lúp ở thanh tìm kiếm, icon ngôi sao ★ ở nhãn NỔI BẬT và icon ghim 📍 ở vị trí địa danh trong thẻ bài viết.
+
+Đầu ra đã dùng: Ẩn .kp-search__icon, loại bỏ các ký tự icon trong chuỗi HTML bài viết và điều chỉnh khoảng cách chữ.
+
+Cách kiểm chứng: Kiểm tra trực quan trên trang web sau khi lưu file để xác nhận các icon thừa đã biến mất hoàn toàn.
+
+File/commit liên quan: js/explore.js, explore.css
+
+Entry 07 – Xây dựng hàm nạp dữ liệu bài viết từ JSON
+
+Công cụ: Claude, ChatGPT, Copilot
+
+Ngày: 15/10/2026
+
+Mục đích: Xây dựng logic tải và quản lý dữ liệu bài viết bất đồng bộ từ explore.json.
+
+Tóm tắt prompt: Yêu cầu AI hướng dẫn viết hàm JavaScript dùng fetch() lấy dữ liệu bài viết từ file data/explore.json, chuyển đổi dữ liệu và render động danh sách bài viết lên giao diện.
+
+Đầu ra đã dùng: Hàm fetch(), các hàm tiện ích esc HTML (esc()), xóa dấu tiếng Việt phục vụ tìm kiếm (fold()) và tạo avatar viết tắt tên tác giả (avatar()).
+
+Cách kiểm chứng: Mở tab Network trong Developer Tools kiểm tra trạng thái tải file explore.json thành công.
+
+File/commit liên quan: js/explore.js, data/explore.json
+
+Entry 08 – Xây dựng logic Tìm kiếm và Lọc bài viết
+
+Công cụ: ChatGPT, Claude
+
+Ngày: 20/10/2026
+
+Mục đích: Xây dựng chức năng tìm kiếm từ khóa real-time và lọc bài viết theo nhiều tiêu chí.
+
+Tóm tắt prompt: Yêu cầu AI hướng dẫn viết hàm filtered() trong explore.js để lọc bài viết theo tên/nội dung không dấu, lọc theo vùng miền, chuyên mục và trải nghiệm.
+
+Đầu ra đã dùng: Logic lọc mảng bài viết nhiều điều kiện, hàm renderActive() hiển thị danh sách chip lọc đang chọn và nút xóa bộ lọc.
+
+Cách kiểm chứng: Thử nhập từ khóa tìm kiếm và chọn các nút lọc vùng miền khác nhau để kiểm tra danh sách bài viết phản hồi đúng.
+
+File/commit liên quan: js/explore.js
+
+Entry 09 – Khắc phục lỗi đường dẫn ảnh bài viết không tải được
+
+Công cụ: Claude
+
+Ngày: 30/10/2026
+
+Mục đích: Sửa lỗi bài viết không hiển thị hình ảnh do sai đường dẫn tương đối.
+
+Tóm tắt prompt: Cung cấp console log báo lỗi 404 ảnh bài viết, nhờ AI kiểm tra nguyên nhân và đưa ra giải pháp khắc phục.
+
+Đầu ra đã dùng: Bổ sung hàm xử lý đường dẫn ảnh IMG_BASE và thêm sự kiện lắng nghe lỗi error trên thẻ <img> để chuyển sang giao diện ảnh mặc định khi tệp lỗi.
+
+Cách kiểm chứng: Tải lại trang và xác nhận các bài viết hiển thị đầy đủ hình ảnh bìa mà không báo lỗi Console.
+
+File/commit liên quan: js/explore.js
+
+Entry 10 – Sửa lỗi kết hợp vừa tìm kiếm vừa lọc bài viết
+
+Công cụ: Claude
+
+Ngày: 02/11/2026
+
+Mục đích: Hoàn thiện sự tương tác đồng thời giữa thanh tìm kiếm từ khóa và bảng bộ lọc.
+
+Tóm tắt prompt: Yêu cầu AI rà soát logic khi người dùng vừa gõ từ khóa tìm kiếm vừa bấm chọn lọc vùng miền nhưng kết quả hiển thị không chính xác hoặc bị trùng lặp.
+
+Đầu ra đã dùng: Tái cấu trúc hàm renderList(), tách biệt luồng hiển thị danh sách bài viết nổi bật khi không dùng lọc và luồng kết quả tìm kiếm khi có bộ lọc.
+
+Cách kiểm chứng: Nhập từ khóa tìm kiếm đồng thời chọn các pill lọc để kiểm tra danh sách trả về khớp hoàn toàn với cả 2 điều kiện.
+
+File/commit liên quan: js/explore.js
+
+Entry 11 – Xử lý logic ẩn khối "Gợi ý tour" khi bài viết không có tour
+
+Công cụ: Claude
+
+Ngày: 06/11/2026
+
+Mục đích: Tự động ẩn khối giới thiệu tour ở cuối bài viết nếu bài viết không gắn thông tin tour liên quan.
+
+Tóm tắt prompt: Viết đoạn code kiểm tra dữ liệu bài viết: nếu bài viết không có thuộc tính tour (hoặc rỗng) thì ẩn hẳn khối CTA gợi ý tour, ngược lại mới tạo HTML hiển thị thông tin tour và nút đặt tour.
+
+Đầu ra đã dùng: Đôạn code kiểm tra var hasTour = a.tour && (a.tour.id || a.tour.name); và logic render linh hoạt trong hàm openArticle().
+
+Cách kiểm chứng: Mở 1 bài viết có tour và 1 bài viết không có tour để xác nhận khối CTA chỉ xuất hiện ở bài viết phù hợp.
+
+File/commit liên quan: js/explore.js
+
+Entry 12 – Xây dựng tính năng Lưu và Tải Đánh giá bằng LocalStorage
+
+Công cụ: Claude
+
+Ngày: 06/11/2026
+
+Mục đích: Cho phép du khách gửi nhận xét và lưu lại dữ liệu đánh giá bài viết trên trình duyệt.
+
+Tóm tắt prompt: Hướng dẫn viết hàm bindReviewForm() để lưu nhận xét mới của người dùng vào localStorage theo từng mã bài viết và tự động tính lại điểm sao trung bình của bài viết.
+
+Đầu ra đã dùng: Sử dụng localStorage.setItem() với khóa vivugo_kpdd_reviews và hàm tính tổng số sao trung bình avgRating.
+
+Cách kiểm chứng: Nhập một nhận xét mới, gửi form, kiểm tra trong Application Tab của Developer Tools và làm mới trang để đảm bảo nhận xét không bị mất.
+
+File/commit liên quan: js/explore.js
+
+Entry 13 – Phân tách mã CSS cho từng nút bấm riêng biệt
+
+Công cụ: Claude
+
+Ngày: 06/11/2026
+
+Mục đích: Tách biệt CSS các nút bấm trên giao diện trang Khám phá để dễ dàng chỉnh sửa độc lập.
+
+Tóm tắt prompt: Yêu cầu AI viết CSS tách riêng cho nút Quay lại (#kpBack) và nút Viết đánh giá (#kpToggleForm) với màu xanh cyan #00A3E0, khi hover chuyển sang màu cam #FF9D16.
+
+Đầu ra đã dùng: Các khối mã CSS quy định style chi tiết từ mục 2.1 đến 2.4 trong file explore.css.
+
+Cách kiểm chứng: Thử rê chuột qua các nút bấm để xác nhận hiệu ứng đổi màu cam mượt mà đúng theo yêu cầu thiết kế.
+
+File/commit liên quan: explore.css
+
+Entry 14 – Giải quyết xung đột Git và đẩy nhánh Module_explore
+
+Công cụ: Claude
+
+Ngày: 06/11/2026
+
+Mục đích: Xử lý xung đột khi đồng bộ nhánh Module_explore với nhánh main.
+
+Tóm tắt prompt: Gửi log báo lỗi xung đột Git trên terminal khi rebase, nhờ AI hướng dẫn cách giữ lại các file của trang Khám phá điểm đến và đẩy code lên nhánh an toàn.
+
+Đầu ra đã dùng: Các lệnh git add, git rebase --continue và git push origin Module_explore --force-with-lease.
+
+Cách kiểm chứng: Sử dụng git status xác nhận không còn conflict và kiểm tra các commit mới trên nhánh Module_explore của GitHub.
+
+File/commit liên quan: explore.html, js/explore.js, explore.css, nhánh Module_explore
