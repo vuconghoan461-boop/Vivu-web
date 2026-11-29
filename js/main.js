@@ -250,7 +250,6 @@ function openPage(name, auth = '', saveHistory = true, section = '') {
   updateModuleInfo(page);
   updateActiveMenu(name);
   closeMobileMenu();
-  window.scrollTo({ top: 0, behavior: 'auto' });
 
   if (saveHistory) {
     history.pushState(
