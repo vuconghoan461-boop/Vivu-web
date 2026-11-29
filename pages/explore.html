@@ -6,63 +6,49 @@
     <title>Khám phá điểm đến | VivuGo</title>
     <meta name="description" content="Cẩm nang, lịch trình và kinh nghiệm du lịch khắp Việt Nam — VivuGo." />
 
-    <link rel="stylesheet" href="../css/tour.css" />
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
+    <!-- CSS Dự án -->
     <link rel="stylesheet" href="../css/main.css" />
     <link rel="stylesheet" href="../css/explore.css" />
   </head>
   <body class="site-body kp-body">
 
+    <!-- [HEADER]: Thanh điều hướng chung -->
     <div id="site-header"></div>
 
     <main class="kp-main" id="kpMain">
-      <!-- DANH SÁCH BÀI VIẾT -->
+      
+      <!-- ==================== MÀN HÌNH 1: DANH SÁCH BÀI VIẾT ==================== -->
       <div id="kpList">
         <div class="kp-wrap">
+          
+          <!-- [HERO BANNER]: Tiêu đề chính -->
           <section class="kp-hero">
             <p class="kp-hero__kicker">cẩm nang du lịch VivuGo</p>
             <h1>KHÁM PHÁ ĐIỂM ĐẾN</h1>
             <p class="kp-hero__lead" id="kpLead">Đọc kinh nghiệm thực tế, chọn điểm đến yêu thích rồi bắt đầu hành trình của bạn!</p>
           </section>
 
+          <!-- [SEARCH BOX]: Thanh tìm kiếm từ khóa -->
           <div class="kp-searchbox">
             <form class="kp-search" id="kpSearchForm" role="search" autocomplete="off">
-              <span class="kp-search__icon" aria-hidden="true"></span>
+              <span class="kp-search__icon" aria-hidden="true">🔍</span>
               <input type="search" id="kpQuery" placeholder="Bạn muốn đi đâu? Hà Giang, Hội An, Phú Quốc..." aria-label="Tìm điểm đến" />
-              
-              <button type="button" class="kp-filter-btn" id="kpFilterBtn" aria-expanded="false" aria-controls="kpFilterPanel">
-                <span>Bộ lọc</span>
-                <span class="kp-filter-btn__count" id="kpFilterCount" hidden>0</span>
-                <span class="kp-filter-btn__arrow" aria-hidden="true"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
-              </button>
-              
               <button type="submit" class="kp-btn kp-btn--primary">Tìm kiếm</button>
-
-              <div class="kp-filter-panel" id="kpFilterPanel" role="dialog" aria-label="Bộ lọc bài viết" hidden>
-                <div class="kp-filter-panel__head">
-                  <h2>Bộ lọc</h2>
-                  <button type="button" class="kp-filter-close" id="kpFilterClose" aria-label="Đóng"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-                </div>
-                <div id="kpFilterBody"></div>
-                <div class="kp-filter-panel__foot">
-                  <button type="button" class="kp-btn kp-btn--ghost kp-btn--sm" id="kpFilterClear">Xóa bộ lọc</button>
-                  <button type="button" class="kp-btn kp-btn--primary kp-btn--sm" id="kpFilterDone">Xem kết quả</button>
-                </div>
-              </div>
             </form>
           </div>
 
-          <div class="kp-active" id="kpActive" hidden></div>
-
+          <!-- [FEATURED SECTION]: Khối bài viết nổi bật -->
           <section class="kp-section" id="kpFeatured" hidden>
             <div class="kp-section__head"><h2>Bài viết nổi bật</h2></div>
             <div class="kp-grid" id="kpFeaturedGrid"></div>
           </section>
 
+          <!-- [LATEST SECTION]: Danh sách tất cả bài viết -->
           <section class="kp-section" id="kpLatest">
             <div class="kp-section__head">
               <h2 id="kpLatestTitle">Tất cả bài viết</h2>
@@ -76,17 +62,18 @@
             </div>
           </section>
 
+          <!-- [EMPTY STATE]: Hiển thị khi tìm kiếm không có kết quả -->
           <section class="kp-empty" id="kpEmpty" hidden>
             <h2>Không tìm thấy bài viết phù hợp</h2>
-            <p>Hãy thử từ khóa khác hoặc bỏ bớt bộ lọc để xem thêm điểm đến.</p>
-            <button type="button" class="kp-btn kp-btn--primary" id="kpEmptyClear">Xóa bộ lọc</button>
+            <p>Hãy thử từ khóa khác để xem thêm điểm đến.</p>
+            <button type="button" class="kp-btn kp-btn--primary" id="kpEmptyClear">Xóa tìm kiếm</button>
           </section>
 
           <p class="kp-note" id="kpNote"></p>
         </div>
       </div>
 
-      <!-- ĐỌC BÀI VIẾT CHI TIẾT -->
+      <!-- ==================== MÀN HÌNH 2: ĐỌC CHI TIẾT BÀI VIẾT ==================== -->
       <div id="kpRead" hidden>
         <div class="kp-wrap">
           <div class="kp-reader">
@@ -95,12 +82,15 @@
           </div>
         </div>
       </div>
+
     </main>
 
+    <!-- [FOOTER & TOAST]: Chân trang và thông báo nổi -->
     <div id="site-footer"></div>
     <div class="kp-toast" id="kpToast" role="status" aria-live="polite"></div>
 
-    <script src="../js/bookings.js?v=20261127" defer></script>
+    <!-- SCRIPTS XỬ LÝ -->
+    <script src="../js/main.js" defer></script>
     <script src="../js/explore.js" defer></script>
   </body>
 </html>
