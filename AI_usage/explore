@@ -1,1 +1,227 @@
+# AI Usage Log – Module Khám phá điểm đến
+
+## Entry 01
+- Công cụ: Chat gpt
+- Ngày: 16/9/2026
+- Mục đích: Định hướng giao diện và chức năng module Khám phá điểm đến
+- Tóm tắt prompt: Yêu cầu đề xuất giao diện module Khám phá điểm đến cho website ViVuGo, tập trung vào việc giới thiệu địa danh, cung cấp thông tin du lịch, hình ảnh và hỗ trợ người dùng tìm hiểu các điểm đến.
+- Đầu ra đã dùng: Ý tưởng bố cục trang, banner giới thiệu, danh sách bài viết khám phá và khu vực hiển thị các điểm đến nổi bật.
+- Cách kiểm chứng: Đối chiếu với yêu cầu dự án, tham khảo giao diện các website du lịch và đánh giá mức độ phù hợp với thiết kế ViVuGo.
+- File/commit liên quan: kpdd.html, kpdd.css, kpdd.js
+
+## Entry 02
+- Công cụ: chat gpt
+- Ngày: 17/9/2026
+- Mục đích: Tham khảo giao diện website du lịch
+- Tóm tắt prompt: Yêu cầu phân tích và đề xuất giao diện các website du lịch hiện đại, tập trung vào cách trình bày hình ảnh điểm đến, bài viết khám phá, bố cục nội dung và trải nghiệm người dùng.
+- Đầu ra đã dùng: Ý tưởng bố cục giao diện, cách tổ chức nội dung, sử dụng hình ảnh nổi bật và thiết kế các thành phần điều hướng.
+- Cách kiểm chứng: Tham khảo các website thực tế và điều chỉnh theo màu sắc, phong cách thiết kế của ViVuGo.
+- File/commit liên quan: kpdd.html, kpdd.css
+
+## Entry 03
+- Công cụ: Gemini
+- Ngày: 17/9/2026
+- Mục đích: Xây dựng cấu trúc dữ liệu bài viết khám phá
+- Tóm tắt prompt: Yêu cầu đề xuất cấu trúc dữ liệu JSON để quản lý bài viết khám phá điểm đến, bao gồm tiêu đề, địa điểm, khu vực, hình ảnh, mô tả và nội dung chi tiết.
+- Đầu ra đã dùng: Cấu trúc dữ liệu JSON phục vụ việc lưu trữ và hiển thị bài viết động trên giao diện.
+- Cách kiểm chứng: Kiểm tra cấu trúc dữ liệu, khả năng truy xuất bằng JavaScript và đối chiếu với các thành phần giao diện.
+- File/commit liên quan: kpdd.json, kpdd.js.
+
+## Entry 04
+- Công cụ: Google AI Studio, claude
+- Ngày: 17/9/2026
+- Mục đích: Xây dựng bản demo giao diện trang Khám phá điểm đến
+- Tóm tắt prompt: Yêu cầu tạo bản demo trang khám phá điểm đến của website du lịch VivuGO với giao diện hiện đại, thân thiện với người dùng.
+- Đầu ra đã dùng: Bản demo giao diện trang khám phá điểm đến, ý tưởng bố cục trang, khu vực tìm kiếm, danh sách bài viết và các thành phần giao diện ban đầu.
+- Cách kiểm chứng: Chạy thử bản demo, đánh giá bố cục, tính trực quan và đối chiếu với định hướng thiết kế của dự án ViVuGo.
+- File/commit liên quan: Bản demo Google AI Studio, module Khám phá điểm đến
+.
+## Entry 05
+- Công cụ: chat gpt, gemini
+- Ngày: 19/9/2026
+- Mục đích: Phân loại điểm đến theo khu vực địa lý
+- Tóm tắt prompt: Yêu cầu tổ chức nội dung khám phá điểm đến theo ba miền Bắc, Trung, Nam nhằm giúp người dùng thuận tiện tìm kiếm và khám phá các địa danh.
+- Đầu ra đã dùng: Phương án phân loại dữ liệu và bài viết theo khu vực địa lý, hỗ trợ tổ chức nội dung trên giao diện.
+- Cách kiểm chứng: Kiểm tra dữ liệu từng địa điểm và khả năng hiển thị nội dung theo khu vực.
+- File/commit liên quan: kpdd.json  , kpdd.html, kpdd.js 
+
+## Entry 06
+- Công cụ: chat gpt, gemini
+- Ngày: 19/9/2026
+- Mục đích: Chuẩn hóa cấu trúc dữ liệu bài viết
+- Tóm tắt prompt: Yêu cầu xây dựng định dạng JSON thống nhất cho các bài viết khám phá, bảo đảm dữ liệu dễ bổ sung, chỉnh sửa và hiển thị trên giao diện.
+- Đầu ra đã dùng: Cấu trúc dữ liệu gồm ID, tiêu đề, địa điểm, khu vực, ảnh đại diện, mô tả và nội dung bài viết.
+- Cách kiểm chứng: Kiểm tra tính nhất quán giữa dữ liệu JSON và các thành phần hiển thị trên trang.
+- File/commit liên quan:  kpdd.json  .
+
+## Entry 07
+- Công cụ: Gemini, chatgpt
+- Ngày: 21/9/2026
+- Mục đích: Thiết kế banner trang Khám phá điểm đến
+- Tóm tắt prompt: Yêu cầu đề xuất giao diện banner cho trang Khám phá điểm đến, sử dụng hình ảnh du lịch nổi bật, tiêu đề thu hút và bố cục phù hợp với website.
+- Đầu ra đã dùng: Bố cục banner với hình ảnh nền, tiêu đề và nội dung giới thiệu điểm đến.
+- Cách kiểm chứng: Chạy thử giao diện, kiểm tra kích thước, vị trí hình ảnh và khả năng hiển thị trên trình duyệt.
+- File/commit liên quan: kpdd.html, kpdd.css
+
+## Entry 08
+- Công cụ: chat gpt, claude
+- Ngày: 2/10/2026
+- Mục đích: Thiết kế thẻ bài viết khám phá
+- Tóm tắt prompt: Yêu cầu xây dựng card bài viết du lịch gồm hình ảnh, tiêu đề, địa điểm và mô tả ngắn, bảo đảm tính trực quan, đồng nhất và dễ sử dụng.
+- Đầu ra đã dùng: Bố cục card bài viết và hiệu ứng tương tác khi di chuyển chuột.
+- Cách kiểm chứng: Kiểm tra kích thước, khoảng cách, nội dung và khả năng hiển thị trên giao diện.
+- File/commit liên quan: kpdd.css, kpdd.js  .
+
+## Entry 09
+- Công cụ: Gemini
+- Ngày: 3/10/2026
+- Mục đích: Xây dựng bố cục danh sách bài viết khám phá
+- Tóm tắt prompt: Yêu cầu đề xuất cách sắp xếp bài viết nổi bật và danh sách bài viết khám phá nhằm tạo sự phân cấp nội dung rõ ràng, thuận tiện cho người dùng theo dõi.
+- Đầu ra đã dùng: Bố cục hiển thị bài viết nổi bật và các bài viết còn lại theo dạng lưới.
+- Cách kiểm chứng: Kiểm tra sự cân đối giữa các khu vực, khả năng điều hướng và tính nhất quán của giao diện.
+- File/commit liên quan: kpdd.html  , kpdd.css  .
+
+## Entry 10
+- Công cụ: Gemini
+- Ngày: 3/10/2026
+- Mục đích: Xây dựng giao diện chi tiết bài viết
+- Tóm tắt prompt: Yêu cầu đề xuất bố cục trang chi tiết bài viết du lịch gồm tiêu đề, hình ảnh, thông tin địa điểm và nội dung được chia thành các phần dễ đọc.
+- Đầu ra đã dùng: Bố cục trang chi tiết bài viết với các thành phần nội dung, hình ảnh minh họa và thông tin địa điểm.
+- Cách kiểm chứng: Kiểm tra khả năng hiển thị nội dung của các bài viết có độ dài khác nhau và đánh giá trải nghiệm đọc.
+- File/commit liên quan: kpdd.html, kpdd.css, kpdd.js
+
+## Entry 11
+- Công cụ: Gemini
+- Ngày: 4/10/2026
+- Mục đích: Xây dựng chức năng tìm kiếm bài viết
+- Tóm tắt prompt: Yêu cầu xây dựng chức năng tìm kiếm bài viết khám phá dựa trên tiêu đề, địa điểm và từ khóa liên quan, cập nhật kết quả khi người dùng nhập.
+- Đầu ra đã dùng: Logic lọc danh sách bài viết theo từ khóa tìm kiếm.
+- Cách kiểm chứng: Thử tìm kiếm bằng các từ khóa khác nhau, kiểm tra kết quả phù hợp và xử lý trường hợp không tìm thấy bài viết.
+- File/commit liên quan: explore.js  .
+
+## Entry 12
+- Công cụ: Gemini
+- Ngày: 5/10/2026
+- Mục đích: Cải thiện chức năng tìm kiếm tiếng Việt
+- Tóm tắt prompt: Yêu cầu điều chỉnh chức năng tìm kiếm để hỗ trợ từ khóa tiếng Việt không dấu, giúp người dùng tìm kiếm thuận tiện hơn.
+- Đầu ra đã dùng: Hàm chuẩn hóa chuỗi tìm kiếm, loại bỏ dấu tiếng Việt và chuẩn hóa chữ hoa, chữ thường.
+- Cách kiểm chứng: Thử tìm kiếm bằng các từ khóa có dấu và không dấu, so sánh kết quả hiển thị.
+- File/commit liên quan: explore.js  .
+
+## Entry 13
+- Công cụ: Gemini
+- Ngày: 6/10/2026
+- Mục đích: Xây dựng chức năng xem thêm bài viết
+- Tóm tắt prompt: Yêu cầu đề xuất cách giới hạn số lượng bài viết hiển thị ban đầu và bổ sung bài viết khi người dùng nhấn nút Xem thêm.
+- Đầu ra đã dùng: Logic hiển thị thêm bài viết theo số lượng quy định và cập nhật giao diện sau mỗi lần thao tác.
+- Cách kiểm chứng: Kiểm tra số lượng bài viết trước và sau khi nhấn nút, bảo đảm không hiển thị trùng lặp.
+- File/commit liên quan: explore.js, explore.html 
+
+## Entry 14
+- Công cụ: Gemini
+- Ngày: 6/10/2026
+- Mục đích: Tối ưu giao diện chi tiết bài viết
+- Tóm tắt prompt: Yêu cầu điều chỉnh bố cục bài viết để nội dung dễ đọc hơn, phân chia các phần hợp lý và cải thiện trải nghiệm theo dõi thông tin du lịch.
+- Đầu ra đã dùng: Điều chỉnh cấu trúc tiêu đề, đoạn văn, hình ảnh và khoảng cách giữa các nội dung.
+- Cách kiểm chứng: Kiểm tra giao diện với nhiều bài viết và độ dài nội dung khác nhau.
+- File/commit liên quan: explore.css, explore.js 
+
+## Entry 15
+- Công cụ: Gemini
+- Ngày: 7/10/2026
+- Mục đích: Tối ưu giao diện trên các thiết bị, claude
+- Tóm tắt prompt: Yêu cầu xây dựng responsive cho module Khám phá điểm đến, bảo đảm giao diện phù hợp với màn hình máy tính, máy tính bảng và điện thoại.
+- Đầu ra đã dùng: Các điều chỉnh về kích thước card, bố cục lưới, hình ảnh và khoảng cách nội dung.
+- Cách kiểm chứng: Thử nghiệm giao diện trên nhiều kích thước màn hình và kiểm tra các thành phần không bị tràn hoặc lệch bố cục.
+- File/commit liên quan: explore.css
+
+## Entry 16
+- Công cụ: Gemini, chatgpt
+- Ngày: 8/10/2026
+- Mục đích: Cải thiện trải nghiệm giao diện bài viết
+- Tóm tắt prompt: Yêu cầu đề xuất các hiệu ứng tương tác phù hợp cho card bài viết, nút bấm và hình ảnh nhằm tăng tính trực quan nhưng không gây rối mắt.
+- Đầu ra đã dùng: Hiệu ứng hover, chuyển động nhẹ và điều chỉnh trạng thái tương tác của các thành phần giao diện.
+- Cách kiểm chứng: Kiểm tra các hiệu ứng trên trình duyệt và bảo đảm không ảnh hưởng đến thao tác người dùng.
+- File/commit liên quan:explore.css  .
+
+## Entry 17
+- Công cụ: Gemini
+- Ngày: 31/10/2026
+- Mục đích: Khắc phục lỗi điều hướng và vị trí cuộn trang
+- Tóm tắt prompt: Yêu cầu kiểm tra lỗi vị trí cuộn khi mở trang chi tiết bài viết, điều chỉnh khoảng cách với header và xử lý các trường hợp nội dung được tải động.
+- Đầu ra đã dùng: Các phương án điều chỉnh vị trí cuộn và đồng bộ giao diện sau khi tải nội dung.
+- Cách kiểm chứng: Thử mở bài viết từ nhiều vị trí trên trang và kiểm tra vị trí hiển thị sau điều hướng.
+- File/commit liên quan: explore.js, explore.css  .
+
+## Entry 18
+- Công cụ: Gemini
+- Ngày: 02/11/2026
+- Mục đích: Hoàn thiện hiệu ứng tương tác card
+- Tóm tắt prompt: Yêu cầu điều chỉnh hiệu ứng card bài viết khi người dùng di chuyển chuột, tập trung vào hình ảnh, bóng đổ và màu sắc để tạo cảm giác tương tác rõ ràng.
+- Đầu ra đã dùng: Hiệu ứng hover và transition cho các thành phần card.
+- Cách kiểm chứng: Kiểm tra trạng thái mặc định và trạng thái hover trên từng card.
+- File/commit liên quan:  explore.css  .
+
+## Entry 19
+- Công cụ: Gemini
+- Ngày: 2/11/2026
+- Mục đích: Liên kết bài viết với tour du lịch
+- Tóm tắt prompt: Yêu cầu xây dựng chức năng điều hướng từ bài viết khám phá đến tour có liên quan, truyền ID tour để hiển thị đúng thông tin.
+- Đầu ra đã dùng: Logic mở chi tiết tour tương ứng với địa điểm hoặc bài viết đang xem.
+- Cách kiểm chứng: Kiểm tra ID tour được truyền và thông tin tour hiển thị chính xác.
+- File/commit liên quan: explore.js  , module Tour.
+
+## Entry 20
+- Công cụ: Gemini, claude 
+- Ngày: 2/11/2026
+- Mục đích: Tích hợp popup chi tiết tour
+- Tóm tắt prompt: Yêu cầu đề xuất cách mở popup chi tiết tour ngay trong module Khám phá điểm đến thay vì chuyển hoàn toàn sang trang khác.
+- Đầu ra đã dùng: Cơ chế mở popup hiển thị thông tin tour và các chức năng liên quan.
+- Cách kiểm chứng: Kiểm tra quá trình mở, đóng popup và điều hướng giữa bài viết với chi tiết tour.
+- File/commit liên quan: explore.js  , module tour.
+
+## Entry 21
+- Công cụ: Gemini
+- Ngày: 3/11/2026
+- Mục đích: Điều chỉnh giao diện banner
+- Tóm tắt prompt: Yêu cầu kiểm tra và điều chỉnh banner khám phá điểm đến để hình ảnh hiển thị đúng kích thước, cân đối với chiều rộng trang và không ảnh hưởng đến các thành phần bên dưới.
+- Đầu ra đã dùng: Điều chỉnh kích thước banner, vị trí hình ảnh và bố cục nội dung.
+- Cách kiểm chứng: Kiểm tra trên trình duyệt ở nhiều kích thước màn hình.
+- File/commit liên quan: explore.css, explore.js  .
+
+## Entry 22
+- Công cụ: Gemini, claude
+- Ngày: 3/11/2026
+- Mục đích: Hoàn thiện popup chi tiết tour
+- Tóm tắt prompt: Yêu cầu điều chỉnh popup chi tiết tour để hiển thị đúng trên module Khám phá điểm đến, xử lý nền trang phía sau và cải thiện trải nghiệm khi đóng popup.
+- Đầu ra đã dùng: Điều chỉnh overlay, vị trí popup và trạng thái giao diện khi mở, đóng.
+- Cách kiểm chứng: Kiểm tra popup ở nhiều vị trí cuộn trang và xác nhận giao diện trở về trạng thái ban đầu sau khi đóng.
+- File/commit liên quan: explore.css, explore.js
+
+## Entry 23
+- Công cụ: Gemini, chat gpt
+- Ngày: 4/11/2026
+- Mục đích: Khắc phục lỗi đường dẫn dữ liệu
+- Tóm tắt prompt: Yêu cầu kiểm tra lỗi tải dữ liệu JSON trên module Khám phá điểm đến, điều chỉnh đường dẫn tương đối và đồng bộ vị trí dữ liệu với cấu trúc thư mục dự án.
+- Đầu ra đã dùng: Điều chỉnh đường dẫn DATA_URL và IMG_BASE, bổ sung kiểm tra lỗi tải dữ liệu.
+- Cách kiểm chứng: Kiểm tra dữ liệu JSON được tải thành công và hình ảnh hiển thị đúng.
+- File/commit liên quan: explore.json, explore.js
+
+## Entry 24
+- Công cụ: Gemini
+- Ngày: 27/11/2026
+- Mục đích: Điều chỉnh banner hiển thị toàn chiều rộng
+- Tóm tắt prompt: Yêu cầu xử lý banner để hiển thị tràn chiều rộng viewport, không bị giới hạn bởi container nội dung và bảo đảm bố cục cân đối.
+- Đầu ra đã dùng: Điều chỉnh CSS chiều rộng banner, căn lề và cách hiển thị hình ảnh.
+- Cách kiểm chứng: Kiểm tra banner trên màn hình lớn và nhỏ, bảo đảm không xuất hiện thanh cuộn ngang.
+- File/commit liên quan: explore.css, explore.js, explore.json
+
+## Entry 25
+- Công cụ: Gemini, chatgpt
+- Ngày: 27/11/2026
+- Mục đích: Khắc phục lỗi thư viện ảnh bài viết
+- Tóm tắt prompt: Yêu cầu kiểm tra và sửa lỗi hiển thị thư viện ảnh trong bài viết khám phá, bảo đảm hình ảnh được tải đúng, không bị trùng lặp và hiển thị theo đúng thứ tự.
+- Đầu ra đã dùng: Điều chỉnh cấu trúc dữ liệu ảnh, đường dẫn ảnh và logic hiển thị gallery.
+- Cách kiểm chứng: Kiểm tra các bài viết có nhiều hình ảnh, đối chiếu thứ tự và nội dung ảnh.
+- File/commit liên quan:explore.json, explore.js
 
