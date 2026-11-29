@@ -3,29 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Quy định hoàn/hủy | VivuGo</title>
+  <title>Quy định hoàn, hủy dịch vụ | VivuGo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="../css/help.css">
 </head>
-<body>
-  <main class="help-page">
-    <header class="help-hero"><h1>Quy định hoàn/hủy</h1></header>
-    <section class="help-section">
-      <span class="help-number">02</span><div>
-        <h2>Điều kiện áp dụng</h2>
-        <p>Điều kiện đổi, hủy và hoàn tiền được áp dụng theo từng dịch vụ và nhà cung cấp. Thời hạn yêu cầu, phí hủy và khoản tiền được hoàn (nếu có) được hiển thị trong phần chi tiết dịch vụ hoặc trước khi bạn xác nhận đặt chỗ.</p>
-        <ul>
-          <li>Vui lòng kiểm tra chính sách riêng của dịch vụ trước khi xác nhận. Một số dịch vụ có thời hạn hủy miễn phí; một số dịch vụ có thể không hỗ trợ hủy hoặc hoàn tiền.</li>
-          <li>Đặt chỗ đã bắt đầu, đã sử dụng hoặc khách không đến đúng giờ có thể không đủ điều kiện hủy/hoàn tiền. Đặt phòng có ngày nhận phòng là hôm nay không thể tự hủy trên Lịch của tôi.</li>
-          <li>Nếu nhà cung cấp thay đổi hoặc hủy dịch vụ, VivuGo sẽ thông báo và hướng dẫn phương án xử lý theo điều kiện của dịch vụ đó.</li>
-          <li>Để gửi yêu cầu hỗ trợ, hãy cung cấp mã đặt chỗ và thông tin liên hệ đã đăng ký. Yêu cầu chỉ được xem là hoàn tất khi bạn nhận được xác nhận xử lý.</li>
-        </ul>
-        <h2>Gửi yêu cầu hủy</h2>
-        <p>Mở đặt chỗ trong mục <strong>Lịch của tôi</strong> và chọn hủy nếu dịch vụ còn đủ điều kiện. Khoản hoàn tiền đủ điều kiện sẽ được xử lý theo phương thức thanh toán ban đầu và thời gian xử lý của đơn vị thanh toán.</p>
-      </div>
+<body class="site-body">
+
+  <main class="help-main">
+    <section class="banner-help banner-help--refund">
+    <div class="banner-content">
+      <h1 class="page-title">QUY ĐỊNH HOÀN/HỦY DỊCH VỤ</h1>
+      <p class="page-desc">Điều kiện đổi, hủy và hoàn tiền áp dụng theo từng dịch vụ và nhà cung cấp.</p>
+    </div>
     </section>
+
+    <div class="vivugo-container">
+      <section class="help-card">
+        <div class="help-card-head"><span class="help-icon"><i class="fa-solid fa-scale-balanced"></i></span><h2>Nguyên tắc chung</h2></div>
+        <div class="principle-grid">
+          <div class="principle is-free"><i class="fa-regular fa-circle-check"></i><strong>Hủy miễn phí</strong><p>Trong thời hạn quy định.</p></div>
+          <div class="principle is-fee"><i class="fa-solid fa-coins"></i><strong>Hủy có phí</strong><p>Phí 01 đêm hoặc theo %.</p></div>
+          <div class="principle is-none"><i class="fa-solid fa-ban"></i><strong>Không hoàn</strong><p>Đã dùng hoặc gói không hoàn.</p></div>
+        </div>
+      </section>
+
+      <section class="help-card">
+        <div class="help-card-head"><span class="help-icon"><i class="fa-regular fa-clock"></i></span><h2>Mốc thời gian hủy thường gặp</h2></div>
+        <div class="table-scroll">
+          <table class="amenity-table">
+            <thead><tr><th>Dịch vụ</th><th>Miễn phí</th><th>Hủy muộn</th></tr></thead>
+            <tbody>
+              <tr><td>Khách sạn</td><td>Trước 48 đến 72 giờ</td><td>Phí 01 đêm đầu</td></tr>
+              <tr><td>Villa, resort</td><td>Trước 7 ngày</td><td>Phí 50% tổng tiền</td></tr>
+              <tr><td>Lễ, Tết, cao điểm</td><td>Có thể không hoàn</td><td>Đặt cọc</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="help-grid">
+      <section class="help-card">
+        <div class="help-card-head"><span class="help-icon"><i class="fa-regular fa-paper-plane"></i></span><h2>Cách gửi yêu cầu hủy</h2></div>
+        <ol class="step-list">
+          <li><div><strong>Mở Lịch của tôi</strong><span>Chọn đặt chỗ cần hủy.</span></div></li>
+          <li><div><strong>Kiểm tra điều kiện</strong><span>Xem thời hạn và khoản phí.</span></div></li>
+          <li><div><strong>Xác nhận hủy</strong><span>Chờ thông báo xử lý.</span></div></li>
+          <li><div><strong>Nhận hoàn tiền</strong><span>Về phương thức thanh toán ban đầu.</span></div></li>
+        </ol>
+      </section>
+
+      <section class="help-card">
+        <div class="help-card-head"><span class="help-icon"><i class="fa-regular fa-circle-xmark"></i></span><h2>Trường hợp không thể tự hủy</h2></div>
+        <ul class="help-list">
+          <li>Ngày nhận phòng là hôm nay.</li>
+          <li>Đã bắt đầu, đã sử dụng hoặc đã hoàn tất.</li>
+          <li>Không đến đúng giờ nhận dịch vụ.</li>
+          <li>Gói giá đặc biệt không hoàn hủy.</li>
+        </ul>
+      </section>
+
+      <section class="help-card">
+        <div class="help-card-head"><span class="help-icon"><i class="fa-solid fa-money-bill-transfer"></i></span><h2>Hoàn tiền</h2></div>
+        <ul class="help-list">
+          <li>Hoàn về đúng phương thức thanh toán ban đầu.</li>
+          <li>Thời gian về tài khoản thường vài ngày làm việc.</li>
+          <li>Phí ngân hàng (nếu có) do đơn vị thanh toán áp dụng.</li>
+        </ul>
+      </section>
+
+      <section class="help-card">
+        <div class="help-card-head"><span class="help-icon"><i class="fa-solid fa-rotate"></i></span><h2>Khi nhà cung cấp thay đổi hoặc hủy</h2></div>
+        <p class="help-text">VivuGo thông báo và đề xuất đổi ngày, đổi dịch vụ tương đương hoặc hoàn tiền theo điều kiện của dịch vụ.</p>
+      </section>
+    </div>
   </main>
 </body>
 </html>

@@ -1,44 +1,314 @@
-:root {
-  --help-blue: #008fe5;
-  --help-ink: #1f2937;
-  --help-muted: #64748b;
-  --help-line: #e2e8f0;
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+a { text-decoration: none; color: inherit; }
+h1, h2, h3, h4, p { margin: 0; }
+
+.site-body {
+  font-family: "Inter", sans-serif;
+  background: #FFFFFF;
+  color: #1F2937;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-body { margin: 0; background: #f7fbff; color: var(--help-ink); font: 15px/1.75 Inter, "Be Vietnam Pro", sans-serif; }
-a { color: var(--help-blue); }
-.help-page { width: min(1080px, calc(100% - 40px)); margin: 32px auto 64px; }
-.help-hero { padding: clamp(28px, 6vw, 64px); color: #fff; background: linear-gradient(120deg, #006fba, #008fe5 62%, #22a4ec); box-shadow: 0 18px 44px #007bc522; text-align: center; }
-.help-kicker { margin: 0 0 12px; color: #ccecff; font: 800 12px/1.4 "Be Vietnam Pro", sans-serif; letter-spacing: .14em; }
-.help-hero h1 { margin: 0; font: 800 clamp(30px, 5vw, 48px)/1.2 "Be Vietnam Pro", sans-serif; }
-.help-shortcuts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: -22px 24px 28px; position: relative; }
-.help-shortcuts a { display: flex; min-height: 72px; align-items: center; justify-content: center; padding: 14px; border: 1px solid var(--help-line); background: #fff; box-shadow: 0 8px 24px #17324d0b; color: #23415f; font: 700 13px/1.45 "Be Vietnam Pro", sans-serif; text-align: center; text-decoration: none; }
-.help-shortcuts a:hover, .help-shortcuts a:focus-visible { border-color: #80cfff; color: var(--help-blue); }
-.help-section { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 20px; margin: 18px 0; padding: clamp(22px, 4vw, 36px); border: 1px solid var(--help-line); background: #fff; box-shadow: 0 8px 24px #18324d08; scroll-margin-top: 24px; }
-.help-number { display: grid; width: 44px; height: 44px; place-items: center; background: #e8f5ff; color: var(--help-blue); font: 800 14px "Be Vietnam Pro", sans-serif; }
-.help-section h2, .help-contact h2 { margin: 0 0 14px; color: #17324d; font: 800 clamp(20px, 3vw, 26px)/1.35 "Be Vietnam Pro", sans-serif; }
-.help-section h3 { margin: 24px 0 6px; color: #214669; font: 700 16px/1.5 "Be Vietnam Pro", sans-serif; }
-.help-section .faq-subhead { margin-top: 30px; }
-.help-section p { margin: 0 0 12px; }
-.help-section p:last-child { margin-bottom: 0; }
-.help-section ul { margin: 10px 0 16px; padding-left: 22px; }
-.help-section li { margin: 7px 0; padding-left: 3px; }
-.policy-updated { color: var(--help-muted); font-size: 13px; }
-.help-section details { border-top: 1px solid var(--help-line); }
-.help-section details:last-child { border-bottom: 1px solid var(--help-line); }
-.help-section summary { position: relative; padding: 16px 34px 16px 0; color: #214669; font-weight: 700; cursor: pointer; list-style: none; }
-.help-section summary::-webkit-details-marker { display: none; }
-.help-section summary::after { content: "+"; position: absolute; top: 13px; right: 4px; color: var(--help-blue); font-size: 22px; font-weight: 500; }
-.help-section details[open] summary::after { content: "−"; }
-.help-section details p { padding: 0 32px 16px 0; color: var(--help-muted); }
-@media (max-width: 760px) {
-  .help-page { width: min(100% - 28px, 640px); margin: 18px auto 36px; }
-  .help-shortcuts { grid-template-columns: repeat(2, 1fr); margin: -16px 12px 20px; gap: 9px; }
-  .help-shortcuts a { min-height: 62px; font-size: 12px; }
-  .help-section { grid-template-columns: 1fr; gap: 12px; padding: 22px 18px; }
+h1, h2, h3, h4 { font-family: "Be Vietnam Pro", "Inter", sans-serif; color: #1F2937; }
+a:focus-visible, summary:focus-visible { outline: 2px solid #008FE5; outline-offset: 2px; }
+
+/* ---------- CONTAINER ---------- */
+.vivugo-container { max-width: 1200px; margin: 0 auto; }
+.help-main { padding: 0 0 48px; }
+.help-main .vivugo-container { max-width: 1000px; }   /* muốn rộng bằng trang hotel thì đổi thành 1200px */
+
+/* Banner */
+.banner-help {
+  --help-banner-img: none;       
+  --help-mountain: block;       
+  --help-overlay: .45;         
+
+  position: relative;
+  overflow: hidden;
+  margin: var(--header-h, 0px) 0 24px;
+  width: 100%;
+  height: 210px;
+  padding: 20px 40px;                
+  display: flex;
+  align-items: center;
+  justify-content: center;      
+  text-align: center;
+  padding: 40px;
+  background-image:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, .35) 0%, rgba(0, 0, 0, 0) 70%),   /* làm tối thêm vùng sau chữ */
+    linear-gradient(rgba(0, 0, 0, var(--help-overlay)), rgba(0, 0, 0, var(--help-overlay))), /* lớp phủ mờ đều */
+    var(--help-banner-img),
+    linear-gradient(180deg, #E2BF86 0 48%, #DDA56B 48% 60%, #368FBF 60% 80%, #2E7599 80% 100%); /* nền dự phòng */
+  background-size: 100% 100%, 100% 100%, cover, 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
 }
-@media (max-width: 420px) {
-  .help-shortcuts { margin-left: 4px; margin-right: 4px; }
+.banner-help::before, .banner-help::after {
+  content: "";
+  display: var(--help-mountain);
+  position: absolute;
+  bottom: 40%;
+  background: #4A7396;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.banner-help::before { right: 8%; width: 420px; height: 210px; }
+.banner-help::after  { right: 32%; width: 300px; height: 150px; background: #5B84A6; }
+
+.banner-content { 
+  position: relative; 
+  z-index: 1; 
+  max-width: 760px; 
+}
+
+/* Tiêu đề: trắng */
+.banner-help .page-title {
+  color: #FFFFFF;
+  font-size: 32px;
+  font-weight: bold;
+  max-width: 100%;
+  margin: 0 auto 12px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .45);
+}
+/* Dòng nhỏ dưới tiêu đề: vàng */
+.banner-help .page-desc {
+  color: #FFC94D;
+  font-size: 14px;
+  font-weight: bold;
+  max-width: 560px;
+  margin: 0 auto;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .5);
+}
+
+/*ẢNH RIÊNG CHO TỪNG TRANG */
+.banner-help--guide {
+  --help-banner-img: url("../assets/help/slider-guide.jpg");
+  --help-mountain: none;
+}
+.banner-help--refund {
+  --help-banner-img: url("../assets/help/slider-refund.jpg");
+  --help-mountain: none;
+}
+.banner-help--faq {
+  --help-banner-img: url("../assets/help/slider-faq.jpg");
+  --help-mountain: none;
+}
+.banner-help--policy {
+  --help-banner-img: url("../assets/help/slider-policy.jpg");
+  --help-mountain: none;
+}
+
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.help-grid--top { align-items: start; }
+.help-col { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 16px; 
+  min-width: 0; }
+.help-col > .help-card { flex: 1; }
+.help-grid > .help-card, .help-col > .help-card { margin-bottom: 0; }
+
+/* ---------- CARD ---------- */
+.help-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 2px 8px rgba(17, 24, 39, .08);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.help-card-head { 
+  display: flex; 
+  align-items: center; 
+  gap: 12px; 
+  margin-bottom: 12px; 
+}
+.help-card-head h2 { 
+  font-size: 17px; 
+  font-weight: bold; 
+  line-height: 1.3; 
+}
+.help-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #F3FAFF;
+  color: #008FE5;
+  font-size: 16px;
+}
+.help-text { font-size: 14px; color: #1F2937; line-height: 1.5; }
+
+/* ---------- DANH SÁCH CHẤM ---------- */
+.help-list { display: flex; flex-direction: column; gap: 4px; }
+.help-list li { position: relative; padding-left: 18px; font-size: 14px; line-height: 1.5; }
+.help-list li::before { content: "•"; position: absolute; left: 4px; }
+
+/* ---------- CÁC BƯỚC (số xanh) ---------- */
+.step-list { display: flex; flex-direction: column; gap: 12px; counter-reset: step; }
+.step-list li { display: flex; gap: 12px; align-items: flex-start; counter-increment: step; }
+.step-list li::before {
+  content: counter(step);
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 10px;
+  background: #008FE5;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: bold;
+  display: grid;
+  place-items: center;
+}
+.step-list strong { display: block; font-size: 14px; color: #1F2937; }
+.step-list span { display: block; font-size: 13px; color: #6B7280; margin-top: 1px; }
+
+/* ---------- BẢNG ---------- */
+.table-scroll { overflow-x: auto; }
+.amenity-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.amenity-table th, .amenity-table td {
+  border: 1px solid #E5E7EB;
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+}
+.amenity-table th { 
+  background: #FCE3B8; 
+  color: #000; 
+  font-weight: bold; 
+}
+
+/* ---------- NGUYÊN TẮC CHUNG (3 ô nhỏ) ---------- */
+.principle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.principle {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid #E5E7EB;
+  padding: 12px 14px;
+}
+.principle i { font-size: 16px; }
+.principle strong { font-size: 14px; }
+.principle p { font-size: 13px; color: #6B7280; }
+.principle.is-free i { color: #16A34A; }
+.principle.is-fee i { color: #FF9D16; }
+.principle.is-none i { color: #E43900; }
+
+/* ---------- FAQ (accordion) ---------- */
+.faq-item {
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  background: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(17, 24, 39, .08);
+  margin-bottom: 8px;
+}
+.faq-item:last-child { margin-bottom: 0; }
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid #1F2937;
+  border-bottom: 2px solid #1F2937;
+  transform: rotate(45deg);
+  margin-top: -3px;
+  transition: transform .15s ease;
+}
+.faq-item[open] summary { color: #008FE5; }
+.faq-item[open] summary::after { transform: rotate(-135deg); margin-top: 3px; border-color: #008FE5; }
+.faq-item p { padding: 0 16px 12px; font-size: 14px; color: #6B7280; line-height: 1.6; }
+.faq-item strong { color: #1F2937; }
+
+/* =========================================================
+   CHÍNH SÁCH BẢO MẬT  (gọn hơn + chia 2 cột)
+   ========================================================= */
+.policy-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  background: #F3FAFF;
+  border: 1px solid #BAE6FD;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 13px;
+  color: #6B7280;
+  margin-bottom: 6px;
+}
+.policy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+}
+.policy-article { 
+  padding: 14px 0; 
+  border-top: 1px solid #E5E7EB; 
+  min-width: 0; 
+}
+.policy-article.is-full { grid-column: 1 / -1; }
+.policy-article:first-of-type { 
+  border-top: none; 
+  padding-top: 6px; 
+}
+.policy-article h2 { 
+  font-size: 17px; 
+  font-weight: bold; 
+  margin-bottom: 10px; 
+}
+.policy-intro { 
+  font-size: 14px; 
+  margin-bottom: 8px; 
+}
+.clause-list { 
+  display: flex; 
+  flex-direction: 
+  column; gap: 6px; 
+}
+.clause-list li { display: grid; grid-template-columns: 34px 1fr; font-size: 14px; line-height: 1.5; }
+.clause-list b { color: #008FE5; font-weight: bold; }
+.clause-list a, .policy-article a { color: #008FE5; }
+.policy-article .table-scroll { margin-bottom: 2px; }
+
+/*RESPONSIVE*/
+@media (max-width: 1240px) { .vivugo-container { padding: 0 20px; } }
+@media (max-width: 1024px) {
+  .banner-help::before { width: 300px; height: 150px; }
+  .banner-help::after  { width: 210px; height: 105px; }
+}
+@media (max-width: 900px) {
+  .help-grid, .policy-grid { grid-template-columns: 1fr; }
+  .policy-grid { gap: 0; }
+}
+@media (max-width: 768px) { .principle-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .vivugo-container { padding: 0 16px; }
+  .banner-help { height: 260px; padding: 20px; }
+  .banner-help .page-title { font-size: 26px; }
+  .banner-help .page-desc { font-size: 14px; }
+  .banner-help::before { width: 200px; height: 100px; }
+  .banner-help::after  { width: 140px; height: 70px; }
+  .help-card { padding: 16px; }
+  .amenity-table th, .amenity-table td { padding: 6px 8px; font-size: 13px; }
+  .clause-list li { grid-template-columns: 30px 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

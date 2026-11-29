@@ -1277,3 +1277,65 @@ input:focus-visible {
 }
 .success-body { position: relative; }
 .success-body > .success-x { position: absolute; top: 12px; right: 12px; margin: 0; z-index: 2; }
+
+/*Bổ sung responsive*/
+/* Container có lề hai bên khi màn hình hẹp */
+@media (max-width: 1240px) {
+  .vivugo-container { padding: 0 20px; }
+}
+
+@media (max-width: 860px) {
+  /* Hai nhóm lọc xếp dọc, không còn chia đôi chiều ngang */
+  .filter-row {
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 8px;
+  }
+
+  /* Mỗi nhóm pill chạy 1 hàng, vuốt ngang được (ẩn thanh cuộn) */
+  .pill-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pill-group::-webkit-scrollbar { display: none; }
+  .filter-pill { flex: none; white-space: nowrap; }
+}
+
+@media (max-width: 600px) {
+  .vivugo-container { padding: 0 16px; }
+
+  /* Banner */
+  .banner-car, .banner-hotel { height: 260px; padding: 20px; }
+  .banner-car .page-title,
+  .banner-hotel .page-title { font-size: 26px; }
+  .page-desc { font-size: 14px; }
+
+  /* Thanh tìm kiếm: ô nhập full dòng, 2 nút chia đôi dòng dưới */
+  .search-panel { padding: 16px; margin: 16px 0; }
+  .search-field { flex: 1 1 100%; }
+  .search-btn { flex: 1 1 0; }
+
+  /* Thanh kết quả + sắp xếp */
+  .result-bar { margin: 8px 0 12px; }
+  .sort-dropdown { max-width: 100%; }
+
+  /* Popup: sát mép hơn, bớt padding */
+  .modal-overlay { padding: 10px; }
+  .modal-header { padding: 16px 16px 0; }
+  .booking-info { margin: 14px 16px; }
+  .booking-form { padding: 0 16px 18px; }
+  .detail-header { padding: 14px 16px 0; }
+  .detail-body { padding: 0 16px 18px; }
+  .detail-header h2 { padding-right: 36px; } /* tránh đè nút × */
+
+  /* Bảng tiện ích: cột tiêu đề gọn lại */
+  .amenity-table th { width: 96px; padding: 8px 8px; font-size: 13px; }
+  .amenity-table td { padding: 8px 10px; font-size: 13px; }
+
+  /* Footer thẻ khách sạn / xe: nút không bị tràn */
+  .hotel-foot, .car-foot { flex-wrap: wrap; }
+}

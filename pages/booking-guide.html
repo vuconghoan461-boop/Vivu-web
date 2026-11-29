@@ -7,21 +7,81 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="../css/help.css">
 </head>
-<body>
-  <main class="help-page">
-    <header class="help-hero"><h1>Hướng dẫn đặt vé</h1></header>
-    <section class="help-section">
-      <span class="help-number">01</span><div>
-        <h2>Các bước đặt dịch vụ</h2>
-        <p><strong>Bước 1.</strong> Đăng nhập tài khoản VivuGo, sau đó chọn khách sạn, tour du lịch, thuê xe hoặc dịch vụ di chuyển.</p>
-        <p><strong>Bước 2.</strong> Chọn dịch vụ phù hợp, ngày đi hoặc lưu trú, số lượng khách và các tùy chọn đi kèm.</p>
-        <p><strong>Bước 3.</strong> Điền chính xác thông tin người đặt và hành khách theo biểu mẫu. Tùy dịch vụ, bạn có thể cần cung cấp email, số điện thoại hoặc thông tin giấy tờ để xác nhận hành trình.</p>
-        <p><strong>Bước 4.</strong> Kiểm tra tên dịch vụ, ngày đi, số lượng, thông tin liên hệ, tổng chi phí và điều kiện áp dụng trước khi xác nhận.</p>
-        <p>Sau khi đặt chỗ thành công, mã đặt chỗ và thông tin hành trình sẽ được lưu trong mục <strong>Lịch của tôi</strong>. Hãy giữ lại mã này để tra cứu hoặc liên hệ hỗ trợ.</p>
+<body class="site-body">
+
+  <main class="help-main">
+    <section class="banner-help banner-help--guide">
+      <div class="banner-content">
+        <h1 class="page-title">HƯỚNG DẪN ĐẶT VÉ TRÊN WEBSITE VIVUGO</h1>
+        <p class="page-desc">Từ chọn dịch vụ đến thanh toán, cho khách sạn, thuê xe, tour và di chuyển.</p>
       </div>
     </section>
+
+    <div class="vivugo-container">
+      <div class="help-grid">
+        <section class="help-card">
+          <div class="help-card-head"><span class="help-icon"><i class="fa-solid fa-list-check"></i></span><h2>Các bước đặt dịch vụ</h2></div>
+          <ol class="step-list">
+            <li><div><strong>Đăng nhập tài khoản</strong><span>Để lưu đặt chỗ vào Lịch của tôi.</span></div></li>
+            <li><div><strong>Tìm và chọn dịch vụ</strong><span>Dùng ô tìm kiếm và bộ lọc, xem chi tiết và chính sách.</span></div></li>
+            <li><div><strong>Chọn ngày và số lượng</strong><span>Ngày, số đêm hoặc số ngày, số phòng, số khách.</span></div></li>
+            <li><div><strong>Điền thông tin người đặt</strong><span>Họ tên, số điện thoại, email, yêu cầu riêng.</span></div></li>
+            <li><div><strong>Kiểm tra và thanh toán</strong><span>Xem lại tổng tiền, chọn phương thức rồi xác nhận.</span></div></li>
+            <li><div><strong>Nhận xác nhận</strong><span>Mã đặt chỗ và thông tin lưu trong Lịch của tôi.</span></div></li>
+          </ol>
+        </section>
+
+        <div class="help-col">
+          <section class="help-card">
+            <div class="help-card-head"><span class="help-icon"><i class="fa-regular fa-building"></i></span><h2>Đặt khách sạn, resort, villa</h2></div>
+            <ul class="help-list">
+              <li>Chọn thành phố và loại hình Hotel, Villa, Resort.</li>
+              <li>Xem ảnh, danh sách phòng, tiện ích, chính sách rồi bấm Đặt phòng này.</li>
+              <li>Số khách tối đa theo sức chứa hạng phòng.</li>
+              <li>Giờ nhận và trả phòng thường là 14:00 và 12:00.</li>
+            </ul>
+          </section>
+
+          <section class="help-card">
+            <div class="help-card-head"><span class="help-icon"><i class="fa-solid fa-car"></i></span><h2>Thuê xe ô tô, xe máy</h2></div>
+            <ul class="help-list">
+              <li>Chọn loại xe, thành phố, số chỗ, điểm nhận và điểm trả.</li>
+              <li>Có thể trả xe ở địa điểm khác, chọn thêm tài xế nếu cần.</li>
+              <li>Mang giấy tờ tùy thân và giấy phép lái xe khi nhận xe.</li>
+            </ul>
+          </section>
+        </div>
+
+      </div>
+
+        <section class="help-card">
+          <div class="help-card-head"><span class="help-icon"><i class="fa-solid fa-credit-card"></i></span><h2>Phương thức thanh toán</h2></div>
+          <div class="table-scroll">
+            <table class="amenity-table">
+              <thead><tr><th>Phương thức</th><th>Ghi chú</th></tr></thead>
+              <tbody>
+                <tr><td>VietQR</td><td>Quét mã bằng ứng dụng ngân hàng</td></tr>
+                <tr><td>Visa / Mastercard</td><td>Thẻ quốc tế</td></tr>
+                <tr><td>Thẻ tín dụng</td><td>Theo hạn mức thẻ</td></tr>
+                <tr><td>Ví MoMo</td><td>Thanh toán qua ứng dụng</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="help-card">
+          <div class="help-card-head"><span class="help-icon"><i class="fa-solid fa-triangle-exclamation"></i></span><h2>Lưu ý quan trọng</h2></div>
+          <ul class="help-list">
+            <li>Kiểm tra kỹ họ tên, số điện thoại, email.</li>
+            <li>Đặt chỗ ngày sử dụng là hôm nay không thể tự hủy.</li>
+            <li>Nếu lỗi thanh toán, kiểm tra Lịch của tôi trước khi đặt lại.</li>
+          </ul>
+        </section>
+
+    </div>
   </main>
 </body>
 </html>
