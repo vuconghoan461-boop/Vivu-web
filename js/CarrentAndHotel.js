@@ -33,12 +33,18 @@ function openModal(overlayId) {
 function closeModal(overlayId) {
   document.getElementById(overlayId).classList.remove("is-open");
 }
+// Đổi Date -> "yyyy-mm-dd" theo giờ máy (không bị lệch múi giờ)
+function dateToString(date) {
+  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 10);
+}
+function todayString() {
+  return dateToString(new Date());
+}
 
 /*JS CỦA MODULE CON: CARRENT*/
 let CARS = [];
 let currentCarId = null;
-let promoApplied = false;
-let promoPercent = 0;   // % giảm của mã ưu đãi khách sạn đang áp dụng
 
 /* Khởi tạo carrent */
 document.addEventListener("DOMContentLoaded", () => {
@@ -363,13 +369,12 @@ function openBookingModal(carId) {
   const car = CARS.find(c => c.id === Number(carId));
   if (!car) return;
   currentCarId = car.id;
-  promoApplied = false;
 
   document.getElementById("bookingForm").reset();
   VGBookings.prefill({ name: "renterName", phone: "renterPhone" });
   document.getElementById("bookingCarName").textContent = car.name;
   document.getElementById("bookingProvider").textContent = `Đơn vị cung cấp: ${car.provider}`;
-  document.getElementById("bookingPerks").textContent = car.perks;
+  document.getElementById("bookingPerks").textContent = car.perks || "";
   document.getElementById("bookingPricePerDay").innerHTML =
     `${formatCurrency(car.price)}<small>${car.priceUnit}</small>`;
 
@@ -402,33 +407,17 @@ function updateSummary() {
 
   const base = car.price * days;
   const driverFee = withDriver ? 500000 * days : 0;
-  const subtotal = base + driverFee;
-  const discount = promoApplied ? Math.round(subtotal * 0.1) : 0;
 
   document.getElementById("sumBase").textContent = formatCurrency(base);
   document.getElementById("sumDriverRow").style.display = withDriver ? "flex" : "none";
   document.getElementById("sumDriver").textContent = formatCurrency(driverFee);
-  document.getElementById("sumPromoRow").style.display = promoApplied ? "flex" : "none";
-  document.getElementById("sumPromo").textContent = "-" + formatCurrency(discount);
   document.getElementById("totalLabel").textContent = `Tổng tiền (${days} ngày)`;
-  document.getElementById("totalAmount").textContent = formatCurrency(subtotal - discount);
+  document.getElementById("totalAmount").textContent = formatCurrency(base + driverFee);
 }
 
 function initBookingForm() {
   document.getElementById("rentalDays").addEventListener("change", updateSummary);
   document.getElementById("withDriver").addEventListener("change", updateSummary);
-
-  document.getElementById("applyPromo").addEventListener("click", () => {
-    const code = document.getElementById("promoCode").value.trim().toUpperCase();
-    if (code === "VIVU10") {
-      promoApplied = true;
-    } else {
-      promoApplied = false;
-      alert("Mã ưu đãi không hợp lệ hoặc đã hết hạn.");
-    }
-    updateSummary();
-  });
-
   document.getElementById("bookingForm").addEventListener("submit", (e) => {
     e.preventDefault();
     if (!VGBookings.requireLogin()) return;
@@ -454,11 +443,9 @@ function initBookingForm() {
     // Tính tiền bằng đúng công thức của updateSummary()
     const base = car.price * days;
     const driverFee = withDriver ? 500000 * days : 0;
-    const discount = promoApplied ? Math.round((base + driverFee) * 0.1) : 0;
-    const total = base + driverFee - discount;
+    const total = base + driverFee;
     const lines = [{ label: `Thuê xe × ${days} ngày (${formatCurrency(car.price)}/ngày)`, amount: base }];
     if (driverFee) lines.push({ label: `Tài xế × ${days} ngày`, amount: driverFee });
-    if (discount) lines.push({ label: "Mã ưu đãi VIVU10 (-10%)", amount: -discount });
 
     const user = VGBookings.currentUser();
     const saved = VGBookings.save({
@@ -557,18 +544,15 @@ function initModals() {
 
 /* JS MODULE CON: HOTEL */
 let HOTELS = [];
-let PROMOS = [];
 let currentHotel = null;
 let currentRoom = null;
 
 // Bộ lọc đang chọn
 const filters = { city: "all", type: "all" };
 
-/* ---------- Hàm hỗ trợ nhỏ ---------- */
 function money(n) {
   return Math.round(n).toLocaleString("vi-VN") + "đ";
 }
-
 // Bỏ dấu để gõ "ha noi" vẫn tìm ra "Hà Nội"
 function removeAccent(text) {
   return text.toLowerCase().normalize("NFD")
@@ -590,7 +574,6 @@ function imageHTML(hotel, index, label) {
   return `<div class="image-box" data-label="${label}">${img}</div>`;
 }
 
-/* ---------- 2. TẢI DỮ LIỆU ---------- */
 function loadHotels() {
   fetch("../../data/hotel.json")
     .then(res => {
@@ -599,8 +582,6 @@ function loadHotels() {
     })
     .then(data => {
       HOTELS = data.Hotels;
-      PROMOS = data.promoCodes;
-
       // Giá sau giảm = giá gốc × (1 − %giảm / 100), tính riêng cho từng phòng
       HOTELS.forEach(h => {
         h.discount = Number(h.discount) || 0;
@@ -609,12 +590,11 @@ function loadHotels() {
           r.price = Math.round(r.priceOriginal * (1 - r.discount / 100));
         });
       });
-
       renderHotels();
     });
 }
 
-/* ---------- 3. TÌM KIẾM + LỌC + SẮP XẾP ---------- */
+/*Tìm kiếm, lọc và sắp xếp*/
 function getFilteredHotels() {
   const keyword = removeAccent(document.getElementById("keyword").value.trim());
   const sortType = document.getElementById("Sort").value;
@@ -631,13 +611,11 @@ function getFilteredHotels() {
     if (sortType === "priceDesc") return getCheapestRoom(b).price - getCheapestRoom(a).price;
     if (sortType === "az") return a.name.localeCompare(b.name, "vi");
     if (sortType === "za") return b.name.localeCompare(a.name, "vi");
-    return b.reviews - a.reviews;   // mặc định: phổ biến nhất
+    return b.booked - a.booked;  // mặc định: phổ biến nhất
   });
-
   return list;
 }
 
-// Bấm 1 nút trong nhóm pill -> đổi màu active + lưu bộ lọc
 function setupPillGroup(groupId, key, dataName) {
   const buttons = document.querySelectorAll(`#${groupId} .filter-pill`);
   buttons.forEach(btn => {
@@ -657,14 +635,15 @@ function resetFilters() {
   document.querySelector("#categoryHotels .filter-pill").click();   // nút "Tất cả loại hình"
 }
 
-/* ---------- 4. DANH SÁCH KHÁCH SẠN ---------- */
+/* Hiển thị danh sách khách sạn */
 function hotelCardHTML(hotel) {
   const room = getCheapestRoom(hotel);
   const stars = "★".repeat(hotel.stars) + "☆".repeat(5 - hotel.stars);
 
-  const ratingText = hotel.reviews > 0
-    ? `★ ${hotel.rating}<span>/${hotel.ratingMax} (${hotel.reviews.toLocaleString("vi-VN")})</span>`
-    : "Chưa có đánh giá";
+  const bookedText = `${hotel.booked.toLocaleString("vi-VN")} lượt đặt`;
+  const ratingText = hotel.rating > 0
+    ? `★ ${hotel.rating.toFixed(1)}<span>/${hotel.ratingMax} · ${bookedText}</span>`
+    : `Chưa có đánh giá<span> · ${bookedText}</span>`;
 
   const oldPrice = room.discount
     ? `<span class="price-old-row">
@@ -711,7 +690,7 @@ function renderHotels() {
   document.getElementById("resultCount").textContent = `Tìm thấy ${list.length} khách sạn phù hợp`;
 }
 
-/* ---------- 5. POPUP CHI TIẾT KHÁCH SẠN ---------- */
+/* Popup chi tiết khách sạn*/
 /*Sửa chỗ chính sách*/
 const POLICY_GROUPS = [
   { key: "pickup", title: "Nhận phòng & trả phòng", icon: "fa-right-left", cls: "" },
@@ -730,7 +709,6 @@ function policyHTML(policy) {
     .join("");
 }
 
-/*-----*/
 function openHotelDetail(hotelId) {
   const hotel = HOTELS.find(h => h.id === hotelId);
   if (!hotel) return;
@@ -823,11 +801,10 @@ function switchTab(btn, panelId) {
   document.getElementById(panelId).classList.add("is-active");
 }
 
-/* ---------- 6. POPUP FORM ĐẶT PHÒNG ---------- */
+/*Hiên form đặt phòng*/
 function openBooking(roomIndex) {
   if (!VGBookings.requireLogin()) return;   // đặt phòng cần đăng nhập để lưu vào "Lịch của tôi"
   currentRoom = currentHotel.rooms[roomIndex];
-  promoPercent = 0;
   document.getElementById("bookingForm").reset();
   VGBookings.prefill({ name: "renterName", phone: "renterPhone", email: "renterEmail" });
   document.getElementById("bookingHotel").textContent = currentHotel.name;
@@ -846,28 +823,16 @@ function openBooking(roomIndex) {
 }
 
 // Tiền = giá phòng × số đêm × số phòng
+// Tiền = giá phòng × số đêm × số phòng
 function updateHotelSummary() {
   const nights = Number(document.getElementById("nights").value);
   const rooms = Math.max(1, Number(document.getElementById("roomQty").value) || 1);
-  const base = currentRoom.price * nights * rooms;
-  const discount = Math.round(base * promoPercent / 100);
-  const total = base - discount;
+  const total = currentRoom.price * nights * rooms;
 
   document.getElementById("sumLabel").textContent = `Tạm tính (${rooms} phòng × ${nights} đêm)`;
-  document.getElementById("sumBase").textContent = money(base);
-  document.getElementById("sumPromoRow").style.display = discount ? "" : "none";
-  document.getElementById("sumPromo").textContent = "-" + money(discount);
+  document.getElementById("sumBase").textContent = money(total);
   document.getElementById("totalAmount").textContent = money(total);
   return total;
-}
-
-function applyPromo() {
-  const code = document.getElementById("promoCode").value.trim().toUpperCase();
-  const promo = PROMOS.find(p => p.code === code);
-
-  promoPercent = promo ? promo.percent : 0;
-  if (!promo && code !== "") alert("Mã ưu đãi không hợp lệ hoặc đã hết hạn.");
-  updateHotelSummary();
 }
 
 function submitBooking(e) {
@@ -905,8 +870,6 @@ function submitBooking(e) {
   const base = currentRoom.price * nights * rooms;
   const total = updateHotelSummary();
   const lines = [{ label: `${currentRoom.name} × ${rooms} phòng × ${nights} đêm (${money(currentRoom.price)}/đêm)`, amount: base }];
-  if (total !== base) lines.push({ label: `Mã ưu đãi (-${promoPercent}%)`, amount: total - base });
-
   const cover = currentRoom.image || (currentHotel.images || [])[0];
   const saved = VGBookings.save({
     id: VGBookings.newCode("HOTEL"),
@@ -995,7 +958,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // Form đặt phòng
   document.getElementById("nights").addEventListener("change", updateHotelSummary);
   document.getElementById("roomQty").addEventListener("input", updateHotelSummary);
-  document.getElementById("applyPromo").addEventListener("click", applyPromo);
   document.getElementById("bookingForm").addEventListener("submit", submitBooking);
 
   // Đóng popup: nút × và bấm ra vùng tối
@@ -1008,7 +970,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("goToMyTrips").addEventListener("click", () => VGBookings.goToCalendar());
-
   // Cuối cùng: tải dữ liệu
   loadHotels();
 });
