@@ -1,53 +1,15 @@
 {
-  "mode": "static-demo",
+  "mode": "static",
   "items": [
-    {
-      "category": "Khách sạn",
-      "name": "Meliá Hanoi",
-      "location": "Hoàn Kiếm, Hà Nội",
-      "description": "Khách sạn 5 sao ngay trung tâm thủ đô.",
-      "price": 4200000,
-      "priceUnit": "/đêm",
-      "bookingCount": 1280,
-      "rating": "9.0/10",
-      "image": "../../assets/hotels/hotel1.jpg",
-      "href": "hotel.html"
-    },
-    {
-      "category": "Tour du lịch",
-      "name": "Tour Ninh Bình trong ngày",
-      "location": "Khởi hành từ Hà Nội",
-      "description": "Tràng An, cố đô Hoa Lư và Hang Múa.",
-      "price": 871000,
-      "priceUnit": "/khách",
-      "bookingCount": 2430,
-      "rating": "4.8/5",
-      "image": "../../assets/tours/tour1_1.jpg",
-      "href": "tour.html"
-    },
-    {
-      "category": "Thuê xe",
-      "name": "Kia Carnival Signature",
-      "location": "Hà Nội",
-      "description": "MPV 7 chỗ cao cấp, phù hợp cho gia đình và nhóm bạn.",
-      "price": 1650000,
-      "priceUnit": "/ngày",
-      "bookingCount": 960,
-      "rating": "4.95/5",
-      "image": "../../assets/cars/xe4.jpg",
-      "href": "CarRent.html"
-    },
-    {
-      "category": "Di chuyển",
-      "name": "Xe giường nằm Hà Nội – Sa Pa",
-      "location": "Mỹ Đình → trung tâm Sa Pa",
-      "description": "Xe đêm, giường nằm và điều hòa.",
-      "price": 259000,
-      "priceUnit": "/vé",
-      "bookingCount": 3180,
-      "rating": "Lựa chọn phổ biến",
-      "image": "../../assets/limo/pic1.jpg",
-      "href": "transportation.html"
-    }
+    { "category": "Khách sạn", "name": "Meliá Hanoi", "bookingCount": 1280, "image": "../../assets/hotels/hotel1.jpg", "href": "hotel.html", "refId": 1 },
+    { "category": "Khách sạn", "name": "Novotel Danang Premier Han River", "bookingCount": 870, "image": "../../assets/hotels/hotel85.jpg", "href": "hotel.html", "refId": 18 },
+    { "category": "Khách sạn", "name": "Peridot Grand Luxury Boutique Hotel", "bookingCount": 760, "image": "../../assets/hotels/hotel4.jpg", "href": "hotel.html", "refId": 5 },
+    { "category": "Khách sạn", "name": "Sofitel Legend Metropole Hanoi", "bookingCount": 650, "image": "../../assets/hotels/hotel12.jpg", "href": "hotel.html", "refId": 2 },
+    { "category": "Khách sạn", "name": "Vinpearl Resort & Spa Hạ Long", "bookingCount": 540, "image": "../../assets/hotels/hotel65.jpg", "href": "hotel.html", "refId": 13 },
+    { "category": "Tour du lịch", "name": "Tour Ninh Bình trong ngày từ Hà Nội", "bookingCount": 2430, "image": "../../assets/tours/tour1_1.jpg", "href": "tour.html", "refId": 1 },
+    { "category": "Tour du lịch", "name": "Vé cáp treo Hòn Thơm và công viên nước Aquatopia", "bookingCount": 1160, "image": "../../assets/tours/tour13_1.jpg", "href": "tour.html", "refId": 13 },
+    { "category": "Tour du lịch", "name": "Tour nửa ngày khám phá Địa đạo Củ Chi", "bookingCount": 980, "image": "../../assets/tours/tour11_1.jpg", "href": "tour.html", "refId": 11 },
+    { "category": "Tour du lịch", "name": "Tour Đồng bằng sông Cửu Long – Mỹ Tho, Bến Tre", "bookingCount": 870, "image": "../../assets/tours/tour12_1.jpg", "href": "tour.html", "refId": 12 },
+    { "category": "Tour du lịch", "name": "Tour Núi Bà Đen – Tòa Thánh Cao Đài Tây Ninh", "bookingCount": 720, "image": "../../assets/tours/tour15_1.jpg", "href": "tour.html", "refId": 15 }
   ]
 }
