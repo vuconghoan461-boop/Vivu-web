@@ -91,6 +91,8 @@
     if ($('goToMyTrips'))$('goToMyTrips').onclick = () => VGBookings.goToCalendar();
     
     render();
+    const detailId = Number(new URLSearchParams(window.location.search).get('detail'));
+    if (detailId) openDetail(detailId);
   }
 
   function toggleActive(sel, btn) { 

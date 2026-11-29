@@ -611,6 +611,8 @@ function loadHotels() {
       });
 
       renderHotels();
+      const detailId = Number(new URLSearchParams(window.location.search).get("detail"));
+      if (detailId) openHotelDetail(detailId);
     });
 }
 

@@ -29,10 +29,28 @@ const pages = {
     src: 'pages/account/login.html'
   },
 
-  help: {
-    title: 'Trợ giúp & chính sách',
-    kicker: 'THÔNG TIN HỖ TRỢ VIVUGO',
-    src: 'pages/help.html'
+  guide: {
+    title: 'Hướng dẫn đặt vé',
+    kicker: 'HƯỚNG DẪN SỬ DỤNG DỊCH VỤ',
+    src: 'pages/booking-guide.html'
+  },
+
+  cancellation: {
+    title: 'Quy định hoàn/hủy',
+    kicker: 'ĐIỀU KIỆN ĐỔI, HỦY & HOÀN TIỀN',
+    src: 'pages/cancellation-policy.html'
+  },
+
+  faq: {
+    title: 'Câu hỏi thường gặp',
+    kicker: 'GIẢI ĐÁP VỀ DỊCH VỤ VIVUGO',
+    src: 'pages/faq.html'
+  },
+
+  privacy: {
+    title: 'Chính sách bảo mật',
+    kicker: 'QUYỀN RIÊNG TƯ & DỮ LIỆU CÁ NHÂN',
+    src: 'pages/privacy-policy.html'
   }
 };
 
@@ -69,6 +87,10 @@ function updateActiveMenu(name) {
 function closeMobileMenu() {
   nav?.classList.remove('open');
   menu?.setAttribute('aria-expanded', 'false');
+  if (menu) {
+    menu.setAttribute('aria-label', 'Mở menu');
+    menu.textContent = '☰';
+  }
 }
 
 // Để trang ngoài là nơi cuộn duy nhất, iframe tự cao theo nội dung module.
@@ -238,14 +260,6 @@ function openPage(name, auth = '', saveHistory = true, section = '') {
   }
 }
 
-// Mở đúng mục trợ giúp được chọn từ footer.
-document.querySelectorAll('[data-help-section]').forEach(link => {
-  link.addEventListener('click', event => {
-    event.preventDefault();
-    openPage('help', '', true, link.dataset.helpSection);
-  });
-});
-
 // Điều hướng dịch vụ con
 function openService(filename) {
   const page = pages.services;
@@ -301,6 +315,12 @@ menu?.addEventListener('click', () => {
   const opened = nav.classList.toggle('open');
 
   menu.setAttribute('aria-expanded', String(opened));
+  menu.setAttribute('aria-label', opened ? 'Đóng menu' : 'Mở menu');
+  menu.textContent = opened ? '×' : '☰';
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeMobileMenu();
 });
 
 // Khôi phục trang khi bấm Back / Forward
