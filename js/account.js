@@ -1,4 +1,4 @@
-/* ===== Trang cá nhân & Bài viết của tôi (js/account.js) – dùng js/userLogic.js ===== */
+/* ===== Trang cá nhân & Bài viết của tôi (js/account.js) – dùng js/userlogic.js ===== */
 const $ = id => document.getElementById(id);
 
 function toast(msg) {
@@ -37,6 +37,11 @@ function getAvatarHtml(u) {
         : escapeHtml(first[0].toUpperCase());
 }
 
+function getPostImages(post) {
+    if (Array.isArray(post.images)) return post.images;
+    return post.image ? [post.image] : [];
+}
+
 /* 1. KIỂM TRA ĐĂNG NHẬP */
 let user = VivuUser.getCurrentUser();
 if (!user) {
@@ -46,14 +51,13 @@ if (!user) {
     $('profile').hidden = false;
 }
 
-/* 2. RENDER TOÀN BỘ GIAO DIỆN (TỰ PHÂN BIỆT NICK DEMO VÀ NICK MỚI) */
+/* 2. RENDER TOÀN BỘ GIAO DIỆN */
 function renderAll() {
     const first = (user.name || 'U').trim().split(/\s+/).pop();
     const trips = user.trips || [];
     const styles = user.styles || [];
     const posts = user.posts || [];
 
-    // Avatar & Ảnh bìa
     if (user.avatar) {
         $('avatarImg').src = user.avatar;
         $('avatarImg').hidden = false;
@@ -73,12 +77,8 @@ function renderAll() {
     $('modalPostAva').innerHTML = miniHtml;
     $('modalPostAuthor').textContent = user.name;
 
-    // Phần đầu trang
     $('pName').textContent = user.name;
-    $('pSubMeta').textContent = user.city ? `${user.email} · ${user.city}` : user.email;
-    $('pBio').textContent = user.bio || 'Thành viên mới của cộng đồng du lịch VivuGo.';
 
-    // Cột Giới thiệu nhanh (Tab Bài viết)
     $('tabPostCount').textContent = posts.length;
     $('sideBio').textContent = user.bio || 'Chưa có lời giới thiệu. Bấm "Sửa" để thêm mô tả ngắn về bạn.';
     $('sideCity').textContent = user.city || 'Chưa cập nhật';
@@ -86,12 +86,6 @@ function renderAll() {
     $('sideStyles').textContent = styles.length ? `${styles.length} sở thích` : 'Chưa chọn';
     $('sideJoined').textContent = user.joined || 'Mới tham gia';
 
-    // Thẻ thống kê (Tab Thông tin)
-    $('statTrips').textContent = `${trips.length} chuyến đi`;
-    $('statStylesCount').textContent = `${styles.length} sở thích`;
-    $('statCity').textContent = user.city || 'Chưa cập nhật';
-
-    // Chuyến đi gần nhất: CHỈ hiện khi tài khoản có trips (nick mới sẽ ẩn hoàn toàn)
     if (trips.length > 0) {
         const recent = trips[0];
         const datesText = `${formatDateVN(recent.startDate)} – ${formatDateVN(recent.endDate)}`;
@@ -109,7 +103,6 @@ function renderAll() {
         $('sideRecentBox').hidden = true;
     }
 
-    // Hồ sơ chi tiết
     $('iName').textContent = user.name;
     $('iEmail').textContent = user.email;
     $('iPhone').textContent = user.phone || 'Chưa cập nhật';
@@ -119,9 +112,7 @@ function renderAll() {
     $('iIdCard').textContent = user.idCard || 'Chưa cập nhật';
     $('iJoined').textContent = user.joined || 'Mới tham gia';
 
-    // Đổ dữ liệu vào form sửa hồ sơ
     $('eName').value = user.name || '';
-    $('eEmail').value = user.email || '';
     $('ePhone').value = user.phone || '';
     $('eDob').value = user.dob || '';
     $('eGender').value = user.gender || '';
@@ -129,18 +120,18 @@ function renderAll() {
     $('eIdCard').value = user.idCard || '';
     $('eBio').value = user.bio || '';
 
-    // Sở thích du lịch
     document.querySelectorAll('#styleChips .chip').forEach(btn => {
         btn.classList.toggle('active', styles.includes(btn.dataset.style));
     });
-    $('prefBudget').value = user.budget || '';
-    $('prefStay').value = user.stay || '';
-    $('prefTransport').value = user.transport || '';
 
     renderPosts();
 }
 
-/* 3. HIỂN THỊ DANH SÁCH BÀI VIẾT CỦA TÔI */
+/* 3. DANH SÁCH BÀI VIẾT: BỎ THÍCH, MENU 3 CHẤM (SỬA / XÓA), LƯỚI NHIỀU ẢNH */
+document.addEventListener('click', () => {
+    document.querySelectorAll('.post-dropdown.show').forEach(m => m.classList.remove('show'));
+});
+
 function renderPosts() {
     const listEl = $('postsList');
     const posts = user.posts || [];
@@ -156,116 +147,201 @@ function renderPosts() {
                 </button>
             </div>
         `;
-        $('emptyCreatePostBtn').onclick = () => openPostModal();
+        $('emptyCreatePostBtn').onclick = () => openPostModal('article');
         return;
     }
 
     const avaHtml = getAvatarHtml(user);
-    listEl.innerHTML = posts.map(p => `
-        <article class="panel post-card" data-post-id="${escapeHtml(p.id)}">
-            <div class="post-head">
-                <div class="mini-ava">${avaHtml}</div>
-                <div class="post-author">
-                    <b>${escapeHtml(user.name)}</b>
-                    <small>${escapeHtml(p.createdAt)} · <i class="fa-solid fa-earth-asia"></i></small>
+    listEl.innerHTML = posts.map(p => {
+        const imgs = getPostImages(p);
+        const galClass = imgs.length === 1 ? 'count-1'
+            : (imgs.length === 2 ? 'count-2'
+            : (imgs.length === 3 ? 'count-3' : 'count-multi'));
+
+        const galleryHtml = imgs.length
+            ? `<div class="post-gallery ${galClass}">${imgs.map(src => `<img src="${src}" alt="${escapeHtml(p.title || 'Ảnh bài viết')}">`).join('')}</div>`
+            : '';
+
+        return `
+            <article class="panel post-card" data-post-id="${escapeHtml(p.id)}">
+                <div class="post-head">
+                    <div class="mini-ava">${avaHtml}</div>
+                    <div class="post-author">
+                        <b>${escapeHtml(user.name)}</b>
+                        <small>${escapeHtml(p.createdAt)} · <i class="fa-solid fa-earth-asia"></i></small>
+                    </div>
+                    <div class="post-menu-wrap">
+                        <button type="button" class="btn-post-more" data-action="menu" title="Tùy chọn bài viết">
+                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                        </button>
+                        <div class="post-dropdown">
+                            <button type="button" data-action="edit">
+                                <i class="fa-regular fa-pen-to-square"></i> Chỉnh sửa
+                            </button>
+                            <button type="button" class="danger" data-action="delete">
+                                <i class="fa-regular fa-trash-can"></i> Xóa bài viết
+                            </button>
+                        </div>
+                    </div>
                 </div>
-                <button type="button" class="btn-del-post" data-action="delete" title="Xóa bài viết">
-                    <i class="fa-regular fa-trash-can"></i>
-                </button>
-            </div>
-            <h4 class="post-title">${escapeHtml(p.title)}</h4>
-            <p class="post-content">${escapeHtml(p.content)}</p>
-            ${p.image ? `<img class="post-img" src="${p.image}" alt="${escapeHtml(p.title)}">` : ''}
-            <div class="post-footer">
-                <button type="button" class="btn-like ${p.liked ? 'liked' : ''}" data-action="like">
-                    <i class="${p.liked ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
-                    <span>${p.liked ? 'Đã thích' : 'Thích'} (${p.likes || 0})</span>
-                </button>
-            </div>
-        </article>
-    `).join('');
+                ${p.title ? `<h4 class="post-title">${escapeHtml(p.title)}</h4>` : ''}
+                ${p.content ? `<p class="post-content">${escapeHtml(p.content)}</p>` : ''}
+                ${galleryHtml}
+            </article>
+        `;
+    }).join('');
 
     listEl.querySelectorAll('.post-card').forEach(card => {
         const id = card.dataset.postId;
-        card.querySelector('[data-action="like"]').onclick = () => {
-            const res = VivuUser.toggleLikePost(user, id);
-            if (res.ok) { user = res.user; renderPosts(); }
+        const post = posts.find(x => x.id === id);
+        const dropdown = card.querySelector('.post-dropdown');
+
+        card.querySelector('[data-action="menu"]').onclick = e => {
+            e.stopPropagation();
+            const isOpen = dropdown.classList.contains('show');
+            document.querySelectorAll('.post-dropdown.show').forEach(m => m.classList.remove('show'));
+            if (!isOpen) dropdown.classList.add('show');
         };
+
+        card.querySelector('[data-action="edit"]').onclick = () => {
+            dropdown.classList.remove('show');
+            if (post) openPostModal('edit', post);
+        };
+
         card.querySelector('[data-action="delete"]').onclick = () => {
+            dropdown.classList.remove('show');
             if (!confirm('Bạn có chắc muốn xóa bài viết này không?')) return;
             const res = VivuUser.deletePost(user, id);
-            if (res.ok) {
-                user = res.user;
-                renderAll();
-                toast('Đã xóa bài viết.');
-            }
+            if (res.ok) { user = res.user; renderAll(); toast('Đã xóa bài viết.'); }
         };
     });
 }
 
-/* 4. MODAL THÊM BÀI VIẾT KIỂU FACEBOOK (TIÊU ĐỀ + NỘI DUNG + HÌNH ẢNH) */
+/* 4. MODAL TẠO / SỬA BÀI VIẾT (NHIỀU ẢNH + PHÂN BIỆT CHẾ ĐỘ ĐĂNG ẢNH VS ĐĂNG BÀI VIẾT) */
 const postModal = $('postModal');
-let draftPostImage = '';
+let draftPostImages = [];
+let editingPostId = null;
+let postMode = 'article'; // 'photo' | 'article' | 'edit'
 
-function openPostModal(pickPhotoRightAway = false) {
+function renderDraftImages() {
+    const grid = $('postImgPreviewGrid');
+    if (!draftPostImages.length) {
+        grid.hidden = true;
+        grid.replaceChildren();
+        return;
+    }
+    grid.hidden = false;
+    grid.innerHTML = draftPostImages.map((src, idx) => `
+        <div class="preview-item">
+            <img src="${src}" alt="Ảnh ${idx + 1}">
+            <button type="button" data-idx="${idx}" title="Gỡ ảnh">&times;</button>
+        </div>
+    `).join('');
+
+    grid.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+            draftPostImages.splice(Number(btn.dataset.idx), 1);
+            renderDraftImages();
+        };
+    });
+}
+
+function openPostModal(mode = 'article', existingPost = null) {
+    postMode = mode;
     $('postForm').reset();
     $('postErr').textContent = '';
-    draftPostImage = '';
-    $('postImgPreviewWrap').hidden = true;
-    $('postImgPreview').src = '';
+
+    if (mode === 'edit' && existingPost) {
+        editingPostId = existingPost.id;
+        $('postModalTitle').textContent = 'Chỉnh sửa bài viết';
+        $('postTitleLabel').textContent = 'Tiêu đề bài viết';
+        $('postContentLabel').textContent = 'Nội dung';
+        $('postSubmitBtn').innerHTML = '<i class="fa-solid fa-check"></i> Lưu thay đổi';
+        $('postTitle').value = existingPost.title || '';
+        $('postContent').value = existingPost.content || '';
+        draftPostImages = [...getPostImages(existingPost)];
+    } else if (mode === 'photo') {
+        editingPostId = null;
+        $('postModalTitle').textContent = 'Đăng hình ảnh';
+        $('postTitleLabel').textContent = 'Tiêu đề bài viết (không bắt buộc)';
+        $('postContentLabel').textContent = 'Nội dung (không bắt buộc)';
+        $('postSubmitBtn').innerHTML = '<i class="fa-solid fa-paper-plane"></i> Đăng ảnh';
+        draftPostImages = [];
+    } else {
+        editingPostId = null;
+        $('postModalTitle').textContent = 'Tạo bài viết mới';
+        $('postTitleLabel').textContent = 'Tiêu đề bài viết';
+        $('postContentLabel').textContent = 'Nội dung';
+        $('postSubmitBtn').innerHTML = '<i class="fa-solid fa-paper-plane"></i> Đăng bài';
+        draftPostImages = [];
+    }
+
+    renderDraftImages();
     postModal.hidden = false;
-    $('postTitle').focus();
-    if (pickPhotoRightAway) $('postImageInput').click();
+    if (mode === 'photo') $('postImageInput').click();
+    else $('postTitle').focus();
 }
 
-function closePostModal() {
-    postModal.hidden = true;
-}
+function closePostModal() { postModal.hidden = true; }
 
-$('openPostModalTop').onclick = () => openPostModal();
-$('composerTrigger').onclick = () => openPostModal();
-$('composerAddBtn').onclick = () => openPostModal();
-$('composerPhotoBtn').onclick = () => openPostModal(true);
+$('composerTrigger').onclick = () => openPostModal('article');
+$('composerAddBtn').onclick = () => openPostModal('article');
+$('composerPhotoBtn').onclick = () => openPostModal('photo');
 $('closePostModal').onclick = closePostModal;
 $('cancelPostModal').onclick = closePostModal;
 postModal.onclick = e => { if (e.target === postModal) closePostModal(); };
 
 $('pickPostImgBtn').onclick = () => $('postImageInput').click();
-$('removePostImgBtn').onclick = () => {
-    draftPostImage = '';
-    $('postImageInput').value = '';
-    $('postImgPreviewWrap').hidden = true;
-    $('postImgPreview').src = '';
-};
 
 $('postImageInput').onchange = async e => {
-    const file = e.target.files[0];
+    const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
     e.target.value = '';
-    if (!file || !file.type.startsWith('image/')) return toast('Vui lòng chọn đúng định dạng tệp ảnh.');
-    try {
-        draftPostImage = await VivuUser.compressImage(file, 960, 720, 0.78);
-        $('postImgPreview').src = draftPostImage;
-        $('postImgPreviewWrap').hidden = false;
-    } catch {
-        toast('Không thể đọc ảnh này, vui lòng thử ảnh khác.');
+    if (!files.length) return;
+
+    for (const file of files) {
+        try {
+            const compressed = await VivuUser.compressImage(file, 860, 720, 0.72);
+            draftPostImages.push(compressed);
+        } catch {}
     }
+    $('postErr').textContent = '';
+    renderDraftImages();
 };
 
 $('postForm').onsubmit = e => {
     e.preventDefault();
     const title = $('postTitle').value.trim();
     const content = $('postContent').value.trim();
-    if (!title) return ($('postErr').textContent = 'Vui lòng nhập tiêu đề bài viết.');
-    if (!content) return ($('postErr').textContent = 'Vui lòng nhập nội dung bài viết.');
 
-    const res = VivuUser.addPost(user, { title, content, image: draftPostImage });
-    if (!res.ok) return ($('postErr').textContent = res.error);
+    if (postMode === 'photo') {
+        // Chế độ Thêm hình ảnh: chỉ cần chọn ít nhất 1 ảnh, không bắt buộc tiêu đề & nội dung
+        if (!draftPostImages.length) {
+            $('postErr').textContent = 'Vui lòng chọn ít nhất 1 hình ảnh để đăng.';
+            return;
+        }
+    } else if (postMode === 'article') {
+        // Chế độ Thêm bài viết: giữ kiểm tra tiêu đề & nội dung, kèm chọn nhiều ảnh tùy ý
+        if (!title) { $('postErr').textContent = 'Vui lòng nhập tiêu đề bài viết.'; return; }
+        if (!content) { $('postErr').textContent = 'Vui lòng nhập nội dung bài viết.'; return; }
+    } else if (postMode === 'edit') {
+        // Chế độ Chỉnh sửa: nếu không có ảnh thì bắt buộc giữ tiêu đề hoặc nội dung
+        if (!draftPostImages.length && !title && !content) {
+            $('postErr').textContent = 'Bài viết cần có ít nhất nội dung hoặc hình ảnh.';
+            return;
+        }
+    }
+
+    const res = editingPostId
+        ? VivuUser.updatePost(user, editingPostId, { title, content, images: draftPostImages })
+        : VivuUser.addPost(user, { title, content, images: draftPostImages });
+
+    if (!res.ok) { $('postErr').textContent = res.error; return; }
 
     user = res.user;
     closePostModal();
     showTab('posts');
     renderAll();
-    toast('Đã đăng bài viết mới thành công!');
+    toast(editingPostId ? 'Đã cập nhật bài viết!' : 'Đã đăng bài viết mới thành công!');
 };
 
 /* 5. TẢI ẢNH ĐẠI DIỆN & ẢNH BÌA */
@@ -327,7 +403,7 @@ cal.addEventListener('load', () => {
     } catch {}
 });
 
-/* 7. CHỈNH SỬA HỒ SƠ & SỞ THÍCH */
+/* 7. CHỈNH SỬA HỒ SƠ (KHÔNG SỬA EMAIL) & PHONG CÁCH YÊU THÍCH */
 function toggleEdit(open) {
     if (open) showTab('info');
     $('infoView').hidden = open;
@@ -335,23 +411,18 @@ function toggleEdit(open) {
     $('inlineEditBtn').hidden = open;
     if (open) $('eName').focus();
 }
-$('editProfileBtn').onclick = () => toggleEdit(true);
 $('sideEditBtn').onclick = () => toggleEdit(true);
 $('inlineEditBtn').onclick = () => toggleEdit(true);
 $('cancelEditBtn').onclick = () => { renderAll(); toggleEdit(false); };
 
 $('infoForm').onsubmit = e => {
     e.preventDefault();
-    const oldEmail = user.email;
     const newName = $('eName').value.trim();
-    const newEmail = $('eEmail').value.trim();
     if (newName.length < 2) return toast('Họ và tên phải có ít nhất 2 ký tự.');
-    if (!/^\S+@\S+\.\S+$/.test(newEmail)) return toast('Email không đúng định dạng.');
 
     const updated = {
         ...user,
         name: newName,
-        email: newEmail,
         phone: $('ePhone').value.trim(),
         dob: $('eDob').value,
         gender: $('eGender').value,
@@ -359,7 +430,7 @@ $('infoForm').onsubmit = e => {
         idCard: $('eIdCard').value.trim(),
         bio: $('eBio').value.trim()
     };
-    const res = VivuUser.updateCurrentUser(updated, oldEmail);
+    const res = VivuUser.updateCurrentUser(updated);
     if (!res.ok) return toast(res.error);
     user = updated;
     renderAll();
@@ -378,45 +449,31 @@ document.querySelectorAll('#styleChips .chip').forEach(btn => {
     };
 });
 
-['prefBudget', 'prefStay', 'prefTransport'].forEach(id => {
-    $(id).onchange = () => {
-        const updated = {
-            ...user,
-            budget: $('prefBudget').value,
-            stay: $('prefStay').value,
-            transport: $('prefTransport').value
-        };
-        const res = VivuUser.updateCurrentUser(updated);
-        if (res.ok) { user = updated; toast('Đã lưu tùy chọn cá nhân hóa!'); }
-    };
-});
-
-/* 8. ĐỔI MẬT KHẨU & ĐĂNG XUẤT */
-const passModal = $('passModal');
-$('changePassBtn').onclick = () => { $('passForm').reset(); $('passErr').textContent = ''; passModal.hidden = false; };
-$('closePassModal').onclick = () => { passModal.hidden = true; };
-$('cancelPassModal').onclick = () => { passModal.hidden = true; };
-passModal.onclick = e => { if (e.target === passModal) passModal.hidden = true; };
+/* 8. ĐỔI MẬT KHẨU TRỰC TIẾP TRÊN CỘT PHẢI */
+$('resetPassBtn').onclick = () => {
+    $('passForm').reset();
+    $('passErr').textContent = '';
+    $('passErr').classList.remove('ok');
+};
 
 $('passForm').onsubmit = e => {
     e.preventDefault();
+    const msgEl = $('passErr');
     const oldP = $('oldPass').value;
     const newP = $('newPass').value;
     const newP2 = $('newPass2').value;
-    if (user.pass && oldP !== user.pass) return ($('passErr').textContent = 'Mật khẩu hiện tại chưa chính xác.');
-    if (newP.length < 8) return ($('passErr').textContent = 'Mật khẩu mới phải có tối thiểu 8 ký tự.');
-    if (newP !== newP2) return ($('passErr').textContent = 'Xác nhận mật khẩu mới không khớp.');
+
+    msgEl.classList.remove('ok');
+    if (user.pass && oldP !== user.pass) return (msgEl.textContent = 'Mật khẩu hiện tại chưa chính xác.');
+    if (newP.length < 8) return (msgEl.textContent = 'Mật khẩu mới phải có tối thiểu 8 ký tự.');
+    if (newP !== newP2) return (msgEl.textContent = 'Xác nhận mật khẩu mới không khớp.');
 
     const updated = { ...user, pass: newP };
     const res = VivuUser.updateCurrentUser(updated);
-    if (res.ok) { user = updated; passModal.hidden = true; toast('Đổi mật khẩu thành công!'); }
-};
+    if (!res.ok) return (msgEl.textContent = res.error);
 
-$('logoutBtn').onclick = () => {
-    VivuUser.logout();
-    if (window.parent !== window) {
-        window.parent.postMessage({ type: 'vivugo:auth', action: 'logout' }, '*');
-    } else {
-        toLogin();
-    }
+    user = updated;
+    $('passForm').reset();
+    msgEl.classList.add('ok');
+    msgEl.textContent = 'Cập nhật mật khẩu thành công!';
 };

@@ -1,18 +1,12 @@
-/* ===== VivuGo – Dữ liệu & Logic Người dùng (js/userLogic.js) ===== */
+/* ===== VivuGo – Dữ liệu & Logic Người dùng (js/userlogic.js) ===== */
 (function (global) {
     const KEY_SESSION = 'vg_user';
     const KEY_USERS = 'vg_users';
     const KEY_VER = 'vg_users_ver';
+    const DATA_VERSION = 'v3';
 
-    /* Mẹo quan trọng: Sau này mỗi lần bạn sửa nội dung 2 tài khoản bên dưới,
-       hãy đổi số phiên bản này (ví dụ 'v1' -> 'v2') để trình duyệt tự cập nhật dữ liệu mới */
-    const DATA_VERSION = 'v1';
-
-    /* =====================================================================
-       KHU VỰC DỮ LIỆU 2 TÀI KHOẢN MẶC ĐỊNH (BẠN SỬA NỘI DUNG TẠI ĐÂY)
-       ===================================================================== */
     const USERS_DATA = [
-        // 1. TÀI KHOẢN DEMO MẪU (Có đầy đủ thông tin, chuyến đi, sở thích, bài viết)
+        // 1. TÀI KHOẢN DEMO MẪU
         {
             id: 'u_demo_01',
             isDemo: true,
@@ -23,15 +17,12 @@
             dob: '2006-05-15',
             gender: 'Nam',
             city: 'Hà Nội',
-            idCard: '001206******',
+            idCard: '001206012345',
             bio: 'Yêu thích du lịch tự túc, săn cảnh đẹp và khám phá ẩm thực địa phương.',
             avatar: '',
             cover: '',
             joined: '10/2026',
             styles: ['Biển đảo', 'Nghỉ dưỡng', 'Ẩm thực', 'Khám phá thiên nhiên', 'Du lịch tự túc'],
-            budget: 'Trung bình (3 – 8 triệu)',
-            stay: 'Khách sạn 3–4 sao',
-            transport: 'Máy bay',
             trips: [
                 { name: 'Đà Nẵng – Hội An', place: 'Đà Nẵng, Hội An', startDate: '2026-10-20', endDate: '2026-10-24', status: 'Đã hoàn thành' },
                 { name: 'Sapa săn mây cuối tuần', place: 'Lào Cai', startDate: '2026-11-12', endDate: '2026-11-15', status: 'Đã hoàn thành' },
@@ -43,15 +34,13 @@
                     id: 'p_demo_01',
                     title: 'Kinh nghiệm đi Đà Nẵng – Hội An 4 ngày 3 đêm cực chill',
                     content: 'Chuyến đi đáng nhớ nhất năm! Buổi sáng dạo biển Mỹ Khê, chiều chạy xe vào phố cổ Hội An ngắm đèn lồng và ăn cao lầu.',
-                    image: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=900&q=75',
-                    createdAt: '20/10/2026 · 19:30',
-                    likes: 12,
-                    liked: false
+                    images: ['https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=900&q=75'],
+                    createdAt: '20/10/2026 · 19:30'
                 }
             ]
         },
 
-        // 2. TÀI KHOẢN MỚI TRẮNG TINH (Không chuyến đi, không sở thích, không bài viết)
+        // 2. TÀI KHOẢN MỚI TRẮNG TINH
         {
             id: 'u_new_02',
             isDemo: false,
@@ -68,17 +57,11 @@
             cover: '',
             joined: '11/2026',
             styles: [],
-            budget: '',
-            stay: '',
-            transport: '',
             trips: [],
             posts: []
         }
     ];
 
-    /* =====================================================================
-       PHẦN LOGIC XỬ LÝ (KHÔNG CẦN SỬA KHI THAY ĐỔI NỘI DUNG TÀI KHOẢN)
-       ===================================================================== */
     const clone = obj => JSON.parse(JSON.stringify(obj));
 
     function createEmptyUser({ name, email, phone = '', pass = '', provider = '' }) {
@@ -101,9 +84,6 @@
             cover: '',
             joined,
             styles: [],
-            budget: '',
-            stay: '',
-            transport: '',
             trips: [],
             posts: []
         };
@@ -118,7 +98,6 @@
         }
     }
 
-    /* Nạp danh sách tài khoản từ localStorage (tự đồng bộ nếu đổi DATA_VERSION) */
     function getUsers() {
         let list = readJson(localStorage, KEY_USERS, null);
         const savedVer = localStorage.getItem(KEY_VER);
@@ -131,7 +110,6 @@
         }
 
         if (savedVer !== DATA_VERSION) {
-            // Cập nhật lại 2 tài khoản gốc theo USERS_DATA mới sửa, vẫn giữ các nick người dùng tự đăng ký thêm
             const seedEmails = new Set(USERS_DATA.map(u => u.email));
             const extraUsers = list.filter(u => !seedEmails.has(u.email));
             list = [...clone(USERS_DATA), ...extraUsers];
@@ -147,9 +125,7 @@
         if (!session) return null;
 
         const found = getUsers().find(u => u.email === session.email);
-        if (found) {
-            return { styles: [], trips: [], posts: [], ...found };
-        }
+        if (found) return { styles: [], trips: [], posts: [], ...found };
         return { isDemo: false, styles: [], trips: [], posts: [], ...session };
     }
 
@@ -210,11 +186,11 @@
             }
             return { ok: true };
         } catch {
-            return { ok: false, error: 'Dung lượng bộ nhớ trình duyệt đã đầy, hãy chọn ảnh nhẹ hơn.' };
+            return { ok: false, error: 'Bộ nhớ trình duyệt đã đầy, hãy chọn ảnh nhẹ hơn hoặc ít ảnh hơn.' };
         }
     }
 
-    function addPost(user, { title, content, image = '' }) {
+    function addPost(user, { title = '', content = '', images = [] }) {
         const now = new Date();
         const pad = n => String(n).padStart(2, '0');
         const createdAt = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} · ${pad(now.getHours())}:${pad(now.getMinutes())}`;
@@ -223,10 +199,8 @@
             id: 'p_' + Date.now(),
             title: title.trim(),
             content: content.trim(),
-            image,
-            createdAt,
-            likes: 0,
-            liked: false
+            images: Array.isArray(images) ? images : [],
+            createdAt
         };
 
         const updated = { ...user, posts: [newPost, ...(user.posts || [])] };
@@ -234,19 +208,24 @@
         return { ...res, user: updated, post: newPost };
     }
 
-    function deletePost(user, postId) {
-        const updated = { ...user, posts: (user.posts || []).filter(p => p.id !== postId) };
+    function updatePost(user, postId, { title = '', content = '', images = [] }) {
+        const posts = (user.posts || []).map(p => {
+            if (p.id !== postId) return p;
+            const { image, ...rest } = p;
+            return {
+                ...rest,
+                title: title.trim(),
+                content: content.trim(),
+                images: Array.isArray(images) ? images : []
+            };
+        });
+        const updated = { ...user, posts };
         const res = updateCurrentUser(updated);
         return { ...res, user: updated };
     }
 
-    function toggleLikePost(user, postId) {
-        const posts = (user.posts || []).map(p => {
-            if (p.id !== postId) return p;
-            const liked = !p.liked;
-            return { ...p, liked, likes: Math.max(0, (p.likes || 0) + (liked ? 1 : -1)) };
-        });
-        const updated = { ...user, posts };
+    function deletePost(user, postId) {
+        const updated = { ...user, posts: (user.posts || []).filter(p => p.id !== postId) };
         const res = updateCurrentUser(updated);
         return { ...res, user: updated };
     }
@@ -256,7 +235,7 @@
         sessionStorage.removeItem(KEY_SESSION);
     }
 
-    function compressImage(file, maxW = 900, maxH = 900, quality = 0.8) {
+    function compressImage(file, maxW = 860, maxH = 720, quality = 0.72) {
         return new Promise((resolve, reject) => {
             const reader = new FileReader();
             reader.onload = ev => {
@@ -285,8 +264,8 @@
         loginSocial,
         updateCurrentUser,
         addPost,
+        updatePost,
         deletePost,
-        toggleLikePost,
         logout,
         compressImage
     };

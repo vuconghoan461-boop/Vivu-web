@@ -17,12 +17,15 @@
         catch { return null; }
     };
 
-    /* 1. Ẩn mục "Tài khoản" trên thanh menu ngang */
+    /* 1. Ẩn mục "Tài khoản" trên menu ngang & ẩn biểu tượng thông báo (chấm cam số 1) */
     document.querySelectorAll('.main-nav [data-page="account"]').forEach(el => {
         el.style.display = 'none';
     });
+    document.querySelectorAll('.header-actions .btn-icon').forEach(el => {
+        el.style.display = 'none';
+    });
 
-    /* 2. Ép iframe bung toàn màn hình + CSS cho nút Avatar hình tròn & Đăng xuất */
+    /* 2. Ép iframe bung 100% + CSS nút tròn Avatar & menu 2 mục kiểu Facebook */
     const style = document.createElement('style');
     style.textContent = `
         main.workspace { width: 100% !important; max-width: none !important; display: block !important; }
@@ -32,7 +35,7 @@
             border: 0;
             display: block;
         }
-        .vg-fb-auth { display: inline-flex; align-items: center; gap: 10px; margin-left: 6px; font-family: 'Be Vietnam Pro', sans-serif; }
+        .vg-fb-auth { position: relative; display: inline-flex; align-items: center; margin-left: 6px; font-family: 'Be Vietnam Pro', sans-serif; }
         .vg-fb-circle {
             position: relative; width: 42px; height: 42px; border-radius: 50%;
             border: 2px solid #017DE5; padding: 0; cursor: pointer;
@@ -42,44 +45,31 @@
             box-shadow: 0 3px 10px rgba(1,125,229,.22);
             transition: transform .18s ease, box-shadow .18s ease;
         }
-        .vg-fb-circle img {
-            width: 100%; height: 100%; border-radius: 50%;
-            object-fit: cover; display: block;
-        }
-        .vg-fb-circle:hover { transform: scale(1.07); box-shadow: 0 5px 14px rgba(1,125,229,.35); }
+        .vg-fb-circle img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+        .vg-fb-circle:hover { transform: scale(1.06); box-shadow: 0 5px 14px rgba(1,125,229,.35); }
         .vg-fb-circle::after {
             content: ''; position: absolute; right: 0; bottom: 0;
             width: 11px; height: 11px; border-radius: 50%;
             background: #22C55E; border: 2px solid #fff;
         }
-        .vg-fb-logout {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 8px 13px; border-radius: 999px;
-            border: 1px solid #FECACA; background: #FEF2F2;
-            color: #DC2626; font-size: 13px; font-weight: 600;
-            cursor: pointer; transition: .2s;
+        .vg-fb-menu {
+            display: none; position: absolute; right: 0; top: calc(100% + 10px);
+            width: 205px; background: #fff; border-radius: 12px;
+            border: 1px solid #E5E7EB; box-shadow: 0 12px 28px rgba(0,0,0,.15);
+            padding: 6px; z-index: 999;
         }
-        .vg-fb-logout:hover { background: #DC2626; color: #fff; border-color: #DC2626; }
-        .vg-toast-bar {
-            position: fixed; left: 50%; bottom: 26px; z-index: 3000;
-            padding: 11px 22px; border-radius: 8px; background: #1F2937; color: #fff;
-            font: 14px 'Inter', sans-serif; opacity: 0; pointer-events: none;
-            transform: translate(-50%, 16px); transition: .28s;
+        .vg-fb-menu.show { display: block; }
+        .vg-fb-item {
+            width: 100%; display: flex; align-items: center; gap: 10px;
+            padding: 10px 12px; border: 0; border-radius: 8px; background: transparent;
+            font: 600 14px 'Be Vietnam Pro', sans-serif; color: #1F2937;
+            cursor: pointer; text-align: left; transition: .15s;
         }
-        .vg-toast-bar.show { opacity: 1; transform: translate(-50%, 0); }
-        @media (max-width: 640px) { .vg-fb-logout span { display: none; } .vg-fb-logout { padding: 8px 10px; } }
+        .vg-fb-item:hover { background: #F0F7FF; color: #017DE5; }
+        .vg-fb-item.logout { color: #DC2626; margin-top: 4px; border-top: 1px solid #F3F4F6; }
+        .vg-fb-item.logout:hover { background: #FEF2F2; color: #DC2626; }
     `;
     document.head.appendChild(style);
-
-    function showToast(msg) {
-        const t = document.createElement('div');
-        t.className = 'vg-toast-bar';
-        t.textContent = msg;
-        document.body.appendChild(t);
-        void t.offsetWidth;
-        t.classList.add('show');
-        setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 2400);
-    }
 
     function openInFrame(url, activePage) {
         if (frame) frame.src = url;
@@ -88,7 +78,7 @@
         });
     }
 
-    /* 3. Bấm Đăng nhập / Đăng ký -> mở đúng trang riêng */
+    /* 3. Bấm Đăng nhập / Đăng ký -> mở trang riêng */
     document.addEventListener('click', e => {
         const btn = e.target.closest('[data-auth]');
         if (!btn) return;
@@ -100,16 +90,22 @@
         location.href = PATHS[type] + '?next=' + encodeURIComponent(returnUrl);
     }, true);
 
-    /* 4. Vùng nút hình tròn Avatar + Đăng xuất */
+    /* 4. Chỉ còn 1 nút tròn Avatar, bấm mở menu 2 mục (Trang cá nhân + Đăng xuất) */
     const slot = document.createElement('div');
     slot.className = 'vg-fb-auth';
     guest.after(slot);
+
+    const closeMenu = () => {
+        const menu = slot.querySelector('.vg-fb-menu');
+        if (menu) menu.classList.remove('show');
+    };
+    document.addEventListener('click', closeMenu);
+    window.addEventListener('blur', closeMenu);
 
     function doLogout() {
         localStorage.removeItem(KEY);
         sessionStorage.removeItem(KEY);
         render();
-        showToast('Bạn đã đăng xuất khỏi VivuGo.');
         openInFrame(PATHS.explore, 'explore');
         const homeBtn = document.querySelector('.main-nav [data-page="explore"]');
         if (homeBtn) homeBtn.click();
@@ -128,22 +124,35 @@
         slot.style.display = 'inline-flex';
         const firstName = (u.name || 'U').trim().split(/\s+/).pop();
         const initial = firstName[0].toUpperCase();
-        const avatarContent = u.avatar
-            ? `<img src="${u.avatar}" alt="${u.name}">`
-            : initial;
+        const avatarContent = u.avatar ? `<img src="${u.avatar}" alt="${u.name}">` : initial;
 
         slot.innerHTML = `
-            <button type="button" class="vg-fb-circle" id="vgAvatarBtn" title="Trang cá nhân: ${u.name}">
+            <button type="button" class="vg-fb-circle" id="vgAvatarBtn" title="${u.name}">
                 ${avatarContent}
             </button>
-            <button type="button" class="vg-fb-logout" id="vgHeaderLogout" title="Đăng xuất tài khoản">
-                <i class="fa-solid fa-right-from-bracket"></i>
-                <span>Đăng xuất</span>
-            </button>
+            <div class="vg-fb-menu" id="vgAvatarMenu">
+                <button type="button" class="vg-fb-item" data-act="profile">
+                    <i class="fa-regular fa-user"></i> Trang cá nhân
+                </button>
+                <button type="button" class="vg-fb-item logout" data-act="logout">
+                    <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+                </button>
+            </div>
         `;
 
-        slot.querySelector('#vgAvatarBtn').onclick = () => openInFrame(PATHS.account, null);
-        slot.querySelector('#vgHeaderLogout').onclick = doLogout;
+        const menu = slot.querySelector('#vgAvatarMenu');
+        slot.querySelector('#vgAvatarBtn').onclick = e => {
+            e.stopPropagation();
+            menu.classList.toggle('show');
+        };
+        slot.querySelector('[data-act="profile"]').onclick = () => {
+            closeMenu();
+            openInFrame(PATHS.account, null);
+        };
+        slot.querySelector('[data-act="logout"]').onclick = () => {
+            closeMenu();
+            doLogout();
+        };
     }
 
     window.addEventListener('message', e => {
