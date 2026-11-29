@@ -153,29 +153,6 @@ function confirmBox({ title, text, yes }) {
   });
 }
 
-/* ---------- Render: khu vực người dùng ---------- */
-function renderUser() {
-  const u = VGBookings.currentUser();
-  $("userCard").hidden = !u;
-  if (!u) return;
-  const name = u.name || u.email.split("@")[0];
-  const initials = name.split(/\s+/).filter(Boolean).slice(-2).map(w => w[0]).join("").toUpperCase() || "?";
-  $("userAvatar").textContent = initials;
-  $("userName").textContent = name;
-  $("userEmail").textContent = u.email;
-
-  const active = TRIPS.filter(t => statusOf(t) !== "cancelled");
-  $("statTotal").textContent = active.length;
-  $("statUpcoming").textContent = active.filter(t => statusOf(t) === "upcoming").length;
-  $("statSpent").textContent = fmtMoney(active.reduce((s, t) => s + (t.raw.type === "ai_plan" ? 0 : t.raw.payment.total), 0));
-
-  const mode = VGBookings.mode();
-  $("userMode").classList.toggle("is-server", mode === "server");
-  $("userMode").textContent = mode === "server"
-    ? "Đang lưu vào file data/bookings.json"
-    : "Đang lưu trong trình duyệt này. Chạy “node server.js” để lưu ra file JSON.";
-}
-
 /* ---------- Render: sidebar ---------- */
 function renderNav() {
   document.querySelectorAll("#navList li").forEach(li => {
@@ -186,23 +163,93 @@ function renderNav() {
   });
 }
 
+/* Sidebar: gom theo loại dịch vụ, mỗi nhóm chỉ hiện GROUP_LIMIT mục đầu, bấm "Xem thêm" để mở rộng */
+const GROUP_LIMIT = 2;      // mỗi nhóm chỉ hiện tối đa 2 mục, nhiều hơn thì bấm "Xem thêm"
+let currentService = "all"; // bộ lọc dịch vụ ở sidebar
+const TRIP_GROUPS = [
+  { key: "tour",   label: "Tour",           icon: "fa-ticket",     types: ["tour", "ai_plan"] },
+  { key: "hotel",  label: "Khách sạn",      icon: "fa-hotel",      types: ["hotel"] },
+  { key: "move",   label: "Vé di chuyển",   icon: "fa-plane",      types: ["flight", "train", "bus"] },
+  { key: "car",    label: "Thuê xe",        icon: "fa-car",        types: ["car"] }
+];
+const expandedGroups = new Set();   // nhóm đang mở rộng (xóa khi đổi bộ lọc)
+
+function fillTripCard(frag, t) {
+  const st = statusOf(t);
+  fill(frag, { name: t.name, dates: dateRangeShort(t), place: t.place || (t.from && t.to ? `${t.from} → ${t.to}` : t.meta.label), type: t.meta.label, status: statusLabel(st) });
+  setIcon(frag, t.meta.icon);
+  frag.querySelector(".status-tag").classList.add(`st-${st}`);
+  const thumb = frag.querySelector(".trip-thumb");
+  if (t.thumbImage) setImage(thumb, t.thumbImage);
+  else { thumb.classList.add("no-img", `type-${t.raw.type}`); thumb.innerHTML = `<i class="fa-solid ${t.meta.icon}" aria-hidden="true"></i>`; }
+  const card = frag.querySelector(".trip-card");
+  card.classList.toggle("selected", !!currentTrip && t.id === currentTrip.id);
+  card.classList.toggle("is-cancelled", st === "cancelled");
+  frag.querySelectorAll("[data-trip]").forEach(el => { el.dataset.trip = t.id; });
+}
+
+function renderServiceChips(list) {
+  const box = $("serviceFilter");
+  box.replaceChildren();
+  const available = TRIP_GROUPS.filter(g => list.some(t => g.types.includes(t.raw.type)));
+  if (currentService !== "all" && !available.some(g => g.key === currentService)) currentService = "all";
+  box.hidden = available.length < 2;     // chỉ có 1 loại dịch vụ thì không cần bộ lọc
+  const sel = document.createElement("select");
+  sel.id = "serviceSelect";
+  sel.className = "svc-select";
+  sel.setAttribute("aria-label", "Lọc theo dịch vụ");
+  const add = (value, text) => {
+    const o = document.createElement("option");
+    o.value = value;
+    o.textContent = text;
+    sel.appendChild(o);
+  };
+  add("all", "Tất cả dịch vụ");
+  available.forEach(g => add(g.key, `${g.label} (${list.filter(t => g.types.includes(t.raw.type)).length})`));
+  sel.value = currentService;
+  box.appendChild(sel);
+}
+
 function renderTripList() {
   const list = tripsInFilter();
   $("listTitle").textContent = document.querySelector(`#navList [data-filter="${currentFilter}"]`).dataset.title;
   $("listEmpty").hidden = list.length > 0 || !VGBookings.currentUser();
+  renderServiceChips(list);
 
-  renderList($("tripList"), "tpl-trip-item", list, (frag, t) => {
-    const st = statusOf(t);
-    fill(frag, { name: t.name, dates: dateRangeShort(t), place: t.place || (t.from && t.to ? `${t.from} → ${t.to}` : t.meta.label), type: t.meta.label, status: statusLabel(st) });
-    setIcon(frag, t.meta.icon);
-    frag.querySelector(".status-tag").classList.add(`st-${st}`);
-    const thumb = frag.querySelector(".trip-thumb");
-    if (t.thumbImage) setImage(thumb, t.thumbImage);
-    else { thumb.classList.add("no-img", `type-${t.raw.type}`); thumb.innerHTML = `<i class="fa-solid ${t.meta.icon}" aria-hidden="true"></i>`; }
-    const card = frag.querySelector(".trip-card");
-    card.classList.toggle("selected", !!currentTrip && t.id === currentTrip.id);
-    card.classList.toggle("is-cancelled", st === "cancelled");
-    frag.querySelectorAll("[data-trip]").forEach(el => { el.dataset.trip = t.id; });
+  const box = $("tripList");
+  box.replaceChildren();
+  const limit = GROUP_LIMIT;
+  TRIP_GROUPS.filter(g => currentService === "all" || g.key === currentService).forEach(g => {
+    const items = list.filter(t => g.types.includes(t.raw.type));
+    if (!items.length) return;
+    const open = expandedGroups.has(g.key);
+    const shown = open ? items : items.slice(0, limit);
+    const hidden = items.length - shown.length;
+
+    const group = document.createElement("div");
+    group.className = "trip-group";
+    const head = document.createElement("div");
+    head.className = "group-title";
+    head.innerHTML = `<i class="fa-solid ${g.icon}" aria-hidden="true"></i><span></span><em></em>`;
+    head.querySelector("span").textContent = g.label;
+    head.querySelector("em").textContent = items.length;
+    group.appendChild(head);
+
+    const holder = document.createElement("div");
+    renderList(holder, "tpl-trip-item", shown, fillTripCard);
+    group.appendChild(holder);
+
+    if (hidden > 0 || (open && items.length > limit)) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "more-btn";
+      btn.dataset.group = g.key;
+      btn.innerHTML = open
+        ? 'Thu gọn <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>'
+        : `Xem thêm ${hidden} <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>`;
+      group.appendChild(btn);
+    }
+    box.appendChild(group);
   });
 }
 
@@ -217,7 +264,6 @@ function renderTripHero() {
   const stEl = $("tripStatus");
   stEl.textContent = statusLabel(st);
   stEl.classList.toggle("st-pending", st === "pending");
-  $("btnCancel").hidden = !VGBookings.canCancel(t.raw, TODAY_ISO);
   $("btnRemove").hidden = !VGBookings.canRemove(t.raw, TODAY_ISO);
   const hero = document.querySelector(".trip-hero");
   hero.classList.toggle("is-cancelled", st === "cancelled");
@@ -307,6 +353,14 @@ function renderInfo() {
     renderList(slot(el, "rows"), "tpl-kv-line", rows, (frag, r) => fill(frag, { label: r.label, value: r.value }));
   });
 
+  // Lưới 2 cột: nếu chỉ có 1 thẻ (vd. tour chỉ có "Thông tin tour", không có khách sạn) thì
+  // đưa thẻ "Người đặt & hành khách" lên ngồi cạnh để không bị trống nửa bên phải
+  const grid = $("infoGrid"), people = $("infoPeople");
+  const gridCards = (info.hotel ? 1 : 0) + (info.transport ? 1 : 0);
+  if (gridCards === 1 && info.people) grid.appendChild(people);
+  else grid.insertAdjacentElement("afterend", people);
+  grid.classList.toggle("is-single", gridCards === 1 && !info.people);
+
   section("infoCosts", info.costs, (el, costs) => {
     fill(el, { total: fmtMoney(info.total) });
     renderList(slot(el, "rows"), "tpl-cost-row", costs, (frag, c) => {
@@ -331,8 +385,10 @@ function renderMain() {
   const has = !!currentTrip;
   $("gate").hidden = loggedIn;
   $("emptyMain").hidden = !loggedIn || has;
-  $("emptyAll").hidden = TRIPS.length > 0;
-  $("emptyFilter").hidden = TRIPS.length === 0;
+  const listEmpty = TRIPS.length > 0 && tripsInFilter().length === 0;
+  $("emptyAll").hidden = TRIPS.length > 0;          // chưa có đặt chỗ nào
+  $("emptyFilter").hidden = !listEmpty;             // mục lọc đang chọn không có đặt chỗ
+  $("emptyPick").hidden = TRIPS.length === 0 || listEmpty;   // có đặt chỗ nhưng chưa chọn cái nào
   $("tripView").hidden = !has || !loggedIn;
   if (!has || !loggedIn) return;
   renderTripHero();
@@ -343,7 +399,6 @@ function renderMain() {
 }
 
 function renderAll() {
-  renderUser();
   renderNav();
   renderTripList();
   renderMain();
@@ -352,10 +407,11 @@ function renderAll() {
 /* ---------- Tương tác ---------- */
 function applyFilter(filter) {
   currentFilter = filter;
+  expandedGroups.clear();
   const list = tripsInFilter();
   if (!currentTrip || !list.includes(currentTrip)) {
-    currentTrip = list[0] || null;
-    currentDay = currentTrip ? defaultDay(currentTrip) : "";
+    currentTrip = null;      // mặc định không chọn sẵn: người dùng tự chọn lịch trình để xem chi tiết
+    currentDay = "";
   }
   renderAll();
 }
@@ -368,18 +424,15 @@ function selectTrip(id) {
   renderAll();
 }
 
-async function runAction(kind) {
+async function runAction() {
   const t = currentTrip;
   if (!t) return;
-  const cancel = kind === "cancel";
-  const ok = await confirmBox(cancel
-    ? { title: "Hủy đặt chỗ này?", text: `${t.name} (${t.raw.id}) sẽ chuyển sang trạng thái “Đã hủy”. Việc hoàn tiền theo chính sách của từng dịch vụ.`, yes: "Hủy đặt chỗ" }
-    : { title: "Xóa khỏi lịch?", text: `${t.name} (${t.raw.id}) sẽ bị xóa khỏi “Lịch của tôi”.`, yes: "Xóa khỏi lịch" });
+  const ok = await confirmBox({ title: "Xóa khỏi lịch?", text: `${t.name} (${t.raw.id}) sẽ bị xóa khỏi “Lịch của tôi”.`, yes: "Xóa khỏi lịch" });
   if (!ok) return;
-  const res = await (cancel ? VGBookings.cancel(t.raw.id, TODAY_ISO) : VGBookings.remove(t.raw.id, TODAY_ISO));
+  const res = await VGBookings.remove(t.raw.id, TODAY_ISO);
   if (!res.ok) { toast(res.error || "Không thực hiện được.", true); return; }
   await reload();
-  toast(cancel ? `Đã hủy đặt chỗ ${t.raw.id}.` : "Đã xóa khỏi lịch.");
+  toast("Đã xóa khỏi lịch.");
 }
 
 function downloadJSON() {
@@ -407,7 +460,20 @@ function bindEvents() {
     const li = e.target.closest("[data-filter]");
     if (li) applyFilter(li.dataset.filter);
   });
+  $("serviceFilter").addEventListener("change", e => {
+    if (e.target.id !== "serviceSelect") return;
+    currentService = e.target.value;
+    expandedGroups.clear();
+    renderTripList();
+  });
   $("tripList").addEventListener("click", e => {
+    const more = e.target.closest(".more-btn");
+    if (more) {
+      const k = more.dataset.group;
+      if (expandedGroups.has(k)) expandedGroups.delete(k); else expandedGroups.add(k);
+      renderTripList();
+      return;
+    }
     const el = e.target.closest("[data-trip]");
     if (el) selectTrip(el.dataset.trip);
   });
@@ -420,11 +486,7 @@ function bindEvents() {
   });
   document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => showTab(t.dataset.tab)));
 
-  $("btnCancel").addEventListener("click", () => runAction("cancel"));
-  $("btnRemove").addEventListener("click", () => runAction("remove"));
-  $("btnExport").addEventListener("click", downloadJSON);
-  $("btnImport").addEventListener("click", () => $("importFile").click());
-  $("importFile").addEventListener("change", e => { importFile(e.target.files[0]); e.target.value = ""; });
+  $("btnRemove").addEventListener("click", () => runAction());
   $("gateLogin").href = VGBookings.loginUrl();
   $("gateRegister").href = VGBookings.registerUrl();
   VGBookings.onChange(() => reload());
@@ -637,6 +699,7 @@ reload();
 async function initHeroSlider(randomSources) {
   const hero = document.querySelector(".module-hero");
   if (!hero || hero.querySelector(".hero-slider")) return;
+  if (document.documentElement.classList.contains("is-embed")) return;   /* trong trang cá nhân: không có banner */
   const sources = (randomSources && randomSources.length ? randomSources : (hero.dataset.slides || "").split(","))
     .map(s => s.trim()).filter(Boolean);
   if (!sources.length) return;

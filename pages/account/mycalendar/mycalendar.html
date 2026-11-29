@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Calendar</title>
+<script>
+  /* Khi nằm trong tab "Lịch của tôi" của trang cá nhân (?embed=1) thì ẩn banner */
+  if (new URLSearchParams(location.search).get("embed") === "1") document.documentElement.classList.add("is-embed");
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -28,25 +32,6 @@
   <div class="layout">
     <!-- SIDEBAR -->
     <div>
-      <!-- KHU VỰC NGƯỜI DÙNG -->
-      <div class="panel user-card" id="userCard" hidden>
-        <div class="user-head">
-          <div class="avatar" id="userAvatar" aria-hidden="true"></div>
-          <div class="user-id"><b id="userName"></b><small id="userEmail"></small></div>
-        </div>
-        <div class="user-stats">
-          <div><b id="statTotal">0</b><small>Mục trong lịch</small></div>
-          <div><b id="statUpcoming">0</b><small>Sắp tới</small></div>
-          <div><b id="statSpent">0</b><small>Đã chi</small></div>
-        </div>
-        <div class="user-actions">
-          <button type="button" class="btn btn-ghost" id="btnExport"><i class="fa-solid fa-file-arrow-down"></i> Xuất JSON</button>
-          <button type="button" class="btn btn-ghost" id="btnImport"><i class="fa-solid fa-file-arrow-up"></i> Nhập JSON</button>
-          <input type="file" id="importFile" accept=".json,application/json" hidden>
-        </div>
-        <p class="user-mode" id="userMode"></p>
-      </div>
-
       <div class="panel">
         <ul class="nav-list" id="navList">
           <li class="active" data-filter="all" data-title="Tất cả đặt chỗ" data-label="Tất cả"><span class="dot"><i class="fa-solid fa-border-all"></i></span> Tất cả <span class="count"></span></li>
@@ -54,12 +39,11 @@
           <li data-filter="upcoming" data-title="Đặt chỗ sắp tới" data-label="Sắp tới"><span class="dot"><i class="fa-solid fa-calendar-days"></i></span> Sắp tới <span class="count"></span></li>
           <li data-filter="ongoing" data-title="Đặt chỗ đang diễn ra" data-label="Đang diễn ra"><span class="dot"><i class="fa-solid fa-globe"></i></span> Đang diễn ra <span class="count"></span></li>
           <li data-filter="completed" data-title="Đặt chỗ đã hoàn thành" data-label="Đã hoàn thành"><span class="dot"><i class="fa-solid fa-check-circle"></i></span> Đã hoàn thành <span class="count"></span></li>
-          <li data-filter="cancelled" data-title="Đặt chỗ đã hủy" data-label="Đã hủy"><span class="dot"><i class="fa-solid fa-ban"></i></span> Đã hủy <span class="count"></span></li>
         </ul>
         <div class="section-title" id="listTitle">Kế hoạch &amp; đặt chỗ</div>
+        <div class="service-filter" id="serviceFilter" hidden></div>
         <div id="tripList"></div>
         <div id="listEmpty" class="empty-note no-border" hidden>Chưa có đặt chỗ nào ở mục này</div>
-        <div class="empty-note">Kế hoạch đã lưu và dịch vụ đã đặt<br>sẽ hiển thị tại đây</div>
       </div>
     </div>
 
@@ -87,6 +71,11 @@
             <a class="btn btn-ghost" href="../../service/transportation.html"><i class="fa-solid fa-plane"></i> Vé di chuyển</a>
           </div>
         </div>
+        <div id="emptyPick" hidden>
+          <i class="fa-solid fa-hand-pointer"></i>
+          <h3>Vui lòng chọn lịch trình để xem chi tiết</h3>
+          <p>Hãy chọn một đặt chỗ hoặc kế hoạch trong danh sách.</p>
+        </div>
         <div id="emptyFilter" hidden>
           <i class="fa-solid fa-filter"></i>
           <h3>Không có đặt chỗ ở mục này</h3>
@@ -97,7 +86,6 @@
       <div id="tripView" hidden>
         <div class="trip-hero">
           <div class="hero-actions">
-            <button type="button" class="hero-btn" id="btnCancel" hidden><i class="fa-solid fa-ban"></i> Hủy đặt chỗ</button>
             <button type="button" class="hero-btn" id="btnRemove" hidden><i class="fa-solid fa-trash-can"></i> Xóa khỏi lịch</button>
           </div>
           <div class="trip-hero-inner">

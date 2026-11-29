@@ -384,7 +384,7 @@ function showTab(name) {
     $('panel-posts').hidden = name !== 'posts';
     $('panel-info').hidden = name !== 'info';
     $('panel-calendar').hidden = name !== 'calendar';
-    if (name === 'calendar' && !cal.getAttribute('src')) cal.src = cal.dataset.src;
+    if (name === 'calendar' && !cal.getAttribute('src')) cal.src = cal.dataset.src + '?embed=1';
 }
 
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => showTab(t.dataset.tab));

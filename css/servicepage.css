@@ -10,7 +10,7 @@
   --sea-700: #005fa3;
   /* Nắng */
   --sun-50: #fff6e6;
-  --sun-200: #ffe0a8;
+  --sun-200: #ffe0a8a;
   --sun-500: #ff9d16; /* cam thương hiệu */
   --sun-600: #f08a00;
   --sun-800: #9a4700; /* chữ cam trên nền sáng */
@@ -385,7 +385,7 @@ select:focus-visible {
 
 .module-hero {
   position: relative;
-  margin: 20px 0 0;
+  margin: 0;
   padding: 40px;
   border-radius: 0;
   color: #fff;
@@ -1246,16 +1246,8 @@ select:focus-visible {
     grid-template-columns: 1fr;
     margin-top: 20px;
   }
-  .module-hero {
-    padding: 24px 24px 44px;
-    min-height: 300px;
-  }
   .module-hero .page-title {
     font-size: 28px;
-  }
-  .hero-controls {
-    left: 24px;
-    right: 24px;
   }
   .section {
     padding: 44px 0;
@@ -1272,15 +1264,17 @@ select:focus-visible {
   }
 }
 
-/* Mobile: keep the service banner visual and prioritize the service shortcuts. */
-@media (max-width: 560px) {
+/* Mobile: banner 170px giống trang hotel/thuê xe (ngưỡng 640px) */
+@media (max-width: 640px) {
   .module-hero {
     min-height: 170px;
     padding: 0;
   }
-
   .module-hero-inner { display: none; }
+}
 
+/* Mobile: keep the service banner visual and prioritize the service shortcuts. */
+@media (max-width: 560px) {
   .category-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
