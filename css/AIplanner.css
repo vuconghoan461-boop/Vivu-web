@@ -328,9 +328,9 @@ body {
   margin: 0;
   border-radius: 0;
   background:
-    linear-gradient(90deg, rgba(0, 37, 67, .82) 0%, rgba(0, 60, 96, .60) 48%, rgba(0, 78, 120, .16) 100%),
-    linear-gradient(0deg, rgba(0, 39, 72, .28), rgba(0, 39, 72, .08)),
-    url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1800&q=85') center 48% / cover,
+    linear-gradient(90deg, rgba(8, 24, 35, .62) 0%, rgba(8, 24, 35, .42) 48%, rgba(8, 24, 35, .18) 100%),
+    linear-gradient(0deg, rgba(8, 24, 35, .2), rgba(8, 24, 35, .08)),
+    url('../assets/slicer/pic1.jpg') center 48% / cover,
     #075985;
   box-shadow: none;
 }
@@ -350,7 +350,7 @@ body {
 
 .hero .grad {
   margin-top: 4px;
-  color: #FFB24A;
+  color: #FF9D16;
   background: none;
   -webkit-text-fill-color: currentColor;
 }
@@ -444,11 +444,12 @@ input:not([type="range"]):focus, select:focus, textarea:focus {
 .foot { width: min(1200px, 100%); padding: 14px 28px 30px; }
 
 @media (max-width: 600px) {
-  .hero { min-height: 430px; }
-  .hero-in { padding: 30px 20px; }
-  .hero h1 { font-size: clamp(2rem, 9vw, 2.8rem); }
-  .hero-cta { align-items: stretch; }
-  .cta { width: 100%; }
+  .hero { min-height: 170px; }
+  .hero-in { width: 100%; padding: 18px 16px; }
+  .hero h1, .hero p { display: none; }
+  .hero-cta { align-items: stretch; flex-direction: column; gap: 7px; }
+  .hero-cta .cta.main { width: 100%; min-height: 50px; font: 700 15px "Be Vietnam Pro", sans-serif; }
+  .hero-cta .cta.alt { align-self: flex-start; min-height: 36px; padding-inline: 13px; font: 500 12px "Be Vietnam Pro", sans-serif; }
   main { padding: 22px 16px 36px; }
   .panel { padding: 20px 16px; }
   #savePlanBtn { width: 100%; }

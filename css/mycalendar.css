@@ -925,8 +925,8 @@ svg {
 }
 
 @media (max-width: 768px) {
-  .banner .module-hero { padding: 24px 0 44px; min-height: 300px; }
-  .banner .module-hero .page-title { font-size: 28px; }
+  .banner .module-hero { padding: 0; min-height: 170px; }
+  .banner .module-hero-inner { display: none; }
     .banner .hero-controls { bottom: 18px; }
   .banner .hero-arrows { display: none; }
 }

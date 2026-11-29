@@ -276,10 +276,13 @@ body.kp-body {
    ========================================================================== */
 @media (max-width: 1024px) { .kp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) {
-  .kp-hero { padding: 40px 16px 74px; }
+  .kp-hero { min-height: 170px; padding: 0; }
+  .kp-hero__kicker, .kp-hero h1, .kp-hero__lead { display: none; }
   .kp-searchbox { padding: 0 12px; }
-  .kp-search { padding: 8px 8px 8px 14px; }
-  .kp-search > .kp-btn--primary { display: none; }
+  .kp-search { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 10px; }
+  .kp-search input[type="search"] { min-height: 44px; font: 500 15px "Be Vietnam Pro", sans-serif; }
+  .kp-filter-btn { min-height: 40px; padding-inline: 10px; font: 500 12px "Be Vietnam Pro", sans-serif; }
+  .kp-search > .kp-btn--primary { display: inline-flex; grid-column: 1 / -1; width: 100%; min-height: 48px; justify-content: center; font: 700 15px "Be Vietnam Pro", sans-serif; }
   .kp-filter-panel { position: fixed; z-index: 1500; inset: auto 0 0 0; width: auto; max-height: 82vh; border-radius: 18px 18px 0 0; }
   .kp-filter-close { display: grid; place-items: center; }
   .kp-section__head h2 { font-size: 23px; }

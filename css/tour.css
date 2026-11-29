@@ -595,13 +595,10 @@
    ========================================================================== */
 @media (max-width: 768px) {
   .slider-tour {
-    padding: 80px 0 100px !important;
-    min-height: 320px !important;
+    padding: 0 !important;
+    min-height: 170px !important;
   }
-  
-  .slider-tour .page-title {
-    font-size: 26px !important;
-  }
+  .slider-tour .slider-inner { display: none !important; }
 
   .rental-filter-grid,
   .form-row,
