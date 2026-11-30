@@ -197,10 +197,14 @@ body.kp-body {
   .kp-searchbox { padding: 0 12px; }
   .kp-search { padding: 8px 8px 8px 14px; }
   .kp-section__head h2 { font-size: 23px; }
+  /* Mobile: giữ ảnh banner, bỏ toàn bộ chữ để giao diện thoáng hơn. */
+  .kp-hero { height: clamp(180px, 35vw, 240px); padding: 0; }
+  .kp-hero__kicker,
+  .kp-hero h1,
+  .kp-hero__lead { display: none; }
 }
 @media (max-width: 600px) {
-  /* Khớp banner hotel/car trên mobile: cao 260px, padding 20px */
-  .kp-hero { height: 260px; padding: 20px; }
+  .kp-hero { height: clamp(180px, 45vw, 220px); }
 }
 @media (max-width: 640px) {
   .kp-wrap { padding: 0 16px; }
