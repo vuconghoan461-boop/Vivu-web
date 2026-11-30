@@ -245,6 +245,11 @@ function openPage(name, auth = '', saveHistory = true, section = '') {
     return;
   }
 
+  // Các trang trợ giúp/chính sách được mở từ footer nên luôn bắt đầu ở đầu trang.
+  if (['guide', 'cancellation', 'faq', 'privacy'].includes(name)) {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }
+
   frame.src = page.src + (section ? '#' + section : auth ? '#' + auth : '');
 
   updateModuleInfo(page);
