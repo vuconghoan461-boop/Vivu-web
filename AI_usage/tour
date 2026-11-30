@@ -1,1 +1,189 @@
+# AI Usage Log – Module Dịch vụ (Trang Tour)
+## Entry 01
+- Công cụ: Google AI Studio, claude
+- Ngày: 16/09/2026
+- Mục đích: Xây dựng bản demo giao diện trang Tour du lịch ViVuGo
+- Tóm tắt prompt: Yêu cầu tạo bản demo website du lịch với giao diện hiện đại, trực quan, tập trung vào danh sách tour, hình ảnh điểm đến, thông tin giá, chức năng tìm kiếm và các thành phần tương tác cơ bản.
+- Đầu ra đã dùng: Bản demo giao diện trang Tour, ý tưởng bố cục trang, khu vực tìm kiếm, danh sách tour và các thành phần giao diện ban đầu.
+- Cách kiểm chứng: Chạy thử bản demo, đánh giá bố cục, tính trực quan và đối chiếu với định hướng thiết kế của dự án ViVuGo.
+- File/commit liên quan: Bản demo Google AI Studio, module Dịch vụ (Tour).
 
+## Entry 02
+- Công cụ: Google AI Studio, claude
+- Ngày: 16/09/2026
+- Mục đích: Tách mã nguồn trang Tour thành các file HTML, CSS và JavaScript riêng biệt
+- Tóm tắt prompt: Yêu cầu hỗ trợ tách mã nguồn trang Tour từ cấu trúc ban đầu thành các file riêng, phân chia phần giao diện HTML, định dạng CSS và xử lý chức năng JavaScript nhằm thuận tiện cho việc quản lý và phát triển.
+- Đầu ra đã dùng: Cấu trúc mã nguồn được phân tách thành các file HTML, CSS và JavaScript; hướng dẫn liên kết các file và tổ chức thành phần giao diện, chức năng trang Tour.
+- Cách kiểm chứng: Chạy trang sau khi tách file, kiểm tra CSS và JavaScript được tải đầy đủ, xác nhận giao diện và các chức năng cơ bản vẫn hoạt động.
+- File/commit liên quan: tour.html, assest/css.css, assest/js.js
+
+## Entry 03
+- Công cụ: chat gpt
+- Ngày: 21/09/2026
+- Mục đích: Xây dựng bộ nhận diện thương hiệu cho VivuGo và áp dụng cho tour
+- Tóm tắt prompt: Yêu cầu tư vấn xây dựng Brand Guideline cho website ViVuGo, thống nhất màu sắc, font chữ, bố cục, button, card, hình ảnh và phong cách thiết kế.
+- Đầu ra đã dùng: Bộ màu thương hiệu gồm xanh dương #008FE5, cam #FF9D16, trắng #FFFFFF, xanh nhạt #F3FAFF; định hướng phong cách giao diện, card tour, button và bố cục nội dung.
+- Cách kiểm chứng: Đối chiếu giao diện trang Tour với quy chuẩn thiết kế, kiểm tra tính đồng nhất giữa các thành phần.
+- File/commit liên quan: assest/css.css, tour.html
+
+## Entry 04
+- Công cụ: Gemini, chat gpt
+- Ngày: 21/09/2026
+- Mục đích: Xác định cấu trúc điều hướng website ViVuGo
+- Tóm tắt prompt: Hỗ trợ xác định các mục điều hướng chính gồm Dịch vụ, Khám phá điểm đến, Lịch của tôi, Trợ lý AI và Tài khoản; đề xuất cách tổ chức menu và liên kết giữa các trang.
+- Đầu ra đã dùng: Định hướng thanh navigation và cách liên kết trang Tour với các trang khác trong hệ thống website.
+- Cách kiểm chứng: Kiểm tra đường dẫn điều hướng, trạng thái menu và khả năng truy cập các trang trên website.
+- File/commit liên quan: index.html, tour.html, các file header/navigation.
+
+## Entry 05
+- Công cụ: Gemini, chat gpt
+- Ngày: 3/10/2026
+- Mục đích: Thiết kế giao diện trang Tour đồng bộ với bộ nhận diện thương hiệu
+- Tóm tắt prompt: Yêu cầu xây dựng và chỉnh sửa trang tour.html theo bộ nhận diện thương hiệu , đảm bảo đồng bộ header, footer, bố cục, màu sắc, banner, khu vực tìm kiếm và danh sách dịch vụ.
+- Đầu ra đã dùng: Gợi ý bố cục trang Tour gồm banner, khu vực tìm kiếm, bộ lọc, danh sách tour và các thành phần giao diện đồng bộ với bộ nhận diện thương hiệu.
+- Cách kiểm chứng: Mở trang bằng Live Server, so sánh giao diện Tour với trang Khách sạn và kiểm tra các thành phần hiển thị.
+- File/commit liên quan: tour.html, assest/css.css
+
+## Entry 06
+- Công cụ: chat gpt
+- Ngày: 3/10/2026
+- Mục đích: Hoàn thiện cấu trúc HTML trang Tour
+- Tóm tắt prompt: Yêu cầu viết và chỉnh sửa hoàn chỉnh file HTML trang Tour; đảm bảo cấu trúc có banner, khu vực tìm kiếm, danh sách tour và các thành phần tương tác.
+- Đầu ra đã dùng: Cấu trúc HTML trang Tour với các khu vực banner, tìm kiếm, bộ lọc, danh sách tour và các thành phần giao diện.
+- Cách kiểm chứng: Chạy trang trên Live Server, kiểm tra cấu trúc HTML, các thành phần giao diện và khả năng tương thích với JavaScript.
+- File/commit liên quan: tour.html, assest/js.js, data/tour.json
+
+## Entry 07
+- Công cụ: Gemini, chat gpt
+- Ngày: 17/10/2026
+- Mục đích: Xây dựng chức năng tìm kiếm, lọc và sắp xếp tour
+- Tóm tắt prompt: Hỗ trợ xây dựng logic tìm kiếm tour theo từ khóa, lọc theo địa điểm, danh mục và mức giá; đề xuất các tiêu chí sắp xếp danh sách tour.
+- Đầu ra đã dùng: Logic xử lý tìm kiếm, lọc và sắp xếp dữ liệu tour theo các tiêu chí như mức độ phổ biến, giá, tên, đánh giá và ngày khởi hành.
+- Cách kiểm chứng: Thử tìm kiếm bằng từ khóa, thay đổi điều kiện lọc, sắp xếp danh sách và kiểm tra kết quả hiển thị trên trình duyệt.
+- File/commit liên quan: tour.html, assest/js.js, data/tour.json
+
+## Entry 08
+- Công cụ: Gemini
+- Ngày: 17/10/2026
+- Mục đích: Tích hợp header và footer dùng chung cho trang Tour
+- Tóm tắt prompt: Hỏi cách đồng bộ header/footer của trang Tour với các trang dịch vụ khác, khắc phục tình trạng giao diện không thống nhất và đảm bảo liên kết điều hướng hoạt động.
+- Đầu ra đã dùng: Hướng dẫn tích hợp các thành phần header/footer dùng chung và điều chỉnh đường dẫn tài nguyên tương đối.
+- Cách kiểm chứng: Tải lại trang bằng Live Server, kiểm tra header, footer, menu, liên kết điều hướng và Console.
+- File/commit liên quan: tour.html, assest/js.js, assest/css.css
+
+## Entry 9
+- Công cụ: chat gpt, gemini
+- Ngày: 17/10/2026
+- Mục đích: Thiết kế banner trang Tour
+- Tóm tắt prompt: Yêu cầu xây dựng banner trang Tour với hình ảnh các địa điểm du lịch nổi tiếng Việt Nam, thể hiện trải nghiệm khám phá ba miền; điều chỉnh tiêu đề, nội dung giới thiệu và hình ảnh phù hợp với website.
+- Đầu ra đã dùng: Gợi ý bố cục banner, tiêu đề giới thiệu tour, nội dung phụ và cách sử dụng hình ảnh du lịch trong giao diện.
+- Cách kiểm chứng: Kiểm tra hình ảnh banner, nội dung chữ, kích thước hiển thị, độ tương phản và khả năng responsive.
+- File/commit liên quan: tour.html, assest/css.css, assest/images/
+
+## Entry 10
+- Công cụ: chat gpt
+- Ngày: 18/10/2026
+- Mục đích: Khắc phục lỗi hiển thị và liên kết dữ liệu trên trang Tour
+- Tóm tắt prompt: Gửi các vấn đề phát sinh khi chạy trang Tour, yêu cầu kiểm tra đường dẫn CSS, JavaScript, JSON và cách tải dữ liệu khi sử dụng Live Server.
+- Đầu ra đã dùng: Hướng dẫn điều chỉnh đường dẫn tương đối, kiểm tra hàm fetch(), cấu trúc thư mục và xử lý lỗi khi dữ liệu không được tải lên giao diện.
+- Cách kiểm chứng: Chạy trang qua Live Server, kiểm tra Console và Network, xác nhận dữ liệu tour hiển thị đầy đủ.
+- File/commit liên quan: tour.html, assest/js.js, data/tour.json
+
+## Entry 11
+- Công cụ: Gemini, chat gpt
+- Ngày: 18/10/2026
+- Mục đích: Kiểm tra và hoàn thiện cấu trúc mã nguồn, dữ liệu trang Tour
+- Tóm tắt prompt: Hỗ trợ rà soát các file thuộc trang Tour, kiểm tra cấu trúc thư mục, đường dẫn tài nguyên, dữ liệu JSON và cách liên kết giữa HTML, CSS, JavaScript.
+- Đầu ra đã dùng: Gợi ý kiểm tra cấu trúc file, chuẩn hóa đường dẫn và hướng xử lý các lỗi liên kết dữ liệu hoặc tài nguyên.
+- Cách kiểm chứng: Chạy trang bằng Live Server, kiểm tra Console/Network và xác nhận các thành phần giao diện, dữ liệu hoạt động đúng.
+- File/commit liên quan: tour.html, assest/css.css, assest/js.js, data/tour.json
+
+## Entry 12
+- Công cụ: Gemini
+- Ngày: 19/10/2026
+- Mục đích: Chuẩn hóa cấu trúc dữ liệu JSON cho 15 tour du lịch
+- Tóm tắt prompt: Yêu cầu tạo và sắp xếp lại cấu trúc dữ liệu cho 15 tour (đánh ID từ 1–15, xóa trường URL thừa, thêm mảng 5 đường dẫn ảnh cho mỗi tour).
+- Đầu ra đã dùng: Cấu trúc chuẩn của file tour.json với đầy đủ các trường thông tin và mảng images trỏ về thư mục nội bộ ../../assest/images/tours/.
+- Cách kiểm chứng: Kiểm tra cú pháp bằng trình biên dịch VS Code và đối chiếu số lượng trường dữ liệu của cả 15 tour.
+- File/commit liên quan: data/tour.json
+
+## Entry 13
+- Công cụ: Gemini
+- Ngày: 19/10/2026
+- Mục đích: Tìm kiếm và tổng hợp hình ảnh minh họa cho các tour du lịch (từ Tour 3 đến Tour 15)
+- Tóm tắt prompt: Yêu cầu tìm 5 hình ảnh thực tế, không trùng lặp và khớp với từng điểm đến trong lịch trình của các tour từ ID 3 đến ID 15 (Sa Pa, Hạ Long, Hà Giang, Đà Nẵng, Hội An, Đà Lạt, Củ Chi, Mỹ Tho - Bến Tre, Phú Quốc, Cần Thơ, Tây Ninh).
+- Đầu ra đã dùng: Bộ 65 hình ảnh (5 ảnh/tour cho 13 tour) được tải về, đổi tên theo quy chuẩn tour[ID]_[1-5].jpg và lưu vào thư mục dự án.
+- Cách kiểm chứng: Kiểm tra trực quan từng ảnh khớp với địa danh mô tả trong lịch trình tour và kiểm tra hiển thị trên giao diện web.
+- File/commit liên quan: assest/images/tours/, data/tour.json
+
+## Entry 14
+- Công cụ: Gemini
+- Ngày: 19/10/2026
+- Mục đích: Sửa lỗi cú pháp JSON và khắc phục lỗi không kết nối được dữ liệu/ảnh trên giao diện
+- Tóm tắt prompt: Gửi ảnh chụp màn hình lỗi VS Code, hỏi nguyên nhân file tour.json không kết nối được, ảnh không hiển thị và cách viết ghi chú hợp lệ trong JSON.
+- Đầu ra đã dùng: Xóa bỏ các dòng comment // gây lỗi cú pháp JSON, chuyển sang dùng trường "_comment" để ghi chú hợp lệ và điều chỉnh lại đường dẫn tương đối (../../) khi fetch() dữ liệu từ trang tour.html`.
+- Cách kiểm chứng: Mở DevTools (F12) trên trình duyệt kiểm tra tab Console/Network không còn báo lỗi SyntaxError hay 404 Not Found, dữ liệu và hình ảnh tour render đầy đủ lên trang.
+- File/commit liên quan: data/tour.json, tour.html, tour.js
+
+## Entry 15
+- Công cụ: Gemini
+- Ngày: 20/10/2026
+- Mục đích: Hoàn thiện chức năng Đặt tour và tính toán chi phí tự động
+- Tóm tắt prompt:Yêu cầu xây dựng logic xử lý khi bấm nút "Đặt tour", tự động điền tên tour, đơn giá vào form đặt vé và tính tổng tiền theo số lượng khách người lớn/trẻ em.
+- Đầu ra đã dùng: 
+- Cách kiểm chứng: Thử đặt một tour bất kỳ, thay đổi số lượng người tham gia để kiểm tra tổng tiền, thử bỏ trống thông tin bắt buộc để kiểm tra cảnh báo lỗi.
+- File/commit liên quan: tour.html, tour.js
+
+## Entry 16
+- Công cụ: Gemini
+- Ngày: 20/10/2026
+- Mục đích:Tích hợp nút "Xem chi tiết" và đồng bộ chức năng mở popup chi tiết trên danh sách thẻ tour.
+- Tóm tắt prompt:Yêu cầu hướng dẫn thêm nút "Xem chi tiết" ngắn gọn trên giao diện thẻ tour, giải đáp lý do chèn trực tiếp vào HTML không hiển thị do cơ chế render dữ liệu tự động từ JSON của JavaScript.
+- Đầu ra đã dùng: Mã render nút bấm <button data-detail="${t.id}">Xem chi tiết</button> trong hàm render() và logic bắt sự kiện click kích hoạt modal openDetail() (đã tích hợp vào luồng xử lý sự kiện của trang).
+- Cách kiểm chứng: Kiểm tra thực tế trên trình duyệt, bấm thử nút "Xem chi tiết" trên các thẻ tour để xác nhận popup #detailModalOverlay mở đúng nội dung tour tương ứng.
+- File/commit liên quan: tour.html, tour.js
+
+## Entry 17
+- Công cụ: Gemini
+- Ngày: 20/10/2026
+- Mục đích: Xác định vị trí chỉnh sửa nội dung văn bản mặc định trong ô chọn (dropdown) bộ lọc loại tour.
+- Tóm tắt prompt: yêu cầu tìm vị trí chỉnh sủa nội dung trong bộ lọc tour 
+- Đầu ra đã dùng: Hướng dẫn vị trí cập nhật thẻ <option> mặc định trong tour.html và chuỗi HTML sinh động trong hàm init() của tour.js, kèm cách sửa danh mục trong tour.json.
+- Cách kiểm chứng: Kiểm tra giao diện dropdown sau khi tải lại trang đảm bảo chữ hiển thị mặc định thay đổi đúng ý muốn và bộ lọc vẫn hoạt động chính xác.
+- File/commit liên quan: tour.html, tour.js, tour.json
+
+## Entry 18
+- Công cụ: Gemini
+- Ngày: 21/10/2026
+- Mục đích: Đồng bộ màu sắc và hiệu ứng di chuột (hover) cho các nút bấm hành động trên trang Tour.
+- Tóm tắt prompt: Hãy chỉnh sửa giao diện các nút “Xem chi tiết” và “Đặt ngay” sao cho đồng nhất về kiểu dáng, kích thước, bo góc và font chữ. Cả hai nút đều có màu nền mặc định xanh #008FE5, khi di chuyển chuột vào chuyển sang màu cam #FF9D16 và khi rời chuột trở về màu xanh ban đầu. Áp dụng tương tự cho nút “Đặt tour ngay” trong popup xem chi tiết. Đảm bảo hiệu ứng chuyển màu mượt mà, đồng bộ trên toàn trang và không làm ảnh hưởng đến chức năng hiện có.
+- Đầu ra đã dùng: Đoạn mã CSS định dạng chung cho các lớp .btn-quickbook, .btn-detail, và .btn-cta với màu nền mặc định #008FE5 và chuyển sang #FF9D16 khi hover.
+- Cách kiểm chứng: Kiểm tra trực tiếp trên giao diện trình duyệt ở cả danh sách thẻ tour bên ngoài lẫn bên trong popup xem chi tiết; đối chiếu màu sắc khớp với ảnh mẫu giao diện khách sạn.
+- File/commit liên quan: tour. css
+
+## Entry 19
+- Công cụ: Gemini
+- Ngày: 21/10/2026
+- Mục đích: Sửa lỗi đường dẫn tương đối (relative path), cấu trúc HTML và tích hợp dữ liệu cho trang Tour du lịch (VivuGo).
+- Tóm tắt prompt sửa file hml để chạy được
+- Đầu ra đã dùng: Toàn bộ mã nguồn file tour.html đã chuẩn hóa đường dẫn ../../ cho CSS/JS/hình ảnh, bổ sung đầy đủ layout Header/Footer, bộ lọc tìm kiếm, lưới 
+- Cách kiểm chứng: Chạy thực tế qua VS Code Live Server, kiểm tra DevTools (F12) không còn lỗi 404 Not Found hoặc lỗi CORS khi fetch dữ liệu từ tour.json.
+- File/commit liên quan: tour.html, tour.json
+
+## Entry 20
+- Công cụ: Gemini
+- Ngày: 21/10/2026
+- Mục đích: Xóa bỏ thanh lọc dạng nút pill (địa điểm và danh mục) khỏi giao diện trang tour.
+- Tóm tắt prompt: Cung cấp ảnh chụp màn hình thanh nút lọc địa điểm/danh mục và yêu cầu hướng dẫn cách xóa bỏ phần này.
+- Đầu ra đã dùng: Hướng dẫn xóa/ẩn cấu trúc HTML chứa #destFilter, #categoryTabs và vô hiệu hóa đoạn mã JS tự động sinh nút lọc trong hàm init().
+- Cách kiểm chứng: Tải lại trang tour.html trên trình duyệt, kiểm tra thanh lọc nút pill biến mất hoàn toàn và chức năng tìm kiếm/hiển thị danh sách tour vẫn hoạt động bình thường.
+- File/commit liên quan: tour.html, tour.js
+
+## Entry 21
+- Công cụ: Gemini
+- Ngày: 22/10/2026
+- Mục đích: Xử lý lỗi chữ alt tràn đè lên ảnh phụ và tối ưu bố cục lưới gallery 5 ảnh trong popup chi tiết tour.
+- Tóm tắt prompt: Yêu cầu kiểm tra vị trí quy định số lượng ảnh chi tiết, khắc phục lỗi tên tour đè lên các ảnh phụ, ép ảnh hiển thị vừa khung không khoảng trống và điều chỉnh lưới hiển thị đủ 5 ảnh (1 ảnh chính + 4 ảnh phụ).
+- Đầu ra đã dùng: Hàm media() có điều kiện giữ thuộc tính alt ở ảnh đầu tiên (i === 0) và xóa ở các ảnh phụ; cập nhật mảng [0, 1, 2, 3, 4] trong openDetail(); bổ sung CSS Grid chia bố cục 5 ảnh cùng thuộc tính object-fit: cover và text-indent: -10000px.
+- Cách kiểm chứng: Mở popup chi tiết của nhiều tour khác nhau trên trình duyệt, kiểm tra bố cục 1 ảnh lớn + 4 ảnh nhỏ cân đối, không còn chữ văn bản đè lên các khung ảnh phụ.
+- File/commit liên quan: tour.css, tour.js
