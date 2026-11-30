@@ -324,7 +324,7 @@ body {
 
 .hero {
   width: 100%;
-  min-height: clamp(360px, 38vw, 470px);
+  min-height: 420px;
   margin: 0;
   border-radius: 0;
   background:
@@ -338,13 +338,13 @@ body {
 .hero-in {
   width: min(1200px, 100%);
   margin: 0 auto;
-  padding: clamp(36px, 5vw, 68px) clamp(20px, 3vw, 36px);
+  padding: clamp(28px, 3vw, 42px) clamp(20px, 3vw, 36px);
 }
 
 .hero h1 {
   max-width: 900px;
-  font-size: clamp(2.1rem, 4.2vw, 3.55rem);
-  line-height: 1.15;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.12;
   letter-spacing: -.045em;
 }
 
@@ -357,8 +357,9 @@ body {
 
 .hero p {
   max-width: 700px;
-  margin: 20px 0 25px;
-  font-size: clamp(.95rem, 1.3vw, 1.05rem);
+  margin: 16px 0 20px;
+  font-size: clamp(.9rem, 1.1vw, .98rem);
+  line-height: 1.55;
 }
 
 .hero-cta { gap: 10px; }
@@ -444,8 +445,8 @@ input:not([type="range"]):focus, select:focus, textarea:focus {
 .foot { width: min(1200px, 100%); padding: 14px 28px 30px; }
 
 @media (max-width: 600px) {
-  .hero { min-height: 170px; }
-  .hero-in { width: 100%; padding: 18px 16px; }
+  .hero { min-height: 150px; }
+  .hero-in { width: 100%; padding: 12px 16px; }
   .hero h1, .hero p { display: none; }
   .hero-cta { align-items: stretch; flex-direction: column; gap: 7px; }
   .hero-cta .cta.main { width: 100%; min-height: 50px; font: 700 15px "Be Vietnam Pro", sans-serif; }
