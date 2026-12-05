@@ -100,7 +100,7 @@ async function suggest(e) {
   setStatus('AI đang chọn điểm đến phù hợp...');
   $('stepTrip').hidden = true;
   try {
-    const prompt = `Bạn là chuyên gia tư vấn du lịch của VivuGo. Dựa trên tiêu chí sau, gợi ý đúng 3 điểm đến thực tế tại Việt Nam. Ước tính chi phí, không khẳng định giá theo thời gian thực. Chỉ trả về JSON array.\nTiêu chí: ${JSON.stringify(i)}\nMỗi phần tử gồm: {"id":"slug","name":"tên","tagline":"mô tả ngắn","badge":"nhãn","matchScores":[{"label":"tiêu chí","percent":90}],"estimatedCost":"~3.7 triệu / người","costNumber":3700000,"highlights":["4 điểm nổi bật"],"imageUrl":"URL ảnh https://images.unsplash.com/...","reasoning":"lý do phù hợp"}.`;
+    const prompt = `Bạn là chuyên gia tư vấn các dịch vụ du lịch. Dựa trên tiêu chí sau, gợi ý đúng 3 điểm đến thực tế tại Việt Nam. Ước tính chi phí, không khẳng định giá theo thời gian thực. Chỉ trả về JSON array.\nTiêu chí: ${JSON.stringify(i)}\nMỗi phần tử gồm: {"id":"slug","name":"tên","tagline":"mô tả ngắn","badge":"nhãn","matchScores":[{"label":"tiêu chí","percent":90}],"estimatedCost":"~3.7 triệu / người","costNumber":3700000,"highlights":["4 điểm nổi bật"],"imageUrl":"URL ảnh https://images.unsplash.com/...","reasoning":"lý do phù hợp"}.`;
     const ai = await askGemini(prompt);
     if (!Array.isArray(ai) || ai.length < 1) throw new Error('Gemini chưa trả về danh sách điểm đến.');
     renderDest(ai);
