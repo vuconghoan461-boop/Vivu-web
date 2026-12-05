@@ -65,27 +65,22 @@
           </a>
         </div>
 
-        <!-- Dashboard top dịch vụ: dữ liệu đọc từ JSON -->
-        <section class="service-dashboard section" aria-labelledby="serviceDashboardTitle">
-          <div class="dashboard-heading">
-            <div>
-              <h2 id="serviceDashboardTitle">Dịch vụ được yêu thích</h2>
+        <!-- Dashboard top dịch vụ: bố cục thẻ nổi bật và danh sách xếp hạng -->
+        <section class="service-dashboard section" aria-labelledby="dashboardTitle">
+          <div class="dashboard-panel-head">
+            <div class="dashboard-title-group">
+              <h2 id="dashboardTitle">Khách sạn được quan tâm</h2>
+              <p id="dashboardDescription">Mở một lựa chọn để xem phòng và thông tin đặt chỗ.</p>
+            </div>
+            <div class="dashboard-category-field">
+              <div class="dashboard-chart-toggle" role="group" aria-labelledby="dashboardCategoryLabel">
+                <button type="button" class="is-active" data-dashboard-category="hotel" aria-pressed="true">Khách sạn</button>
+                <button type="button" data-dashboard-category="tour" aria-pressed="false">Tour du lịch</button>
+              </div>
             </div>
           </div>
-
-          <div class="dashboard-layout">
-            <section class="dashboard-panel dashboard-top-panel" aria-labelledby="dashboardTopTitle">
-              <div class="dashboard-panel-head">
-                <div><h3 id="dashboardTopTitle">Top 5 được đặt nhiều nhất</h3><p id="dashboardChartDescription">Khách sạn được khách đặt nhiều nhất.</p></div>
-                <div class="dashboard-chart-toggle" role="group" aria-label="Chọn hạng mục">
-                  <button type="button" class="is-active" data-dashboard-category="hotel" aria-pressed="true">Khách sạn</button>
-                  <button type="button" data-dashboard-category="tour" aria-pressed="false">Tour du lịch</button>
-                </div>
-              </div>
-              <div class="top-service-chart" id="topServiceChart" aria-label="Top 5 khách sạn được đặt nhiều nhất" aria-live="polite">
-                <p class="dashboard-loading">Đang tải dữ liệu…</p>
-              </div>
-            </section>
+          <div class="dashboard-showcase" id="dashboardShowcase" aria-live="polite">
+            <p class="dashboard-loading">Đang tải dữ liệu…</p>
           </div>
         </section>
       </div>
