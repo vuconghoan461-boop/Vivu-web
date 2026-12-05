@@ -383,7 +383,23 @@ function initializeApp() {
     const section = name === 'help' ? hash.slice('help-'.length) : '';
     openPage(name, auth, false, section);
   } else {
-    openPage('services', '', false);
+    let signedIn = false;
+    let hasSeenMobileAuthLanding = false;
+    try {
+      signedIn = Boolean(JSON.parse(
+        localStorage.getItem('vg_user') || sessionStorage.getItem('vg_user') || 'null'
+      ));
+      hasSeenMobileAuthLanding = sessionStorage.getItem('vg_mobile_auth_landing') === '1';
+    } catch (error) {
+      console.warn('Không đọc được trạng thái đăng nhập:', error);
+    }
+
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    const showMobileAuthLanding = isMobile && !signedIn && !hasSeenMobileAuthLanding;
+    if (showMobileAuthLanding) {
+      try { sessionStorage.setItem('vg_mobile_auth_landing', '1'); } catch {}
+    }
+    openPage(showMobileAuthLanding ? 'account' : 'services', '', false);
   }
 }
 

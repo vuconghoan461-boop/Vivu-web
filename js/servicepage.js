@@ -8,23 +8,38 @@ const HERO_SLIDES = [
 document.addEventListener("DOMContentLoaded", async function () {
   const tabButtons = document.querySelectorAll("[data-tab-target]");
 
-  /* Dashboard Top 5: nút chuyển giữa khách sạn và tour */
-  const topServiceChart = document.getElementById("topServiceChart");
-  if (topServiceChart) {
+  /* Dashboard Top 5: thẻ nổi bật và danh sách, chuyển giữa khách sạn/tour */
+  const dashboardShowcase = document.getElementById("dashboardShowcase");
+  if (dashboardShowcase) {
     const categoryButtons = [...document.querySelectorAll("[data-dashboard-category]")];
+    const dashboardTitle = document.getElementById("dashboardTitle");
+    const dashboardDescription = document.getElementById("dashboardDescription");
     let categoryItems = { hotel: [], tour: [] };
+    let detailsByCategory = { hotel: new Map(), tour: new Map() };
     let activeCategory = "hotel";
 
     try {
-      const response = await fetch("../../data/dashboard.json", { cache: "no-store" });
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      const dashboard = await response.json();
+      const [dashboardResponse, hotelResponse, tourResponse] = await Promise.all([
+        fetch("../../data/dashboard.json", { cache: "no-store" }),
+        fetch("../../data/hotel.json", { cache: "no-store" }),
+        fetch("../../data/tour.json", { cache: "no-store" })
+      ]);
+      if (!dashboardResponse.ok || !hotelResponse.ok || !tourResponse.ok) {
+        throw new Error("Không tải đủ dữ liệu dashboard");
+      }
+      const [dashboard, hotels, tours] = await Promise.all([
+        dashboardResponse.json(), hotelResponse.json(), tourResponse.json()
+      ]);
       const items = dashboard.items || [];
       categoryItems = {
         hotel: items.filter(item => /khách sạn|hotel/i.test(item.category || "")),
         tour: items.filter(item => /tour/i.test(item.category || ""))
       };
-      renderTopChart();
+      detailsByCategory = {
+        hotel: new Map((hotels.Hotels || []).map(item => [String(item.id), item])),
+        tour: new Map((tours.tours || []).map(item => [String(item.id), item]))
+      };
+      renderDashboard();
       categoryButtons.forEach(button => button.addEventListener("click", () => {
         activeCategory = button.dataset.dashboardCategory;
         categoryButtons.forEach(option => {
@@ -32,74 +47,160 @@ document.addEventListener("DOMContentLoaded", async function () {
           option.classList.toggle("is-active", selected);
           option.setAttribute("aria-pressed", String(selected));
         });
-        renderTopChart();
+        renderDashboard();
       }));
     } catch (error) {
       console.warn("Không tải được dữ liệu dashboard:", error);
-      topServiceChart.innerHTML = '<p class="dashboard-loading dashboard-error">Chưa tải được bảng xếp hạng. Hãy mở trang bằng Live Server hoặc máy chủ web.</p>';
+      dashboardShowcase.innerHTML = '<p class="dashboard-loading dashboard-error">Chưa tải được dữ liệu xếp hạng. Hãy mở trang bằng Live Server hoặc máy chủ web.</p>';
     }
 
-    function renderTopChart() {
+    function createElement(tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text !== undefined) element.textContent = text;
+      return element;
+    }
+
+    function formatMoney(value) {
+      const amount = Number(value || 0);
+      return `${amount.toLocaleString("vi-VN")}đ`;
+    }
+
+    function getPricing(item, detail, isTour) {
+      if (isTour) {
+        const original = Number(detail?.priceOriginal || detail?.price || 0);
+        const current = Number(detail?.price || original);
+        return { current, original, discount: Number(detail?.discount || 0), suffix: "/khách" };
+      }
+      const original = Number(detail?.rooms?.[0]?.priceOriginal || 0);
+      const discount = Number(detail?.discount || 0);
+      const current = Math.round(original * (100 - discount) / 100);
+      return { current, original, discount, suffix: "/đêm" };
+    }
+
+    function createMedal(rank, small = false) {
+      const colorClass = rank === 1 ? "rank-medal--gold" : rank === 2 ? "rank-medal--silver" : "rank-medal--bronze";
+      const medal = createElement("span", `rank-medal ${colorClass}${small ? " rank-medal--small" : ""}`);
+      medal.setAttribute("aria-label", `Top ${rank}`);
+      medal.append(
+        createElement("i", "rank-medal-ribbon is-left"),
+        createElement("i", "rank-medal-ribbon is-right"),
+        createElement("b", "rank-medal-disc", "★")
+      );
+      return medal;
+    }
+
+    function createDetailLink(item, isTour) {
+      const link = createElement("a", "dashboard-detail-link", "Xem chi tiết");
+      const target = item.href || (isTour ? "tour.html" : "hotel.html");
+      const url = new URL(target, window.location.href);
+      if (item.refId) url.searchParams.set("detail", String(item.refId));
+      link.href = url.href;
+      return link;
+    }
+
+    function displayRating(detail) {
+      const rating = Number(detail?.rating || detail?.stars || 0);
+      return rating ? `${rating.toLocaleString("vi-VN")}/5` : "Chưa có đánh giá";
+    }
+
+    function createFeatured(item, rank, isTour) {
+      const detail = detailsByCategory[activeCategory].get(String(item.refId)) || {};
+      const price = getPricing(item, detail, isTour);
+      const card = createElement("article", "dashboard-featured");
+      const media = createElement("div", "dashboard-feature-media");
+      const image = createElement("img");
+      image.src = item.image || "";
+      image.alt = item.name || (isTour ? "Tour du lịch" : "Khách sạn");
+      image.loading = "lazy";
+      image.onerror = () => { image.hidden = true; };
+      media.append(image, createMedal(rank));
+
+      const info = createElement("div", "dashboard-feature-info");
+      info.append(createElement("h3", "", item.name || detail.name || "Dịch vụ nổi bật"));
+      const count = Number(item.bookingCount || 0).toLocaleString("vi-VN");
+      const featureMeta = createElement("p", "dashboard-meta");
+      featureMeta.append(document.createTextNode(`${detail.city || "Việt Nam"}  ·  ${isTour ? displayRating(detail) : `${Number(detail.rating || detail.stars || 0).toLocaleString("vi-VN")} sao`}  ·  `));
+      featureMeta.append(createElement("strong", "dashboard-bookings-inline", `${count} lượt đặt`));
+      info.append(featureMeta);
+
+      const tagRow = createElement("div", "dashboard-tags");
+      let tags;
+      if (isTour) {
+        tags = [detail.types?.[0], detail.duration, detail.category].filter(Boolean);
+      } else {
+        const keywords = (detail.keywords || []).map(keyword => String(keyword));
+        tags = [
+          keywords.find(keyword => /hồ bơi|bể bơi/i.test(keyword)) || "Tiện nghi cao cấp",
+          keywords.find(keyword => /nhà hàng/i.test(keyword)) || "Nhà hàng",
+          keywords.find(keyword => /trung tâm/i.test(keyword)) || detail.city || "Vị trí thuận tiện"
+        ];
+        tags = tags.map(tag => tag.replace(/hoàn kiếm/i, "").trim()).filter(Boolean);
+      }
+      tags.slice(0, 3).forEach(tag => tagRow.append(createElement("span", "dashboard-tag", tag)));
+      info.append(tagRow);
+
+      const bottom = createElement("div", "dashboard-feature-bottom");
+      const priceBlock = createElement("div", "dashboard-price-block");
+      const currentLine = createElement("div", "");
+      currentLine.append(createElement("strong", "dashboard-price", `${formatMoney(price.current)}${price.suffix}`));
+      priceBlock.append(currentLine);
+      bottom.append(priceBlock, createDetailLink(item, isTour));
+      info.append(bottom);
+      card.append(media, info);
+      return card;
+    }
+
+    function createRankRow(item, rank, isTour) {
+      const detail = detailsByCategory[activeCategory].get(String(item.refId)) || {};
+      const price = getPricing(item, detail, isTour);
+      const row = createElement("article", "dashboard-rank-row");
+      const media = createElement("div", "dashboard-rank-media");
+      const image = createElement("img");
+      image.src = item.image || "";
+      image.alt = "";
+      image.loading = "lazy";
+      image.onerror = () => { image.hidden = true; };
+      media.append(image);
+      if (rank === 2 || rank === 3) media.append(createMedal(rank, true));
+      else media.append(createElement("span", "rank-number", String(rank)));
+
+      const copy = createElement("div", "dashboard-rank-copy");
+      copy.append(createElement("h4", "", item.name || detail.name || "Gói dịch vụ"));
+      copy.append(createElement("p", "dashboard-meta", `${detail.city || "Việt Nam"}  ·  ${displayRating(detail)}`));
+      copy.append(createElement("p", "dashboard-bookings", `${Number(item.bookingCount || 0).toLocaleString("vi-VN")} lượt đặt`));
+
+      const actions = createElement("div", "dashboard-rank-actions");
+      actions.append(createElement("strong", "dashboard-rank-price", `${formatMoney(price.current)}${price.suffix}`));
+      actions.append(createDetailLink(item, isTour));
+      row.append(media, copy, actions);
+      return row;
+    }
+
+    function renderDashboard() {
       const isTour = activeCategory === "tour";
       const categoryLabel = isTour ? "Tour du lịch" : "Khách sạn";
       const items = [...categoryItems[activeCategory]]
-      .sort((a, b) => Number(b.bookingCount || 0) - Number(a.bookingCount || 0))
-      .slice(0, 5);
-      topServiceChart.replaceChildren();
-      topServiceChart.setAttribute("aria-label", `Top 5 ${categoryLabel.toLowerCase()} được đặt nhiều nhất`);
-      const description = document.getElementById("dashboardChartDescription");
-      if (description) description.textContent = `${categoryLabel} được khách đặt nhiều nhất.`;
+        .sort((a, b) => Number(b.bookingCount || 0) - Number(a.bookingCount || 0))
+        .slice(0, 5);
+      dashboardShowcase.replaceChildren();
+      if (dashboardTitle) dashboardTitle.textContent = `${categoryLabel} được quan tâm`;
+      if (dashboardDescription) dashboardDescription.textContent = isTour
+        ? "Mở một lựa chọn để xem lịch trình và thông tin đặt chỗ."
+        : "Mở một lựa chọn để xem phòng và thông tin đặt chỗ.";
+      if (!items.length) {
+        dashboardShowcase.append(createElement("p", "dashboard-loading", "Chưa có dữ liệu xếp hạng."));
+        return;
+      }
 
-    if (!items.length) {
-        topServiceChart.innerHTML = '<p class="dashboard-loading">Chưa có dữ liệu xếp hạng.</p>';
-      return;
-    }
-
-    const maxBookings = Math.max(...items.map(item => Number(item.bookingCount || 0)), 1);
-    items.forEach((item, index) => {
-      const column = document.createElement("button");
-      column.type = "button";
-        column.className = `top-chart-column ${isTour ? "is-tour" : "is-hotel"}`;
-      column.title = `${item.name} · ${Number(item.bookingCount || 0).toLocaleString("vi-VN")} lượt đặt`;
-      column.setAttribute("aria-label", `Top ${index + 1}: ${item.name}, ${Number(item.bookingCount || 0).toLocaleString("vi-VN")} lượt đặt. Mở chi tiết.`);
-
-      const count = document.createElement("span");
-      count.className = "top-chart-count";
-      count.textContent = Number(item.bookingCount || 0).toLocaleString("vi-VN");
-      const track = document.createElement("span");
-      track.className = "top-chart-track";
-      const bar = document.createElement("i");
-      bar.className = "top-chart-bar";
-        const barHeight = Math.max(8, Number(item.bookingCount || 0) / maxBookings * 65);
-        bar.style.height = `${barHeight}%`;
-      track.append(bar);
-        if (item.image) {
-          const image = document.createElement("img");
-          image.className = "top-chart-image";
-          image.src = item.image;
-          image.alt = `Ảnh minh họa ${item.name}`;
-          image.loading = "lazy";
-          image.style.bottom = `calc(${barHeight}% + 8px)`;
-          image.onerror = () => { image.hidden = true; };
-          track.append(image);
-        }
-      const label = document.createElement("span");
-      label.className = "top-chart-label";
-      const category = document.createElement("small");
-      category.textContent = categoryLabel;
-      const name = document.createElement("strong");
-      name.textContent = item.name || "Gói dịch vụ";
-      label.append(category, name);
-
-      column.append(count, track, label);
-      column.addEventListener("click", () => {
-        if (!item.href || !item.refId) return;
-        const destination = new URL(item.href, window.location.href);
-        destination.searchParams.set("detail", String(item.refId));
-        window.location.href = destination.href;
-      });
-        topServiceChart.append(column);
-    });
+      const featured = createFeatured(items[0], 1, isTour);
+      const ranking = createElement("section", "dashboard-ranking");
+      ranking.setAttribute("aria-label", `Xếp hạng ${categoryLabel.toLowerCase()} theo lượt đặt`);
+      ranking.append(createElement("h3", "", "Xếp hạng theo lượt đặt"));
+      const list = createElement("div", "dashboard-ranking-list");
+      items.slice(1).forEach((item, index) => list.append(createRankRow(item, index + 2, isTour)));
+      ranking.append(list);
+      dashboardShowcase.append(featured, ranking);
     }
   }
 
