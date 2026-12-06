@@ -214,6 +214,24 @@ button {
     gap: 6px;
   }
 
+  /* Nút đăng nhập/đăng ký hiện khi khách chưa đăng nhập.
+     headeraccount.js ẩn cả nhóm này sau khi đăng nhập. */
+  .site-header .account-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .site-header .account-actions .btn-primary {
+    min-height: 30px;
+    padding: 5px 7px;
+    border-radius: 8px;
+    font-size: 10px;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
   .btn-primary {
     padding: 10px 12px;
     font-size: 12px;
