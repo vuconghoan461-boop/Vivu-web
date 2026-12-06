@@ -176,6 +176,11 @@ input[type="range"] { width: 100%; margin: 12px 0; accent-color: var(--brand); c
 .card { min-width: 0; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 17px; background: #fff; box-shadow: 0 4px 15px rgba(25,39,52,.045); transition: transform .22s ease, box-shadow .22s ease; }
 .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
 .card img { display: block; width: 100%; height: 185px; object-fit: cover; background: #edf0f2; }
+.photo-credit { padding: 4px 12px 0; color: #6B7280; font-size: .7rem; line-height: 1.4; }
+.photo-credit a { color: #526071; text-decoration: underline; text-underline-offset: 2px; }
+.trip-photo { margin: 0 0 18px; }
+.trip-photo img { display: block; width: 100%; max-height: 320px; object-fit: cover; border-radius: 10px; }
+.trip-photo .photo-credit { padding: 5px 0 0; }
 .card .body { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 18px; }
 .card h3 { margin: 0; font-size: 1.25rem; }
 .badge { display: inline-flex; align-self: flex-start; padding: 5px 10px; border-radius: 999px; color: #a94a10; background: var(--brand-soft); font-size: .72rem; font-weight: 800; letter-spacing: .01em; }
