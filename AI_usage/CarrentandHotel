@@ -90,7 +90,7 @@ Entry 09 – Khắc phục lỗi không tải được dữ liệu trang Car Ren
 
 Entry 10 – Sửa lỗi không kết hợp đa tác vụ vừa tìm kiếm vừa lọc
 - Công cụ: Claude
-- Ngày: 02/11/2026
+- Ngày: 10/11/2026
 - Mục đích: Hoàn thiện hoạt động của các chức năng tìm kiếm, lọc và hiển thị dữ liệu.
 - Tóm tắt prompt: Cung cấp các hàm JavaScript hiện tại và yêu cầu AI rà soát cách các chức năng tương tác với nhau. Tập trung vào lỗi khi thay đổi thành phố nhưng kết quả tìm kiếm cũ vẫn còn, danh sách không được cập nhật sau khi lọc, dữ liệu bị lặp hoặc giao diện không hiển thị đúng khi không có kết quả. Yêu cầu đề xuất cách tổ chức lại logic xử lý dữ liệu và gọi hàm render sau mỗi thao tác.
 - Đầu ra đã dùng: Gợi ý tách riêng các hàm lấy dữ liệu, xử lý điều kiện tìm kiếm, lọc danh sách và render giao diện; bổ sung xử lý trạng thái danh sách rỗng.
@@ -99,7 +99,7 @@ Entry 10 – Sửa lỗi không kết hợp đa tác vụ vừa tìm kiếm vừ
 
 Entry 11 – Nhờ AI sắp xếp lại các class, id và loại bỏ code thừa.
 - Công cụ: Claude
-- Ngày: 06/11/2026
+- Ngày: 11/11/2026
 - Mục đích: Đơn giản hóa dữ liệu và giao diện tab “Chính sách” trong popup chi tiết khách sạn.
 - Tóm tắt prompt: Gửi ảnh chụp popup đang hiển thị và yêu cầu đổi tab Chính sách thành đoạn văn liền, bỏ gạch đầu dòng, bỏ trường giờ nhận/trả phòng riêng và gộp vào đoạn chính sách. Yêu cầu trả lại file hotel.json và đoạn JS cần sửa. Sau đó yêu cầu căn đều hai bên cho đoạn chính sách.
 - Đầu ra đã dùng: Bản hotel.json đã bỏ checkIn/checkOut, thông tin giờ được thêm vào đầu policy (khách sạn nào đã có sẵn câu giờ nhận/trả phòng thì giữ nguyên để tránh lặp); đoạn JS dùng <p class="policy-text"> với text-align: justify.
@@ -108,7 +108,7 @@ Entry 11 – Nhờ AI sắp xếp lại các class, id và loại bỏ code th�
 
 Entry 12 – Thiết kế popup chi tiết thuê xe
 - Công cụ: Claude
-- Ngày: 06/11/2026
+- Ngày: 11/11/2026
 - Mục đích: Tạo popup chi tiết cho dịch vụ thuê xe, hoạt động giống cơ chế popup khách sạn.
 - Tóm tắt prompt: Yêu cầu thiết kế popup chi tiết thuê xe gồm tên xe, đơn vị cho thuê, thông số, chính sách thuê xe (thêm trường policy để trống, điền sau), giá thuê, giá giảm và nút đặt. Bấm vào thẻ xe ngoài danh sách thì mở popup, tái sử dụng các class có sẵn của popup khách sạn.
 - Đầu ra đã dùng: Khối HTML overlay carDetailOverlay; hàm openCarDetail; sửa event delegation để bấm nút “Đặt xe nhanh” thì mở form đặt, bấm vào phần còn lại của thẻ thì mở popup chi tiết; CSS bổ sung cho popup; trường policy thêm vào CarRent.json.
@@ -117,7 +117,7 @@ Entry 12 – Thiết kế popup chi tiết thuê xe
 
 Entry 13 – Tìm lỗi popup xe không hiện và nhãn giảm giá hiện sai vị trí
 - Công cụ: Claude (Anthropic)
-- Ngày: 06/11/2026
+- Ngày: 15/11/2026
 - Mục đích: Tìm nguyên nhân popup chi tiết xe không mở và nhãn “GIẢM” nhảy lên slider.
 - Tóm tắt prompt: Gửi lại code CarrentAndHotel.js và CarRent.html sau khi tự gắn popup, nhờ AI quet nhanh và báo lỗi popup không hiện và nhãn giảm giá tự xuất hiện ở slider carent.
 - Đầu ra đã dùng: Phát hiện thiếu dấu " đóng trong thuộc tính data-id của thẻ <article class="car-card"> làm hỏng cấu trúc HTML của thẻ (nên không lấy được id và mất position: relative của .car-media); gợi ý thêm giá trị dự phòng "Đang cập nhật." khi chưa có policy.
@@ -126,9 +126,28 @@ Entry 13 – Tìm lỗi popup xe không hiện và nhãn giảm giá hiện sai 
 
 Entry 14 – Hướng dẫn xử lý xung đột khi git pull --rebase và đẩy nhánh
 - Công cụ: Claude
-- Ngày: 06/11/2026
+- Ngày: 15/11/2026
 - Mục đích: Giải quyết xung đột Git khi đồng bộ nhánh Module_service_Lan với main mà không làm hỏng phần việc của module khác.
 - Tóm tắt prompt: Gửi ảnh chụp VS Code (xung đột ở hotel.html, AI.html) và log terminal của git rebase, hỏi nên giữ bên nào, cách thoát vim, cách tiếp tục rebase và push.
 - Đầu ra đã dùng: Hướng dẫn giữ bản Current (HEAD) cho hotel.html để không mất CSS/JS của trang, giữ bản Current cho file của module khác như AI.html; các lệnh git add, git rebase --continue, git rebase --skip, git diff origin/main --stat, git push --force-with-lease; cách thoát vim bằng :wq.
 - Cách kiểm chứng: Dùng git status để xác nhận all conflicts fixed và working tree clean, chạy git diff origin/main --stat để kiểm tra chỉ có file của module service thay đổi, thấy thông báo Successfully rebased, sau đó push lên nhánh.
 - File/commit liên quan: hotel.html, AI.html, nhánh Module_service_Lan
+
+
+Entry 15 – Thiết kế lại 4 trang hỗ trợ, tạo CSS chung và chỉnh bố cục
+- Công cụ: Claude
+- Ngày: 05/12/2026
+- Mục đích: Viết lại giao diện 4 trang Hướng dẫn đặt vé, Quy định hoàn/hủy, Câu hỏi thường gặp, Chính sách bảo mật và đồng bộ phong cách với trang hotel, gom style vào một file CSS chung và chỉnh bố cục cho bớt khoảng trắng.
+- Tóm tắt prompt: Gửi ảnh thiết kế, CSS trang hotel và 4 file HTML cũ, yêu cầu sửa theo thiết kế và tạo file CSS chung. Sau đó yêu cầu giảm khoảng trắng, xếp các khối thành lưới 2 cột (trang hoàn/hủy 4 ô, trang hướng dẫn 1 khối bên trái và 2 khối bên phải) và sửa lỗi bấm chuyển trang không về đầu trang.
+- Đầu ra đã dùng: File help.css (card, icon Font Awesome, bước đánh số, bảng, accordion FAQ, lưới .help-grid, .help-col, .policy-grid) và 4 file HTML đã sửa.
+- Cách kiểm chứng: Mở từng trang trên Live Server, so với ảnh thiết kế, thu nhỏ màn hình (dưới 900px và 600px) để kiểm tra lưới về 1 cột, bấm link từ footer để kiểm tra trang mở ở đầu trang, đọc lại nội dung do AI viết thêm trước khi dùng.
+- File/commit liên quan: help.css, booking-guide.html, cancellation-policy.html, faq.html, privacy-policy.html
+
+Entry 16 – Làm banner riêng cho từng trang và gỡ lỗi không hiện ảnh
+- Công cụ: Claude
+- Ngày: 29/11/2026
+- Mục đích: Mỗi trang có một banner riêng, cao 210px, tiêu đề ở giữa, có lớp phủ tối để chữ nổi, và sửa lỗi banner không hiện ảnh.
+- Tóm tắt prompt: Hỏi chỗ chèn ảnh banner, yêu cầu lớp phủ mờ, tiêu đề trắng, dòng mô tả vàng và giảm chiều cao banner. Sau đó gửi cây thư mục, CSS và HTML hỏi vì sao ảnh vẫn không hiện.
+- Đầu ra đã dùng: Class banner-help--guide/refund/faq/policy, biến --help-overlay, height: 210px. Xác định nguyên nhân lỗi là thẻ <header class="banner-help"> thiếu class riêng, sửa thêm padding khai báo trùng và @media (max-width: 170px) thành 600px.
+- Cách kiểm chứng: Thêm class vào 4 thẻ header, kiểm tra chữ dễ đọc trên từng banner và chỉnh --help-overlay nếu ảnh quá sáng.
+- File/commit liên quan: help.css, assets/help/slider-guide.jpg, slider-refund.jpg, slider-faq.jpg, slider-policy.jpg, booking-guide.html, cancellation-policy.html, faq.html, privacy-policy.html
