@@ -882,6 +882,10 @@ html, body { margin: 0; padding: 0; }
   transition: border-color .15s ease;
 }
 
+.form-group input[type="date"] {
+  cursor: pointer;
+}
+
 .form-group input:focus,
 .form-group select:focus {
   outline: none;
