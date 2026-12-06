@@ -187,3 +187,12 @@
 - Đầu ra đã dùng: Hàm media() có điều kiện giữ thuộc tính alt ở ảnh đầu tiên (i === 0) và xóa ở các ảnh phụ; cập nhật mảng [0, 1, 2, 3, 4] trong openDetail(); bổ sung CSS Grid chia bố cục 5 ảnh cùng thuộc tính object-fit: cover và text-indent: -10000px.
 - Cách kiểm chứng: Mở popup chi tiết của nhiều tour khác nhau trên trình duyệt, kiểm tra bố cục 1 ảnh lớn + 4 ảnh nhỏ cân đối, không còn chữ văn bản đè lên các khung ảnh phụ.
 - File/commit liên quan: tour.css, tour.js
+
+## Entry 22
+- Công cụ: Google Gemini
+- Ngày: 06/12/2026
+- Mục đích: Sửa bộ lọc tìm kiếm trên trang Tour
+- Tóm tắt prompt: Hỗ trợ kiểm tra và sửa lại phần bộ lọc tìm kiếm của trang Tour.
+- Đầu ra đã dùng: Đoạn xử lý bộ lọc tìm kiếm trong js/tour.js (đã chỉnh sửa và tích hợp vào file).
+- Cách kiểm chứng: Chạy thử trên trình duyệt với các điều kiện lọc trên trang Tour.
+- File/commit liên quan: js/tour.js, tour.html
