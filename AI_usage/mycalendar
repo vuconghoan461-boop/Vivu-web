@@ -1,0 +1,45 @@
+# AI Usage — Module Lịch của tôi
+
+> Vai trò của AI trong module này là công cụ hỗ trợ viết code dựa trên ý tưởng và yêu cầu do nhóm đưa ra, đồng thời hỗ trợ tìm và sửa lỗi code. Ý tưởng, cấu trúc chức năng và quyết định cuối cùng do thành viên phụ trách thực hiện; mọi đoạn code AI gợi ý đều được đọc, chỉnh sửa và kiểm tra lại trước khi đưa vào dự án.
+
+
+## Entry 01 — 02/11/2026: Viết khung giao diện trang Lịch của tôi theo ý tưởng của nhóm
+- Công cụ: Claude
+- Ngày: 02/11/2026
+- Mục đích: Hỗ trợ viết code HTML/CSS cho trang quản lý chuyến đi và đặt chỗ theo bố cục nhóm đã định.
+- Tóm tắt prompt: Nhóm mô tả ý tưởng: danh sách chuyến đi/đặt chỗ, bộ lọc theo loại dịch vụ (tour, khách sạn, thuê xe, máy bay, tàu, xe khách) và trạng thái, khu vực xem chi tiết lịch trình theo từng ngày; nhờ AI hỗ trợ viết khung code cho bố cục này.
+- Đầu ra đã dùng: Khung HTML/CSS hai phần (danh sách chuyến và chi tiết), thanh lọc, thẻ trạng thái (chờ xác nhận, sắp tới, đang diễn ra, hoàn thành, đã hủy); nhóm tự chỉnh màu sắc theo nhận diện VivuGo.
+- Cách kiểm chứng: Chạy trang trên Live Server, đối chiếu với yêu cầu đề tài và các trang dịch vụ khác; nhóm review.
+- File/commit liên quan: `pages/account/mycalendar/mycalendar.html`, `css/mycalendar.css`.
+
+## Entry 02 — 08–14/11/2026: Hỗ trợ viết code lưu và đọc đặt chỗ
+- Công cụ: Claude
+- Mục đích: Hiện thực hóa cách trang Lịch lấy dữ liệu đặt chỗ từ các module khác (tour, khách sạn, thuê xe, di chuyển, AI Planner).
+- Tóm tắt prompt: Nhóm đặt yêu cầu: chưa có cơ sở dữ liệu nên lưu trong `localStorage` khi chạy tĩnh (Netlify) và lưu ra file JSON khi chạy `node server.js`; mọi loại dịch vụ dùng chung một cấu trúc bản ghi. Nhờ AI hỗ trợ viết code theo yêu cầu đó.
+- Đầu ra đã dùng: Lớp trung gian `VGBookings` (`save`, đọc theo tài khoản đang đăng nhập) để các trang dịch vụ ghi dữ liệu và `mycalendar.js` chỉ việc đọc; bảng `TYPE_META` mô tả nhãn, biểu tượng từng loại dịch vụ.
+- Cách kiểm chứng: Đặt thử từng loại dịch vụ ở các trang khác nhau rồi mở Lịch của tôi kiểm tra bản ghi; thử đăng nhập tài khoản khác để chắc dữ liệu không lẫn.
+- File/commit liên quan: `js/bookings.js`, `js/mycalendar.js`, `data/bookings.json`.
+
+## Entry 03 — [khoảng 14–15/11/2026]: Hỗ trợ viết code hiển thị chuyến, lịch trình theo ngày và thông tin chi tiết
+- Công cụ: Claude
+- Mục đích: Viết JavaScript dựng giao diện từ dữ liệu đặt chỗ theo yêu cầu của nhóm.
+- Tóm tắt prompt: Nhóm nêu yêu cầu: dựng danh sách chuyến bằng `<template>`, tính số ngày và khoảng ngày, xác định trạng thái, chia tab "Lịch trình" và "Thông tin", hiển thị từng ngày bằng thẻ chọn ngày có màu, lấy lịch trình chi tiết và ảnh từ `tour.json` cho đặt chỗ tour; nhờ AI hỗ trợ viết các hàm tương ứng.
+- Đầu ra đã dùng: Các hàm xử lý ngày (`parseDate`, `addDays`, `diffDays`), hàm dựng giao diện (`renderTripList`, `renderDays`, `renderInfo`), hàm dựng lịch trình từ tour (`buildDays`, `buildInfo`). Nhóm đọc hiểu, đổi tên, viết lại thông báo tiếng Việt và chỉnh cho đúng dữ liệu của dự án.
+- Cách kiểm chứng: Thử nhiều chuyến có ngày bắt đầu/kết thúc khác nhau; kiểm tra chuyến đã qua, đang diễn ra, sắp tới; kiểm tra chuyến một ngày; đối chiếu số ngày bằng tính tay.
+- File/commit liên quan: `js/mycalendar.js`, `pages/account/mycalendar/mycalendar.html`.
+
+## Entry 04 — [khoảng 15–23/11/2026]: Hỗ trợ viết code hủy đặt chỗ, hộp xác nhận, xuất/nhập dữ liệu và ảnh bìa
+- Công cụ: Claude
+- Mục đích: Bổ sung các thao tác người dùng mà nhóm đã lên ý tưởng.
+- Tóm tắt prompt: Nhóm yêu cầu: hộp thoại xác nhận trước khi hủy, thông báo (toast) thành công/lỗi, tải xuống và nhập lại lịch trình dạng JSON, ảnh bìa dạng slider cho chuyến đi; nhờ AI hỗ trợ viết code.
+- Đầu ra đã dùng: Các hàm `confirmBox`, `toast`, `downloadJSON`, `importFile`, `initHeroSlider`/`buildHeroSlider`; nhóm tự điều chỉnh nội dung thông báo và hành vi cho phù hợp.
+- Cách kiểm chứng: Thử hủy và xác nhận/không xác nhận; xuất rồi nhập lại file JSON; thử nhập file sai định dạng xem thông báo lỗi.
+- File/commit liên quan: `js/mycalendar.js`, `css/mycalendar.css`.
+
+## Entry 05 — 23/11/2026: Nhờ AI tìm và sửa lỗi sau khi gộp module
+- Công cụ: Claude
+- Mục đích: Tìm nguyên nhân và sửa lỗi hiển thị, xung đột dữ liệu sau khi gộp các module của các thành viên.
+- Tóm tắt prompt: Dán mô tả lỗi và đoạn code liên quan, hỏi nguyên nhân (ví dụ đường dẫn ảnh/`tour.json` sai vì trang nằm sâu hơn một cấp thư mục, bản ghi từ module khác khác cấu trúc) và cách sửa.
+- Đầu ra đã dùng: Gợi ý sửa tiền tố đường dẫn (`TOUR_IMAGE_PREFIX`, `ASSET_PREFIX`) và cách xử lý bản ghi thiếu trường; nhóm tự áp dụng và kiểm tra lại trước khi giữ.
+- Cách kiểm chứng: Mở Lịch của tôi sau khi gộp nhánh; kiểm tra ảnh, ngày, trạng thái từng loại đặt chỗ; kiểm tra Console không còn lỗi.
+- File/commit liên quan: `js/mycalendar.js`, `js/bookings.js`.
