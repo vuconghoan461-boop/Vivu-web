@@ -21,6 +21,18 @@
   const closeModal = id => $(id)?.classList.remove('is-open');
   const fixImgPath = path => (path ? path.replace('/images/tours/', '/tours/') : '');
 
+  const getTodayISO = () => {
+    if (window.VGBookings && typeof VGBookings.todayISO === 'function') {
+      return VGBookings.todayISO();
+    }
+    const now = new Date();
+    return [
+      now.getFullYear(),
+      String(now.getMonth() + 1).padStart(2, '0'),
+      String(now.getDate()).padStart(2, '0')
+    ].join('-');
+  };
+
   // Danh sách địa điểm ưu tiên hiển thị trên bộ lọc
   const PRESET_CITIES = [
     'Hà Nội', 'Vịnh Hạ Long', 'Ninh Bình', 'Sa Pa',
@@ -168,7 +180,18 @@
       });
     });
 
-    // 3.6. Sự kiện form đặt tour & nút chuyển sang "Lịch của tôi"
+    // 3.6. Sự kiện ô chọn ngày khởi hành (giống trang Khách sạn: click cả ô là bung lịch)
+    const depInput = $('departureDate');
+    if (depInput) {
+      depInput.min = getTodayISO();
+      depInput.addEventListener('click', function () {
+        if (typeof this.showPicker === 'function') {
+          try { this.showPicker(); } catch (err) {}
+        }
+      });
+    }
+
+    // 3.7. Sự kiện form đặt tour & nút chuyển sang "Lịch của tôi"
     $('ticketQty')?.addEventListener('input', calc);
     $('bookingForm')?.addEventListener('submit', submitBooking);
     if ($('goToMyTrips') && window.VGBookings) {
@@ -391,16 +414,17 @@
     $('bookingMeta').textContent = `Thời lượng: ${t.duration}`;
     $('bookingPrice').innerHTML = `${money(t.price)}<small>/khách</small>`;
 
-    const today = window.VGBookings ? VGBookings.todayISO() : new Date().toISOString().slice(0, 10);
-    const upcoming = (t.departures || [])
-      .map((d, i) => ({ d, i }))
-      .filter(x => x.d.date >= today);
-
-    $('departureDate').innerHTML = upcoming.length
-      ? upcoming.map(x => `<option value="${x.i}">${dateVN(x.d.date)} · ${x.d.time}</option>`).join('')
-      : '<option value="">Chưa có lịch khởi hành sắp tới</option>';
-
     $('bookingForm').reset();
+
+    // Thiết lập ngày khởi hành mặc định giống trang Khách sạn (chặn ngày quá khứ)
+    const today = getTodayISO();
+    const upcomingDep = (t.departures || []).find(item => item.date >= today);
+    const depInput = $('departureDate');
+    if (depInput) {
+      depInput.min = today;
+      depInput.value = upcomingDep ? upcomingDep.date : today;
+    }
+
     window.VGBookings?.prefill({ name: 'renterName', phone: 'renterPhone', email: 'renterEmail' });
     calc();
     openModal('bookingModalOverlay');
@@ -420,13 +444,21 @@
     e.preventDefault();
     if (window.VGBookings && !VGBookings.requireLogin()) return;
 
-    const idx = $('departureDate').value;
-    const d = idx === '' ? null : current.departures[+idx];
-    if (!d) return alert('Tour này hiện chưa có lịch khởi hành sắp tới.');
+    const today = getTodayISO();
+    const chosenDate = $('departureDate')?.value || '';
+    if (!chosenDate) return alert('Vui lòng chọn ngày khởi hành.');
+    if (chosenDate < today) return alert('Ngày khởi hành không được ở trong quá khứ.');
+
+    // Lấy giờ khởi hành từ lịch mẫu (nếu có) hoặc mặc định 07:30
+    const matchedDep = (current.departures || []).find(item => item.date === chosenDate) || current.departures?.[0];
+    const startTime = matchedDep?.time || '07:30';
+    const endTime = matchedDep?.endTime || '';
 
     const q = +$('ticketQty').value;
     if (!Number.isInteger(q) || q < 1) return alert('Số lượng vé tối thiểu là 1.');
-    if (d.slots && q > d.slots) return alert(`Lịch khởi hành này chỉ còn ${d.slots} chỗ.`);
+    if (matchedDep?.date === chosenDate && matchedDep?.slots && q > matchedDep.slots) {
+      return alert(`Lịch khởi hành ngày này chỉ còn ${matchedDep.slots} chỗ.`);
+    }
 
     const name = $('renterName').value.trim();
     const phone = $('renterPhone').value.trim();
@@ -450,8 +482,8 @@
         title: current.name,
         subtitle: `${current.from} → ${current.to} · ${current.duration}`,
         place: current.city, from: current.from, to: current.to,
-        startDate: d.date, endDate: VGBookings.addDaysISO(d.date, days - 1),
-        startTime: d.time, endTime: d.endTime || '',
+        startDate: chosenDate, endDate: VGBookings.addDaysISO(chosenDate, days - 1),
+        startTime, endTime,
         refId: current.id, quantity: q,
         image: cover ? cover.replace(/^(\.\.\/)+/, '') : '',
         contact: { name, phone, email },
@@ -477,7 +509,7 @@
     $('infoName').textContent = name;
     $('infoEmail').textContent = email;
     $('infoService').textContent = current.name;
-    $('infoDate').textContent = `${dateVN(d.date)} · ${d.time}`;
+    $('infoDate').textContent = `${dateVN(chosenDate)} · ${startTime}`;
     $('infoTotal').textContent = money(total);
     $('infoPay').textContent = $('payMethod').value;
 
