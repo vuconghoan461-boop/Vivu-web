@@ -1,6 +1,9 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
 const MODEL = 'gemini-3.5-flash-lite';
+// Dán Unsplash Access Key vào đây để bật tìm ảnh theo từng điểm đến.
+const UNSPLASH_ACCESS_KEY = 'DZ2446kk_FYhmMfiUEWmReTOO_bhlMB_KywEGr2yHaA';
+const UNSPLASH_CACHE_PREFIX = 'vivugo_unsplash_';
 const PREFS = ['Thiên nhiên', 'Ẩm thực', 'Check-in', 'Biển đảo', 'Săn mây', 'Văn hóa', 'Nghỉ dưỡng', 'Khám phá'];
 const state = { prefs: ['Thiên nhiên', 'Ẩm thực'], dest: null, itin: null, inputs: null };
 const money = (n) => Number(n || 0).toLocaleString('vi-VN') + 'đ';
@@ -69,9 +72,65 @@ function readInputs() {
 function renderPrefs() {
   $('prefs').innerHTML = PREFS.map((p) => `<button type="button" class="chip" aria-pressed="${state.prefs.includes(p)}" data-p="${esc(p)}">${esc(p)}</button>`).join('');
 }
+function withUnsplashAttribution(url) {
+  try {
+    const link = new URL(url);
+    link.searchParams.set('utm_source', 'vivugo');
+    link.searchParams.set('utm_medium', 'referral');
+    return link.href;
+  } catch { return url; }
+}
+function photoCreditHtml(credit) {
+  if (!credit?.photographerUrl || !credit?.photoUrl) return '';
+  return `<div class="photo-credit">Ảnh: <a href="${esc(credit.photographerUrl)}" target="_blank" rel="noopener noreferrer">${esc(credit.photographerName || 'Nhiếp ảnh gia')}</a> / <a href="${esc(credit.photoUrl)}" target="_blank" rel="noopener noreferrer">Unsplash</a></div>`;
+}
+async function findUnsplashPhoto(destinationName) {
+  const key = UNSPLASH_ACCESS_KEY.trim();
+  if (!key || key === 'PASTE_UNSPLASH_ACCESS_KEY_HERE') return null;
+  const cacheKey = UNSPLASH_CACHE_PREFIX + destinationName.trim().toLocaleLowerCase('vi');
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
+    if (cached?.imageUrl) return cached;
+  } catch { /* bỏ qua cache lỗi */ }
+
+  const params = new URLSearchParams({ query: `${destinationName} Vietnam travel`, per_page: '1', orientation: 'landscape', content_filter: 'high' });
+  const response = await fetch(`https://api.unsplash.com/search/photos?${params}`, {
+    headers: { Authorization: `Client-ID ${key}`, 'Accept-Version': 'v1' },
+  });
+  if (!response.ok) throw new Error(`Unsplash trả về lỗi HTTP ${response.status}.`);
+  const result = await response.json();
+  const photo = result.results?.[0];
+  if (!photo?.urls?.regular) return null;
+  const image = {
+    imageUrl: photo.urls.regular,
+    photoCredit: {
+      photographerName: photo.user?.name || 'Nhiếp ảnh gia',
+      photographerUrl: withUnsplashAttribution(photo.user?.links?.html),
+      photoUrl: withUnsplashAttribution(photo.links?.html),
+    },
+  };
+  try { sessionStorage.setItem(cacheKey, JSON.stringify(image)); } catch { /* cache không bắt buộc */ }
+  return image;
+}
+async function attachDestinationPhotos(destinations) {
+  if (!UNSPLASH_ACCESS_KEY.trim() || UNSPLASH_ACCESS_KEY === 'PASTE_UNSPLASH_ACCESS_KEY_HERE') return { destinations, failures: 0 };
+  let failures = 0;
+  const enriched = await Promise.all(destinations.map(async (destination) => {
+    try {
+      const photo = await findUnsplashPhoto(destination.name);
+      return photo ? { ...destination, ...photo } : destination;
+    } catch (error) {
+      failures += 1;
+      console.warn(`Không tìm được ảnh Unsplash cho ${destination.name}:`, error);
+      return destination;
+    }
+  }));
+  return { destinations: enriched, failures };
+}
 function renderDest(list) {
   $('destList').innerHTML = list.map((d, idx) => `
-    <article class="card"><img src="${esc(d.imageUrl)}" alt="${esc(d.name)}" loading="lazy">
+    <article class="card"><img src="${esc(d.imageUrl || '')}" alt="${esc(d.name)}" loading="lazy">
+      ${photoCreditHtml(d.photoCredit)}
       <div class="body"><span class="badge">${esc(d.badge)}</span><h3>${esc(d.name)}</h3><p class="muted" style="margin:0">${esc(d.tagline)}</p>
       <div class="score">${(d.matchScores || []).map((m) => `<span>${esc(m.label)} · ${+m.percent}%</span><div class="bar"><i style="width:${+m.percent}%"></i></div>`).join('')}</div>
       <p style="margin:0;font-size:.88rem">${esc(d.reasoning)}</p><div class="cost">${esc(d.estimatedCost)}</div>
@@ -82,6 +141,7 @@ function renderDest(list) {
 function renderTrip(t) {
   const o = t.overview || {};
   $('trip').innerHTML = `
+    ${state.dest?.imageUrl ? `<figure class="trip-photo"><img src="${esc(state.dest.imageUrl)}" alt="${esc(state.dest.name)}" loading="lazy">${photoCreditHtml(state.dest.photoCredit)}</figure>` : ''}
     <h2>${esc(t.destinationName)} · ${esc(t.duration)}</h2>
     <p class="muted">${esc(o.summary)}</p>
     <p><b>Chi phí ước tính:</b> ${money(t.estimatedCostPerPerson)} / người<br><b>Thời điểm đẹp:</b> ${esc(o.bestTimeToVisit)}<br><b>Phù hợp:</b> ${esc(o.suitableFor)}</p>
@@ -103,11 +163,15 @@ async function suggest(e) {
     const prompt = `Bạn là chuyên gia tư vấn các dịch vụ du lịch. Dựa trên tiêu chí sau, gợi ý đúng 3 điểm đến thực tế tại Việt Nam. Ước tính chi phí, không khẳng định giá theo thời gian thực. Chỉ trả về JSON array.\nTiêu chí: ${JSON.stringify(i)}\nMỗi phần tử gồm: {"id":"slug","name":"tên","tagline":"mô tả ngắn","badge":"nhãn","matchScores":[{"label":"tiêu chí","percent":90}],"estimatedCost":"~3.7 triệu / người","costNumber":3700000,"highlights":["4 điểm nổi bật"],"imageUrl":"URL ảnh https://images.unsplash.com/...","reasoning":"lý do phù hợp"}.`;
     const ai = await askGemini(prompt);
     if (!Array.isArray(ai) || ai.length < 1) throw new Error('Gemini chưa trả về danh sách điểm đến.');
-    renderDest(ai);
-    setStatus('');
+    setStatus('AI đang tìm ảnh minh họa cho các điểm đến...');
+    const { destinations, failures } = await attachDestinationPhotos(ai);
+    renderDest(destinations);
+    setStatus(failures ? 'Đã tạo gợi ý; một số ảnh Unsplash chưa tải được, đang dùng ảnh thay thế.' : '');
   } catch (error) {
     console.error(error);
-    renderDest(MOCK_DEST(i));
+    const fallback = MOCK_DEST(i);
+    const { destinations } = await attachDestinationPhotos(fallback);
+    renderDest(destinations);
     setStatus(`${error.message} Đang hiển thị dữ liệu mẫu.`, true);
   } finally { btn.disabled = false; }
 }
