@@ -224,4 +224,21 @@
 - Đầu ra đã dùng: Điều chỉnh cấu trúc dữ liệu ảnh, đường dẫn ảnh và logic hiển thị gallery.
 - Cách kiểm chứng: Kiểm tra các bài viết có nhiều hình ảnh, đối chiếu thứ tự và nội dung ảnh.
 - File/commit liên quan:explore.json, explore.js
+## Entry 26
+- Công cụ: Google Gemini
+- Ngày: 06/12/2026
+- Mục đích: Sửa nút Xem tour & đặt tour để mở đúng popup chi tiết và đặt tour tương ứng với từng bài viết
+- Tóm tắt prompt: Khắc phục lỗi bấm nút Xem tour & đặt tour ở cuối bài viết không mở đúng tour tương ứng; chuẩn hóa đường dẫn truyền tham số ?detail=<tour_id> sang trang tour.html và nhúng hiển thị dạng popup trực tiếp trên bài viết.
+- Đầu ra đã dùng: Hàm chuẩn hóa đường dẫn resolveTourUrl() và cơ chế nhúng modal qua iframe openTourPopup() trong js/explore.js (đã chỉnh sửa selector nút #kpOpenTourBtn và kiểm tra khớp ID từng tour).
+- Cách kiểm chứng: Kiểm thử bấm nút "Xem tour & đặt tour" trên nhiều bài viết khác nhau, xác nhận popup mở đúng thông tin tour của bài viết đó.
+- File/commit liên quan: js/explore.js, pages/explore.html
+
+## Entry 27
+- Công cụ: Google Gemini
+- Ngày: 06/12/2026
+- Mục đích: Khóa cuộn trang nền khi mở popup đặt tour và sửa luồng chuyển sang trang "Lịch của tôi"
+- Tóm tắt prompt: Sửa lỗi popup tour bị trôi theo trang khi cuộn chuột và xử lý nút "Xem trong lịch của tôi" (#goToMyTrips) sau khi đặt tour thành công để điều hướng mượt sang calendar.html với trạng thái cuộn trang bình thường.
+- Đầu ra đã dùng: Các hàm lockParentScroll(), unlockParentScroll() giữ popup cố định giữa màn hình và hàm navigateToMyTrips() mở khóa cuộn trước khi chuyển hướng sang calendar.html trong js/explore.js.
+- Cách kiểm chứng: Thực hiện trọn vẹn luồng đọc bài viết -> bấm "Xem tour & đặt tour" -> đặt tour thành công -> bấm "Xem trong lịch của tôi" -> kiểm tra tour lưu trong lịch và thao tác cuộn trang trên calendar.html.
+- File/commit liên quan: js/explore.js
 
