@@ -8,3 +8,12 @@
 - Đầu ra đã dùng: Không có
 - Cách kiểm chứng:  review bởi thành viên nhóm
 - File/commit liên quan: Không có
+
+## Entry 02 — 25/11/2026: Thiết kế dashboard dịch vụ nổi bật
+- Công cụ: ChatGPT
+- Ngày: 25/11/2026
+- Mục đích: Trình bày các khách sạn và tour được đặt nhiều trên trang dịch vụ chính, giúp người dùng mở nhanh thông tin chi tiết.
+- Tóm tắt prompt: Thiết kế dashboard có hai lựa chọn Khách sạn/Tour du lịch trong cùng một bố cục; hiển thị ảnh minh họa, gói nổi bật và danh sách xếp hạng theo lượt đặt. Điều chỉnh màu sắc, chữ và huy hiệu thứ hạng theo nhận diện VivuGo.
+- Đầu ra đã dùng: Dashboard dạng thẻ nổi bật kết hợp danh sách xếp hạng; chuyển loại dịch vụ bằng nút chọn; dữ liệu dashboard đọc từ JSON và liên kết tới trang dịch vụ tương ứng.
+- Cách kiểm chứng: Đối chiếu bố cục với ảnh mẫu do người dùng cung cấp và rà soát luồng chuyển giữa khách sạn/tour cùng liên kết xem chi tiết.
+- File/commit liên quan: `pages/service/servicepage.html`, `css/servicepage.css`, `js/servicepage.js`, `data/dashboard.json`.
