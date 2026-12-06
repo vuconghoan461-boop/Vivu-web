@@ -54,3 +54,12 @@
 - Đầu ra đã dùng: Mẫu HTML/CSS cho nút hiển thị sẵn; ghi rõ nút chưa lưu dữ liệu.
 - Cách kiểm chứng: Review vị trí và phong cách giao diện; không kiểm chứng lưu thực tế vì chưa có logic lưu.
 - File/commit liên quan: `pages/AI planner/AI.html`, `css/AIplanner.css`.
+
+## Entry 07 — 06/12/2026: Tích hợp Unsplash API cho ảnh điểm đến
+- Công cụ: ChatGPT
+- Ngày: 06/12/2026
+- Mục đích: Bổ sung ảnh minh họa phù hợp với điểm đến do AI Planner gợi ý.
+- Tóm tắt prompt: Thêm logic gọi Unsplash Search API theo tên điểm đến, dùng ảnh trả về trong thẻ gợi ý và lịch trình, đồng thời ghi công tác giả/Unsplash.
+- Đầu ra đã dùng: Hàm tìm ảnh Unsplash, cache kết quả trong phiên, hiển thị ghi công và giữ ảnh hiện có làm phương án dự phòng khi chưa cấu hình key hoặc API lỗi.
+- Cách kiểm chứng: Rà soát luồng xử lý và vị trí cấu hình key trong mã nguồn
+- File/commit liên quan: `js/AI.js`, `css/AIplanner.css`.
