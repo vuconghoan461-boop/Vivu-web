@@ -1,65 +1,75 @@
 <!DOCTYPE html>
 <html lang="vi">
   <head>
-    <!-- [KEY: META_HEADER] Thẻ Meta, Fonts & Tiêu đề trang -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tour Du Lịch | VivuGo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    
-    <!-- [KEY: STYLESHEETS] Nạp các file CSS -->
-    <link rel="stylesheet" href="../../css/header.css"/>
-    <link rel="stylesheet" href="../../css/footer.css"/>
-    <link rel="stylesheet" href="../../css/CarrentAndHotel.css"/>
-    <link rel="stylesheet" href="../../css/tour.css"/>
 
-    <!-- [KEY: SCRIPTS] Nạp các file JavaScript -->
+    <!-- Thư viện icon Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <!-- CSS riêng của Header, Footer và Tour -->
+    <link rel="stylesheet" href="../../css/header.css" />
+    <link rel="stylesheet" href="../../css/footer.css" />
+    <link rel="stylesheet" href="../../css/tour.css" />
+
+    <!-- JS riêng của Bookings và Tour (header/footer do JS chung tự nạp) -->
     <script src="../../js/bookings.js" defer></script>
-    <script src="../../js/CarrentAndHotel.js" defer></script>
     <script src="../../js/tour.js" defer></script>
   </head>
   <body class="site-body tour-page">
-    <!-- [KEY: SITE_HEADER] Header dùng chung -->
-    <div id="site-header"></div>
-
     <main class="site-main">
-      <!-- [KEY: BANNER] Khung Banner Đầu Trang (To đẹp chuẩn Khách sạn, chữ trắng) -->
-      <section class="slider-tour" style="background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('../../assets/tours/slider-tour.jpg') center/cover no-repeat;">
-        <div class="slider-inner">
+      <!-- Banner đầu trang -->
+      <section class="banner-tour">
+        <div class="banner-content">
           <h1 class="page-title">BOOKING TOUR DU LỊCH</h1>
           <p class="page-desc" id="pageDesc">Khám phá vẻ đẹp Việt Nam, trải nghiệm hành trình đáng nhớ với những tour du lịch hấp dẫn.</p>
         </div>
       </section>
 
-      <div class="vivugo-container">
-        <!-- [KEY: SEARCH_BAR] Bộ Lọc Tìm Kiếm Tổng Hợp -->
-        <div class="rental-filter-bar">
-          <div class="rental-filter-grid">
-            <div class="rental-field">
-              <label for="keyword">Tìm địa điểm hoặc tên tour</label>
-              <input type="search" id="keyword" placeholder="Ví dụ: Ninh Bình, Hà Nội..." autocomplete="off" />
+      <div class="tour-container">
+        <!-- Hàng 1: Thanh tìm kiếm theo tên tour -->
+        <form class="search-panel" id="searchForm">
+          <div class="search-fields">
+            <div class="search-field">
+              <label for="keyword">Tìm theo tên tour hoặc địa điểm</label>
+              <input type="search" id="keyword" placeholder="Ví dụ: Ninh Bình, Hạ Long, Sa Pa..." autocomplete="off" />
             </div>
-            <div class="rental-field">
-              <label for="fType">Loại tour</label>
-              <select id="fType"><option value="">Tất cả các loại tour</option></select>
+            <button type="submit" class="btn-cta search-btn" id="searchBtn">Tìm kiếm</button>
+            <button type="button" class="btn-ghost search-btn" id="resetBtn">Xoá lọc</button>
+          </div>
+        </form>
+
+        <!-- Hàng 2 (bên dưới): Bộ lọc Địa điểm & Loại hình thả xuống -->
+        <div class="filter-row">
+          <div class="filter-select-field">
+            <label for="citySelect"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Địa điểm</label>
+            <div class="select-wrap">
+              <select id="citySelect" aria-label="Chọn địa điểm">
+                <option value="all">Tất cả địa điểm</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow" aria-hidden="true"></i>
             </div>
-            <div class="rental-field"><label for="fFrom">Từ ngày</label><input type="date" id="fFrom" /></div>
-            <div class="rental-field"><label for="fTo">Đến ngày</label><input type="date" id="fTo" /></div>
-            <button type="button" class="btn-cta rental-search-btn" id="searchBtn">Tìm kiếm</button>
-            <button type="button" class="btn-ghost rental-search-btn" id="resetBtn">Xoá lọc</button>
+          </div>
+
+          <div class="filter-select-field">
+            <label for="categorySelect"><i class="fa-solid fa-compass" aria-hidden="true"></i> Loại hình</label>
+            <div class="select-wrap">
+              <select id="categorySelect" aria-label="Chọn loại hình">
+                <option value="all">Tất cả loại hình</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow" aria-hidden="true"></i>
+            </div>
           </div>
         </div>
 
-        <!-- [KEY: FILTER_PILLS] Nút Lọc Danh Mục (Đã xóa toàn bộ cụm Điểm Đến) -->
-        <div class="filter-row">
-          <div class="seat-filter" id="categoryTabs"></div>
-        </div>
-
-        <!-- [KEY: SORT_BAR] Thanh Sắp Xếp Danh Sách -->
-        <div class="rental-toolbar-tour">
-          <select class="sort-select" id="fSort">
+        <!-- Thanh số kết quả & sắp xếp -->
+        <div class="result-bar">
+          <p class="result-count" id="resultCount"></p>
+          <select class="sort-dropdown" id="fSort" aria-label="Sắp xếp kết quả">
             <option value="popular">Phổ biến nhất</option>
             <option value="az">Tên A-Z</option>
             <option value="priceAsc">Giá thấp → cao</option>
@@ -69,29 +79,33 @@
           </select>
         </div>
 
-        <!-- [KEY: TOUR_GRID] Lưới Hiển Thị Danh Sách Tour -->
-        <p class="result-count" id="resultCount"></p>
-        <div class="car-grid" id="tourGrid"></div>
+        <!-- Lưới danh sách tour -->
+        <div class="tour-grid" id="tourGrid"></div>
       </div>
     </main>
 
-    <!-- [KEY: SITE_FOOTER] Footer dùng chung -->
-    <div id="site-footer"></div>
-
-    <!-- [KEY: POPUP_DETAIL] Popup Xem Chi Tiết Lịch Trình Tour -->
+    <!-- Popup chi tiết tour -->
     <div class="modal-overlay" id="detailModalOverlay">
       <div class="booking-modal detail-modal" id="detailModal" role="dialog" aria-modal="true"></div>
     </div>
 
-    <!-- [KEY: BOOKING_MODAL] Form Đặt Tour (Đã xóa phần Mã Ưu Đãi) -->
+    <!-- Popup form đặt tour -->
     <div class="modal-overlay" id="bookingModalOverlay">
       <div class="booking-modal" role="dialog" aria-modal="true">
-        <div class="booking-modal-head">
-          <div><span class="modal-kicker">Đặt tour</span><h3 id="bookingTourName">Tên tour</h3></div>
-          <button type="button" class="modal-close" id="closeBookingModal">×</button>
+        <div class="modal-header">
+          <div>
+            <span class="modal-label">Đặt Tour Trực Tuyến</span>
+            <h3 id="bookingTourName">Tên tour</h3>
+          </div>
+          <button type="button" class="modal-close" id="closeBookingModal" aria-label="Đóng">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
         </div>
-        <div class="booking-provider-bar">
-          <div><strong id="bookingRoute">Điểm khởi hành → Điểm đến</strong><p id="bookingMeta">Thời lượng</p></div>
+        <div class="booking-info">
+          <div>
+            <strong id="bookingRoute">Điểm khởi hành → Điểm đến</strong>
+            <p id="bookingMeta">Thời lượng</p>
+          </div>
           <div class="booking-price" id="bookingPrice">0đ<small>/khách</small></div>
         </div>
         <form id="bookingForm" class="booking-form" novalidate>
@@ -123,17 +137,20 @@
       </div>
     </div>
 
-    <!-- [KEY: SUCCESS_MODAL] Popup Đặt Chỗ Thành Công -->
+    <!-- Popup đặt chỗ thành công -->
     <div class="modal-overlay" id="successModalOverlay">
       <div class="success-modal" role="dialog" aria-modal="true">
-        <div class="success-head">
-          <span class="success-icon-sm">🎫</span>
+        <div class="success-header">
+          <span class="success-icon"><i class="fa-solid fa-ticket" aria-hidden="true"></i></span>
           <div><strong>Đặt Chỗ Thành Công</strong><p>Xác nhận tức thời</p></div>
-          <button type="button" class="modal-close" id="closeSuccessModal">×</button>
+          <button type="button" class="modal-close" id="closeSuccessModal" aria-label="Đóng">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
         </div>
         <div class="success-body">
-          <div class="success-check">✓</div>
+          <div class="success-check"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
           <h3>Chúc mừng bạn đã đặt chỗ thành công!</h3>
+          <p class="success-sub">Mã đặt chỗ của bạn đã được lưu vào hệ thống</p>
           <div class="order-code" id="orderCode">TOUR-000000</div>
           <div class="success-info">
             <div class="info-row"><span>Khách hàng:</span><strong id="infoName"></strong></div>
@@ -144,7 +161,9 @@
             <div class="info-row"><span>Hình thức:</span><strong id="infoPay"></strong></div>
           </div>
           <div class="vgbk-saved" id="savedNote" hidden></div>
-          <button type="button" class="btn-primary btn-block" id="goToMyTrips">Xem trong "Lịch của tôi"</button>
+          <button type="button" class="btn-primary btn-block" id="goToMyTrips">
+            <i class="fa-regular fa-calendar-days" aria-hidden="true"></i> Xem trong "Lịch của tôi"
+          </button>
         </div>
       </div>
     </div>
