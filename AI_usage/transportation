@@ -1,0 +1,48 @@
+# AI Usage Log — Module Di chuyển (Máy bay · Tàu hỏa · Xe ghép Limo)
+
+> Vai trò của AI trong module này: công cụ hỗ trợ viết code dựa trên ý tưởng và yêu cầu do nhóm đưa ra, đồng thời hỗ trợ tìm và sửa lỗi code. Ý tưởng, cấu trúc chức năng, dữ liệu và quyết định cuối cùng do thành viên phụ trách thực hiện; mọi đoạn code AI gợi ý đều được đọc, chỉnh sửa và kiểm tra lại trước khi đưa vào dự án.
+
+## Entry 01 — 28/09/2026: Sửa đổi khung giao diện trang Di chuyển được xây từ trước 
+- Công cụ: ChatGPT / Claude
+- Ngày: 28/09/2026
+- Mục đích: Hỗ trợ viết code HTML/CSS cho giao diện trang Di chuyển theo bố cục nhóm đã định.
+- Tóm tắt prompt: Nhóm mô tả ý tưởng: trang có tiêu đề giới thiệu, thanh chuyển tab theo loại phương tiện (Máy bay, Tàu hỏa, Xe ghép Limo), form tìm kiếm (điểm đi, điểm đến, ngày đi), bộ lọc và danh sách kết quả dạng thẻ. Yêu cầu AI hỗ trợ viết khung code cho bố cục này.
+- Đầu ra đã dùng: Khung HTML/CSS cho 3 tab, form tìm kiếm và khu vực danh sách thẻ; nhóm tự chỉnh màu sắc, chữ, khoảng cách theo nhận diện VivuGo.
+- Cách kiểm chứng: Chạy trang trên Live Server, kiểm tra chuyển tab và bố cục trên nhiều kích thước màn hình; nhóm review.
+- File/commit liên quan: `pages/service/transportation.html`, `css/servicepage.css`.
+
+## Entry 02 — 05/10/2026: Hỗ trợ viết khung dữ liệu JSON cho chuyến bay, tàu, xe
+- Công cụ: Claude
+- Ngày: 05/10/2026
+- Mục đích: Có khung dữ liệu để hiển thị chuyến đi bằng JavaScript thay vì viết cứng trong HTML.
+- Tóm tắt prompt: Nhóm xác định các thông tin cần hiển thị (mã chuyến, hãng, điểm đi/đến, giờ khởi hành, thời gian di chuyển, giá theo hạng, số điểm dừng, phí dịch vụ, nhóm lọc); nhờ AI hỗ trợ viết khung JSON theo các thông tin đó.
+- Đầu ra đã dùng: Khung `Vehicles.json` gồm `meta`, `pricing`, `categoryDefinitions` và danh sách chuyến theo từng loại phương tiện. Nhóm tự nhập và chỉnh nội dung từng chuyến (dữ liệu mẫu, không phải dữ liệu thật).
+- Cách kiểm chứng: Kiểm tra file JSON hợp lệ, đối chiếu từng trường với giao diện, thử tìm kiếm và lọc với nhiều tuyến.
+- File/commit liên quan: `data/Vehicles.json`.
+
+## Entry 03 — 12/10/2026: Sửa đổi code hiển thị, tìm kiếm và lọc chuyến
+- Công cụ: ChatGPT / Claude
+- Ngày: 12/10/2026
+- Mục đích: Viết JavaScript đọc dữ liệu từ `Vehicles.json` và xử lý tìm kiếm, lọc theo yêu cầu của nhóm.
+- Tóm tắt prompt: Nhóm nêu yêu cầu chức năng: tìm theo điểm đi/điểm đến (không phân biệt dấu tiếng Việt), lọc theo hãng và hạng ghế, sắp xếp theo giá, định dạng tiền VNĐ và thời gian di chuyển; nhờ AI hỗ trợ viết các hàm tương ứng.
+- Đầu ra đã dùng: Các hàm định dạng (`money`, `duration`), hàm chuẩn hóa dữ liệu (`fromFlight`, `fromTrain`, `fromBus`), hàm tạo thẻ và hàm tìm kiếm/lọc trong `Vehicles.js`; nhóm đọc hiểu, đổi tên biến, viết lại thông báo tiếng Việt và chỉnh cho khớp giao diện.
+- Cách kiểm chứng: Thử nhiều tuyến và điều kiện lọc; kiểm tra trường hợp không có kết quả, nhập sai địa điểm, chưa chọn ngày; kiểm tra tiếng Việt có dấu/không dấu.
+- File/commit liên quan: `js/Vehicles.js`.
+
+## Entry 04 — 26/10/2026: Hỗ trợ viết code quy trình đặt vé và lưu vào Lịch của tôi
+- Công cụ: Claude 
+- Ngày: 26/10/2026
+- Mục đích: Hiện thực hóa luồng đặt vé do nhóm thiết kế và kết nối với trang Lịch của tôi.
+- Tóm tắt prompt: Nhóm mô tả luồng: bấm đặt vé thì phải đăng nhập, mở cửa sổ chọn ghế, nhập thông tin hành khách, xem hóa đơn (giá vé + phí dịch vụ), chọn phương thức thanh toán, đặt thành công thì lưu vào Lịch của tôi qua `VGBookings.save()`. Nhờ AI hỗ trợ viết code cho từng bước.
+- Đầu ra đã dùng: Mã dựng cửa sổ đặt vé, sơ đồ ghế, kiểm tra dữ liệu hành khách, tính tổng tiền và tạo bản ghi đặt chỗ trong `Vehicles.js`. Nhóm tự đối chiếu cấu trúc bản ghi với `bookings.js` để Lịch của tôi hiển thị đúng.
+- Cách kiểm chứng: Đặt thử vé máy bay, tàu, xe ghép; kiểm tra chưa đăng nhập thì bị chặn; kiểm tra tổng tiền bằng tính tay; mở Lịch của tôi xem vé vừa đặt có đúng loại, ngày, giá.
+- File/commit liên quan: `js/Vehicles.js`, `js/bookings.js`, `pages/service/transportation.html`.
+
+## Entry 05 — 30/10/2026: Nhờ AI tìm và sửa lỗi code
+- Công cụ: ChatGPT / Claude 
+- Ngày: 30/10/2026
+- Mục đích: Tìm nguyên nhân và sửa các lỗi gặp khi chạy thử (ví dụ logo hãng không tải được, chữ tràn trên màn hình nhỏ).
+- Tóm tắt prompt: Dán mô tả lỗi nhìn thấy trên giao diện, thông báo trong Console và đoạn code liên quan; hỏi nguyên nhân và cách sửa.
+- Đầu ra đã dùng: Chỉ ra vị trí lỗi và gợi ý cách sửa (ví dụ xử lý ảnh lỗi bằng phương án dự phòng, chỉnh CSS responsive); nhóm tự áp dụng và kiểm tra lại trước khi giữ.
+- Cách kiểm chứng: Chạy lại trang trên máy tính và giả lập điện thoại; kiểm tra Console không còn lỗi; thử lại các chức năng liên quan để chắc chắn không phát sinh lỗi mới.
+- File/commit liên quan: `js/Vehicles.js`, `css/servicepage.css`, `css/responsive.css`.
