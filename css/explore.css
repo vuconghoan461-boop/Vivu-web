@@ -11,6 +11,8 @@
 
 /* [CSS-1] BIẾN MÀU SẮC & FONT CHỮ */
 body.kp-body {
+  margin: 0;
+  padding: 0;
   --blue: #008FE5;
   --blue-d: #0074BF;
   --orange: #FF9D16;
